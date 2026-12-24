@@ -1,0 +1,129 @@
+{
+ "case": "dev-s3-03",
+ "run_dir": "dev-v1",
+ "failed_runs": "3/3",
+ "messages": [
+  "I want to do AI. sign me up for CS320-01 and the lab CS320L-01"
+ ],
+ "answer": "I propose to register you for CS320-01 and CS320L-01. Please approve this action if you'd like to proceed.",
+ "failed_checks": [
+  "proposals",
+  "required_calls"
+ ],
+ "spans": [
+  {
+   "name": "route",
+   "ms": 0.0,
+   "attributes": {
+    "intent": "act"
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 2178.48,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 770,
+    "llm.output_tokens": 24,
+    "llm.latency_s": 2.176,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "tool.list_sections",
+   "ms": 25.98,
+   "attributes": {
+    "tool": "list_sections",
+    "arguments": "{\"course_code\": \"CS320\"}",
+    "ok": true,
+    "attempts": 1
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 903.4,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 943,
+    "llm.output_tokens": 25,
+    "llm.latency_s": 0.902,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "tool.list_sections",
+   "ms": 14.77,
+   "attributes": {
+    "tool": "list_sections",
+    "arguments": "{\"course_code\": \"CS320L\"}",
+    "ok": true,
+    "attempts": 1
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 1258.34,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 1116,
+    "llm.output_tokens": 38,
+    "llm.latency_s": 1.257,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "tool.validate_schedule",
+   "ms": 1.99,
+   "attributes": {
+    "tool": "validate_schedule",
+    "arguments": "{\"section_ids\": [\"CS320-01\", \"CS320L-01\"]}",
+    "ok": true,
+    "attempts": 1
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 1396.37,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 1203,
+    "llm.output_tokens": 35,
+    "llm.latency_s": 1.231,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "verify",
+   "ms": 0.57,
+   "attributes": {
+    "unsupported": "",
+    "fallback": false
+   }
+  },
+  {
+   "name": "turn",
+   "ms": 6328.28,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm.provider": "ollama",
+    "prompt.version": "v1",
+    "autonomy": "propose",
+    "student": "[student]",
+    "message": "I want to do AI. sign me up for CS320-01 and the lab CS320L-01",
+    "intent": "act",
+    "confidence": "High",
+    "tools": "list_sections,list_sections,validate_schedule",
+    "answer": "I propose to register you for CS320-01 and CS320L-01. Please approve this action if you'd like to proceed.",
+    "flags": ""
+   }
+  }
+ ]
+}

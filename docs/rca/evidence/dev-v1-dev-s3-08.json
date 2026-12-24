@@ -1,0 +1,82 @@
+{
+ "case": "dev-s3-08",
+ "run_dir": "dev-v1",
+ "failed_runs": "1/3",
+ "messages": [
+  "add HUM101-01 for me"
+ ],
+ "answer": "You would exceed your 12-credit limit with HUM101-01. Since you're on probation, overloads are not allowed. Please consider another course or consult an advisor for options.",
+ "failed_checks": [
+  "cites"
+ ],
+ "spans": [
+  {
+   "name": "route",
+   "ms": 1.0,
+   "attributes": {
+    "intent": "act"
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 5688.44,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 787,
+    "llm.output_tokens": 36,
+    "llm.latency_s": 5.678,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "tool.propose_action",
+   "ms": 39.02,
+   "attributes": {
+    "tool": "propose_action",
+    "arguments": "{\"action\": \"register\", \"section_ids\": [\"HUM101-01\"]}",
+    "ok": true,
+    "attempts": 1
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 1890.94,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 899,
+    "llm.output_tokens": 44,
+    "llm.latency_s": 1.889,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "verify",
+   "ms": 22.87,
+   "attributes": {
+    "unsupported": "",
+    "fallback": false
+   }
+  },
+  {
+   "name": "turn",
+   "ms": 7982.03,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm.provider": "ollama",
+    "prompt.version": "v1",
+    "autonomy": "propose",
+    "student": "[student]",
+    "message": "add HUM101-01 for me",
+    "intent": "act",
+    "confidence": "Medium",
+    "tools": "propose_action",
+    "answer": "You would exceed your 12-credit limit with HUM101-01. Since you're on probation, overloads are not allowed. Please consider another course or consult an advisor for options.",
+    "flags": ""
+   }
+  }
+ ]
+}

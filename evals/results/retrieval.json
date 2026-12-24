@@ -1,0 +1,62 @@
+{
+ "sections": 57,
+ "embedding_model": "BAAI/bge-small-en-v1.5",
+ "embedding_added_ram_mb": 163,
+ "thresholds_chosen_on_dev": {
+  "MIN_BM25": 2.0,
+  "MIN_SIMILARITY": 0.55
+ },
+ "dev": {
+  "bm25": {
+   "queries": 38,
+   "recall@3": 0.375,
+   "recall@5": 0.4219,
+   "mrr": 0.3782,
+   "median_ms": 13.28,
+   "unanswerable_rejected": "5/6"
+  },
+  "embed": {
+   "queries": 38,
+   "recall@3": 0.625,
+   "recall@5": 0.7344,
+   "mrr": 0.6993,
+   "median_ms": 25.97,
+   "unanswerable_rejected": "6/6"
+  },
+  "hybrid": {
+   "queries": 38,
+   "recall@3": 0.4844,
+   "recall@5": 0.7031,
+   "mrr": 0.5592,
+   "median_ms": 26.59,
+   "unanswerable_rejected": "5/6"
+  }
+ },
+ "heldout": {
+  "bm25": {
+   "queries": 18,
+   "recall@3": 0.5357,
+   "recall@5": 0.5357,
+   "mrr": 0.4048,
+   "median_ms": 13.99,
+   "unanswerable_rejected": "0/4"
+  },
+  "embed": {
+   "queries": 18,
+   "recall@3": 0.6786,
+   "recall@5": 0.6786,
+   "mrr": 0.7721,
+   "median_ms": 24.38,
+   "unanswerable_rejected": "1/4"
+  },
+  "hybrid": {
+   "queries": 18,
+   "recall@3": 0.6429,
+   "recall@5": 0.7143,
+   "mrr": 0.6661,
+   "median_ms": 26.8,
+   "unanswerable_rejected": "0/4"
+  }
+ },
+ "selected_on_dev": "embed"
+}

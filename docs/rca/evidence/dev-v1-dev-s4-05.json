@@ -1,0 +1,61 @@
+{
+ "case": "dev-s4-05",
+ "run_dir": "dev-v1",
+ "failed_runs": "3/3",
+ "messages": [
+  "if i drop a class on feb 5 do i get any of my money back?"
+ ],
+ "answer": "Policy section 5.4.2 states: \"Refunds are not provided for courses after the first week of the term, regardless of withdrawal date.\" Since the term started before February 5, 2027, no refund is available.",
+ "failed_checks": [
+  "answer_contains",
+  "cites",
+  "required_calls"
+ ],
+ "spans": [
+  {
+   "name": "route",
+   "ms": 1.0,
+   "attributes": {
+    "intent": "act"
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 2059.04,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 783,
+    "llm.output_tokens": 52,
+    "llm.latency_s": 2.057,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "verify",
+   "ms": 0.54,
+   "attributes": {
+    "unsupported": "",
+    "fallback": false
+   }
+  },
+  {
+   "name": "turn",
+   "ms": 2084.59,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm.provider": "ollama",
+    "prompt.version": "v1",
+    "autonomy": "propose",
+    "student": "[student]",
+    "message": "if i drop a class on feb 5 do i get any of my money back?",
+    "intent": "act",
+    "confidence": "Medium",
+    "tools": "",
+    "answer": "Policy section 5.4.2 states: \"Refunds are not provided for courses after the first week of the term, regardless of withdrawal date.\" Since the term started before February 5, 2027, no refund is available.",
+    "flags": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "config": {
+  "llm_provider": "ollama",
+  "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "num_gpu": "99",
+  "max_output": 512,
+  "temperature": 0.2,
+  "prompt_version": "v1",
+  "tool_mode": "grouped",
+  "agent_mode": "single",
+  "exemplars": true,
+  "retrieval": "bm25",
+  "guards": true,
+  "mcp": true
+ },
+ "code_hash": "1b0896d839082c5a",
+ "dataset_hash": "db64d72e21f60b7d",
+ "runs": 5,
+ "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+ "ollama_version": "0.40.25",
+ "name": "dev-v1",
+ "cases": 48,
+ "platform": "Windows-11-10.0.26300-SP0",
+ "started": "2026-12-24T13:23:35",
+ "gpu_in_use": "ollama default"
+}

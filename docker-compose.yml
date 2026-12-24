@@ -13,14 +13,14 @@ services:
       ADVISOR_PIN: ${ADVISOR_PIN:-advisor-demo}
       ALLOW_FAULTS: ${ALLOW_FAULTS:-0}
       FAULTS: ${FAULTS:-}
-      RETRIEVAL: ${RETRIEVAL:-bm25}
-      PROMPT_VERSION: ${PROMPT_VERSION:-v1}
+      RETRIEVAL: ${RETRIEVAL:-embed}
+      PROMPT_VERSION: ${PROMPT_VERSION:-v2}
       SHADOW_PROMPT: ${SHADOW_PROMPT:-}
     volumes:
       - app-data:/srv/var
       - ./data/policies:/srv/data/policies:ro
     ports: ["127.0.0.1:8000:8000"]
-    mem_limit: 512m
+    mem_limit: 768m
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]

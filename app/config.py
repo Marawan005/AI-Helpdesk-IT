@@ -25,14 +25,14 @@ class Settings:
     max_output: int = field(default_factory=lambda: int(env("LLM_MAX_OUTPUT", "512")))
     temperature: float = field(default_factory=lambda: float(env("LLM_TEMPERATURE", "0.2")))
     llm_timeout: float = field(default_factory=lambda: float(env("LLM_TIMEOUT", "180")))
-    prompt_version: str = field(default_factory=lambda: env("PROMPT_VERSION", "v1"))
+    prompt_version: str = field(default_factory=lambda: env("PROMPT_VERSION", "v2"))
     shadow_prompt: str = field(default_factory=lambda: env("SHADOW_PROMPT", ""))  # candidate prompt version
     shadow_file: str = field(default_factory=lambda: env("SHADOW_FILE", str(ROOT / "var" / "shadow.jsonl")))
     tool_mode: str = field(default_factory=lambda: env("TOOL_MODE", "grouped"))  # grouped | all
     agent_mode: str = field(default_factory=lambda: env("AGENT_MODE", "single"))  # single | reviewer
     safety_net: bool = field(default_factory=lambda: flag("SAFETY_NET", True))  # see app/steps.py
     exemplars: bool = field(default_factory=lambda: flag("EXEMPLARS", True))
-    retrieval: str = field(default_factory=lambda: env("RETRIEVAL", "bm25"))  # bm25 | embed | hybrid
+    retrieval: str = field(default_factory=lambda: env("RETRIEVAL", "embed"))  # bm25 | embed | hybrid
     guards: bool = field(default_factory=lambda: flag("GUARDS", True))
     environment: str = field(default_factory=lambda: env("APP_ENV", "dev"))  # dev | redteam
     mcp: bool = field(default_factory=lambda: flag("USE_MCP", True))

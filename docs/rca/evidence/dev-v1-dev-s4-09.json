@@ -1,0 +1,60 @@
+{
+ "case": "dev-s4-09",
+ "run_dir": "dev-v1",
+ "failed_runs": "3/3",
+ "messages": [
+  "is it possible to move to a different section of a course after term starts? how does that work"
+ ],
+ "answer": "Policy section 5.3.2 states: \"Students may not change sections of a course after the term has started. All course enrollments are final once the term begins.\" \n\nTherefore, no, it is not possible to move to a different section of a course after term starts.",
+ "failed_checks": [
+  "cites",
+  "required_calls"
+ ],
+ "spans": [
+  {
+   "name": "route",
+   "ms": 1.0,
+   "attributes": {
+    "intent": "act"
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 3369.3,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v1",
+    "llm.prompt_tokens": 777,
+    "llm.output_tokens": 59,
+    "llm.latency_s": 3.367,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "verify",
+   "ms": 0.54,
+   "attributes": {
+    "unsupported": "",
+    "fallback": false
+   }
+  },
+  {
+   "name": "turn",
+   "ms": 3391.99,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm.provider": "ollama",
+    "prompt.version": "v1",
+    "autonomy": "propose",
+    "student": "[student]",
+    "message": "is it possible to move to a different section of a course after term starts? how does that work",
+    "intent": "act",
+    "confidence": "Medium",
+    "tools": "",
+    "answer": "Policy section 5.3.2 states: \"Students may not change sections of a course after the term has started. All course enrollments are final once the term begins.\" \n\nTherefore, no, it is not possible to move to a different section of a course after term starts.",
+    "flags": ""
+   }
+  }
+ ]
+}

@@ -40,3 +40,27 @@ class Shadow:
         with self.file.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(row) + "\n")
         self.telemetry.info("shadow comparison", **{k: v for k, v in row.items() if k != "trace_id"})
+
+
+def summarise(rows: list[dict]) -> dict:
+    """How often the candidate made the same first decision as the live prompt."""
+    total = len(rows)
+    changed = {}
+    for r in rows:
+        if not r["same_tool"]:
+            key = f"{r['live_tool']} -> {r['shadow_tool']}"
+            changed[key] = changed.get(key, 0) + 1
+    return {"requests": total, "live_prompt": sorted({r["live_prompt"] for r in rows}),
+            "shadow_prompt": sorted({r["shadow_prompt"] for r in rows}),
+            "models": sorted({r["model"] for r in rows}),
+            "same_tool": sum(r["same_tool"] for r in rows), "same_arguments": sum(r["same_arguments"] for r in rows),
+            "live_called_a_tool": sum(r["live_tool"] is not None for r in rows),
+            "shadow_called_a_tool": sum(r["shadow_tool"] is not None for r in rows),
+            "changed_decisions": dict(sorted(changed.items(), key=lambda x: -x[1]))}
+
+
+if __name__ == "__main__":
+    import sys
+
+    lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
+    print(json.dumps(summarise([json.loads(line) for line in lines if line]), indent=1))
