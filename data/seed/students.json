@@ -1,0 +1,1713 @@
+[
+ {
+  "id": "S001",
+  "name": "Alex Arden",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.3,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS202",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "MATH210-01",
+   "CS301-01"
+  ],
+  "pin": "9795",
+  "note": "typical second-year student"
+ },
+ {
+  "id": "S002",
+  "name": "Sam Bright",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.5,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "C"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "CS201-01",
+   "CS202-01",
+   "CS230-02"
+  ],
+  "pin": "4011",
+  "note": "has not passed Data Structures"
+ },
+ {
+  "id": "S003",
+  "name": "Noor Calder",
+  "program": "CS",
+  "standing": "probation",
+  "holds": [],
+  "gpa": 3.08,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "A"
+   },
+   {
+    "course": "CS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS202",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   },
+   {
+    "course": "MATH210",
+    "grade": "D"
+   },
+   {
+    "course": "CS301",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "CS302-01",
+   "CS315-01",
+   "ENG102-01",
+   "ETH201-01"
+  ],
+  "pin": "5024",
+  "note": "probation: 12-credit limit"
+ },
+ {
+  "id": "S004",
+  "name": "Lee Dunmore",
+  "program": "CS",
+  "standing": "good",
+  "holds": [
+   "financial"
+  ],
+  "gpa": 3.22,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "STAT201-01",
+   "MATH210-01"
+  ],
+  "pin": "4718",
+  "note": "financial hold"
+ },
+ {
+  "id": "S005",
+  "name": "Mira Ellery",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.11,
+  "transfer_credits": 30,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "A"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   },
+   {
+    "course": "CS301",
+    "grade": "B"
+   },
+   {
+    "course": "CS302",
+    "grade": "B"
+   },
+   {
+    "course": "CS310",
+    "grade": "C"
+   },
+   {
+    "course": "CS315",
+    "grade": "B"
+   },
+   {
+    "course": "ENG102",
+    "grade": "A"
+   },
+   {
+    "course": "ETH201",
+    "grade": "A"
+   },
+   {
+    "course": "CS320",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "HUM101-01",
+   "PSY101-01",
+   "ECO101-01"
+  ],
+  "pin": "5349",
+  "note": "near graduation"
+ },
+ {
+  "id": "S006",
+  "name": "Omar Fairholm",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 0.0,
+  "transfer_credits": 0,
+  "completed": [],
+  "enrolled": [],
+  "pin": "9053",
+  "note": "new student"
+ },
+ {
+  "id": "S007",
+  "name": "Ines Glenn",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.08,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "C"
+   },
+   {
+    "course": "CS202",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "A"
+   },
+   {
+    "course": "CS301",
+    "grade": "C"
+   },
+   {
+    "course": "CS302",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "CS310-02",
+   "CS315-01"
+  ],
+  "pin": "5310",
+  "note": "third year"
+ },
+ {
+  "id": "S008",
+  "name": "Kai Hollis",
+  "program": "DS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.62,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "A"
+   },
+   {
+    "course": "DS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "C"
+   },
+   {
+    "course": "MATH201",
+    "grade": "A"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "DS201-02",
+   "DS210-01",
+   "CS230-02"
+  ],
+  "pin": "9483",
+  "note": "data science second year"
+ },
+ {
+  "id": "S009",
+  "name": "Lina Ivers",
+  "program": "DS",
+  "standing": "good",
+  "holds": [
+   "advising"
+  ],
+  "gpa": 3.25,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "DS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "C"
+   },
+   {
+    "course": "DS201",
+    "grade": "B"
+   },
+   {
+    "course": "DS210",
+    "grade": "A"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   },
+   {
+    "course": "STAT301",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "DS301-01",
+   "DS310-01",
+   "ENG102-01",
+   "HUM101-02"
+  ],
+  "pin": "1747",
+  "note": "advising hold"
+ },
+ {
+  "id": "S010",
+  "name": "Tariq Juniper",
+  "program": "DS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.93,
+  "transfer_credits": 30,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "DS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "A"
+   },
+   {
+    "course": "DS201",
+    "grade": "B"
+   },
+   {
+    "course": "DS210",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT301",
+    "grade": "B"
+   },
+   {
+    "course": "DS301",
+    "grade": "B"
+   },
+   {
+    "course": "DS310",
+    "grade": "C"
+   },
+   {
+    "course": "ENG102",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "DS401-01",
+   "HUM101-01"
+  ],
+  "pin": "6688",
+  "note": "data science final year"
+ },
+ {
+  "id": "S011",
+  "name": "Jo Kestrel",
+  "program": "BIS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.67,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS201",
+    "grade": "A"
+   },
+   {
+    "course": "IS201",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "CS102-01",
+   "BUS210-01",
+   "MATH201-01"
+  ],
+  "pin": "3618",
+  "note": "business systems second year"
+ },
+ {
+  "id": "S012",
+  "name": "Rafa Larkin",
+  "program": "BIS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.82,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS201",
+    "grade": "C"
+   },
+   {
+    "course": "IS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "C"
+   },
+   {
+    "course": "BUS210",
+    "grade": "C"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "IS301-01",
+   "IS310-01",
+   "IS320-01",
+   "ENG102-01"
+  ],
+  "pin": "2872",
+  "note": "business systems third year"
+ },
+ {
+  "id": "S013",
+  "name": "Zara Marlow",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.14,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "A"
+   },
+   {
+    "course": "MATH201",
+    "grade": "A"
+   },
+   {
+    "course": "CS201",
+    "grade": "C"
+   }
+  ],
+  "enrolled": [
+   "CS202-01",
+   "CS230-02"
+  ],
+  "pin": "1805",
+  "note": "evening preference"
+ },
+ {
+  "id": "S014",
+  "name": "Yuki Nyland",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.18,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "C"
+   },
+   {
+    "course": "MATH201",
+    "grade": "A"
+   },
+   {
+    "course": "CS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS202",
+    "grade": "A"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "C"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "CS301-01",
+   "CS302-01",
+   "CS315-01"
+  ],
+  "pin": "0943",
+  "note": "interested in AI"
+ },
+ {
+  "id": "S015",
+  "name": "Dana Orwell",
+  "program": "DS",
+  "standing": "probation",
+  "holds": [],
+  "gpa": 2.2,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "DS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "D"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "MATH201-01",
+   "DS201-02",
+   "DS210-01"
+  ],
+  "pin": "5105",
+  "note": "probation data science"
+ },
+ {
+  "id": "S016",
+  "name": "Femi Pryce",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.81,
+  "transfer_credits": 30,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "C"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "C"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   },
+   {
+    "course": "CS301",
+    "grade": "B"
+   },
+   {
+    "course": "CS302",
+    "grade": "B"
+   },
+   {
+    "course": "CS310",
+    "grade": "C"
+   },
+   {
+    "course": "CS315",
+    "grade": "A"
+   },
+   {
+    "course": "ENG102",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "ETH201-01",
+   "HUM101-01"
+  ],
+  "pin": "9730",
+  "note": "heavy load"
+ },
+ {
+  "id": "S017",
+  "name": "Hana Arden",
+  "program": "BIS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.0,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS201",
+    "grade": "B"
+   },
+   {
+    "course": "IS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "BUS210",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "STAT201",
+    "grade": "C"
+   },
+   {
+    "course": "IS301",
+    "grade": "C"
+   },
+   {
+    "course": "IS310",
+    "grade": "C"
+   },
+   {
+    "course": "IS320",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "ENG102-01",
+   "IS401-01",
+   "HUM101-01"
+  ],
+  "pin": "0170",
+  "note": "business systems final year"
+ },
+ {
+  "id": "S018",
+  "name": "Ivo Bright",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.0,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "MATH205-01",
+   "MATH201-01",
+   "CS201-01",
+   "CS202-01"
+  ],
+  "pin": "2886",
+  "note": "first year"
+ },
+ {
+  "id": "S019",
+  "name": "Priya Calder",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.9,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "CS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS202",
+    "grade": "A"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "C"
+   }
+  ],
+  "enrolled": [
+   "MATH210-01",
+   "CS301-01"
+  ],
+  "pin": "4020",
+  "note": "second year"
+ },
+ {
+  "id": "S020",
+  "name": "Luca Dunmore",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.83,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "C"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "A"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   }
+  ],
+  "enrolled": [
+   "CS201-01",
+   "CS202-01",
+   "CS230-02"
+  ],
+  "pin": "4363",
+  "note": "second year"
+ },
+ {
+  "id": "S021",
+  "name": "Alex Ellery",
+  "program": "CS",
+  "standing": "probation",
+  "holds": [],
+  "gpa": 2.75,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   },
+   {
+    "course": "MATH210",
+    "grade": "D"
+   },
+   {
+    "course": "CS301",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "CS302-01",
+   "CS315-01",
+   "ENG102-01",
+   "ETH201-01"
+  ],
+  "pin": "9297",
+  "note": "probation"
+ },
+ {
+  "id": "S022",
+  "name": "Sam Fairholm",
+  "program": "DS",
+  "standing": "good",
+  "holds": [
+   "financial"
+  ],
+  "gpa": 3.11,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "DS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "A"
+   },
+   {
+    "course": "DS201",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "DS210-01",
+   "CS230-02"
+  ],
+  "pin": "9286",
+  "note": "financial hold"
+ },
+ {
+  "id": "S023",
+  "name": "Noor Glenn",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.22,
+  "transfer_credits": 30,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "A"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   },
+   {
+    "course": "CS301",
+    "grade": "A"
+   },
+   {
+    "course": "CS302",
+    "grade": "C"
+   },
+   {
+    "course": "CS310",
+    "grade": "B"
+   },
+   {
+    "course": "CS315",
+    "grade": "A"
+   },
+   {
+    "course": "ENG102",
+    "grade": "C"
+   },
+   {
+    "course": "ETH201",
+    "grade": "A"
+   },
+   {
+    "course": "CS320",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "HUM101-01",
+   "PSY101-01",
+   "ECO101-01"
+  ],
+  "pin": "8240",
+  "note": "near graduation"
+ },
+ {
+  "id": "S024",
+  "name": "Lee Hollis",
+  "program": "DS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 0.0,
+  "transfer_credits": 0,
+  "completed": [],
+  "enrolled": [],
+  "pin": "6184",
+  "note": "new student"
+ },
+ {
+  "id": "S025",
+  "name": "Mira Ivers",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.23,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "C"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "A"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   },
+   {
+    "course": "MATH210",
+    "grade": "A"
+   },
+   {
+    "course": "CS301",
+    "grade": "C"
+   },
+   {
+    "course": "CS302",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "CS310-02",
+   "CS315-01"
+  ],
+  "pin": "5938",
+  "note": "third year"
+ },
+ {
+  "id": "S026",
+  "name": "Omar Juniper",
+  "program": "BIS",
+  "standing": "good",
+  "holds": [
+   "advising"
+  ],
+  "gpa": 3.44,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "A"
+   },
+   {
+    "course": "MATH101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS201",
+    "grade": "B"
+   },
+   {
+    "course": "IS201",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "C"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   },
+   {
+    "course": "BUS210",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "MATH201-01",
+   "IS301-01",
+   "IS310-01"
+  ],
+  "pin": "1686",
+  "note": "advising hold"
+ },
+ {
+  "id": "S027",
+  "name": "Ines Kestrel",
+  "program": "DS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 2.92,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "DS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "C"
+   },
+   {
+    "course": "STAT201",
+    "grade": "B"
+   },
+   {
+    "course": "MATH210",
+    "grade": "C"
+   },
+   {
+    "course": "DS201",
+    "grade": "B"
+   },
+   {
+    "course": "DS210",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "B"
+   },
+   {
+    "course": "STAT301",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "DS301-01",
+   "DS310-01",
+   "ENG102-01",
+   "HUM101-02"
+  ],
+  "pin": "5076",
+  "note": "third year"
+ },
+ {
+  "id": "S028",
+  "name": "Kai Larkin",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.0,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "C"
+   },
+   {
+    "course": "MATH111",
+    "grade": "B"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "CS102",
+    "grade": "B"
+   },
+   {
+    "course": "MATH205",
+    "grade": "B"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "A"
+   }
+  ],
+  "enrolled": [
+   "CS230-02",
+   "STAT201-01"
+  ],
+  "pin": "2507",
+  "note": "second year"
+ },
+ {
+  "id": "S029",
+  "name": "Lina Marlow",
+  "program": "BIS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.2,
+  "transfer_credits": 0,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "B"
+   },
+   {
+    "course": "BUS201",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "IS201-01",
+   "CS102-01",
+   "BUS210-01"
+  ],
+  "pin": "8845",
+  "note": "first year"
+ },
+ {
+  "id": "S030",
+  "name": "Tariq Nyland",
+  "program": "CS",
+  "standing": "good",
+  "holds": [],
+  "gpa": 3.2,
+  "transfer_credits": 30,
+  "completed": [
+   {
+    "course": "ENG101",
+    "grade": "B"
+   },
+   {
+    "course": "MATH111",
+    "grade": "A"
+   },
+   {
+    "course": "CS101",
+    "grade": "A"
+   },
+   {
+    "course": "CS102",
+    "grade": "A"
+   },
+   {
+    "course": "MATH205",
+    "grade": "C"
+   },
+   {
+    "course": "MATH201",
+    "grade": "B"
+   },
+   {
+    "course": "CS201",
+    "grade": "B"
+   },
+   {
+    "course": "CS202",
+    "grade": "B"
+   },
+   {
+    "course": "CS230",
+    "grade": "A"
+   },
+   {
+    "course": "STAT201",
+    "grade": "A"
+   },
+   {
+    "course": "MATH210",
+    "grade": "B"
+   },
+   {
+    "course": "CS301",
+    "grade": "C"
+   },
+   {
+    "course": "CS302",
+    "grade": "B"
+   },
+   {
+    "course": "CS310",
+    "grade": "B"
+   },
+   {
+    "course": "CS315",
+    "grade": "B"
+   }
+  ],
+  "enrolled": [
+   "ENG102-01",
+   "ETH201-01",
+   "HUM101-01",
+   "PSY101-01"
+  ],
+  "pin": "4445",
+  "note": "final year"
+ }
+]

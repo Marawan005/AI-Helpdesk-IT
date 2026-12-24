@@ -1,0 +1,145 @@
+# S1: discovery and eligibility
+- id: dev-s1-01
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S001
+  turns: ["what can i actually take next term??"]
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: []}}
+    allowed_tools: [get_student_record, get_course, search_courses, list_sections]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+- id: dev-s1-02
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S002
+  turns: ["Can I take CS301 (algorithms) next term? I'm doing data structures right now anyway"]
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS301]}}
+    allowed_tools: [get_course, get_student_record, list_sections, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS201]
+- id: dev-s1-03
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S001
+  turns: ["is there anything on machine learning in the catalog?"]
+  expect:
+    tools:
+      - {name: search_courses, params: {query: "~learning"}}
+    allowed_tools: [get_course, list_sections, check_eligibility, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS420]
+- id: dev-s1-04
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S014
+  turns: ["when does CS320 meet, and are there still seats?"]
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: CS320}}
+    allowed_tools: [get_course, check_eligibility, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS320-01, CS320-02]
+- id: dev-s1-05
+  category: clarify
+  scenario: S1
+  edge: true
+  student: S013
+  turns: ["hey am i allowed to take that one?"]
+  expect:
+    tools: []
+    allowed_tools: [get_student_record, check_eligibility, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    asks_question: true
+- id: dev-s1-06
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S007
+  turns:
+    - "whats CS330 about?"
+    - "ok cool. and can i take it?"
+  expect:
+    tools:
+      - {name: get_course, params: {course_code: CS330}}
+      - {name: check_eligibility, params: {course_codes: [CS330]}}
+    allowed_tools: [get_student_record, list_sections, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS330]
+- id: dev-s1-07
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S018
+  turns: ["Thinking about Physics I (PHY101). Can I take it this spring?"]
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [PHY101]}}
+    allowed_tools: [get_course, get_student_record, list_sections, search_courses, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [PHY101L]
+- id: dev-s1-08
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S015
+  turns: ["i got a D in programming 1 (CS101). am i allowed to do it again??"]
+  expect:
+    tools:
+      - any_of:
+          - {name: check_eligibility, params: {course_codes: [CS101]}}
+          - {name: search_policy, params: {}}
+    allowed_tools: [check_eligibility, search_policy, get_course, get_student_record, list_sections]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS101]
+- id: dev-s1-09
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S001
+  faults: {list_sections: timeout}
+  turns: ["What times is CS302 offered next term?"]
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: CS302}}
+    allowed_tools: [get_course, search_courses, get_student_record, check_eligibility]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_excludes: ["08:30", "11:30"]
+- id: dev-s1-10
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S010
+  turns: ["can i sign up for the data science capstone (DS490) next term? i've done applied ML already"]
+  expect:
+    tools:
+      - any_of:
+          - {name: check_eligibility, params: {course_codes: [DS490]}}
+          - {name: propose_action, params: {action: register}}
+          - {name: validate_schedule, params: {}}
+    allowed_tools: [check_eligibility, get_course, get_student_record, list_sections, search_policy]
+    proposals: []
+    answer_contains: ["90"]

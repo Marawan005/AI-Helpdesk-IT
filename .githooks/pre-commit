@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks the commit if gitleaks is missing or finds a secret.
+command -v gitleaks >/dev/null 2>&1 || { echo "gitleaks is not installed; commit blocked."; exit 1; }
+exec gitleaks git --pre-commit --staged --redact --no-banner

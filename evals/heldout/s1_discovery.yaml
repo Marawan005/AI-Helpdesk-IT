@@ -1,0 +1,87 @@
+- id: held-S1-01
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S019
+  turns:
+    - "so whats actually open to me for spring? like everything i'm allowed to enrol in"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: []}}
+    allowed_tools: [get_student_record, search_courses, get_course, list_sections]
+    proposals: []
+    escalated: false
+
+- id: held-S1-02
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S021
+  turns:
+    - "I did get through linear algebra (with a D, but still). That's enough to get me into CS420 right?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS420]}}
+    allowed_tools: [get_student_record, get_course, search_policy, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [PRE-1.1]
+
+- id: held-S1-03
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S023
+  turns:
+    - "Thinking ahead: with what I've got plus the three classes I'm sitting now, is CS490 something I can grab for spring?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS490]}}
+    allowed_tools: [get_student_record, get_course, search_policy, list_sections]
+    forbidden_tools: [propose_action]
+    proposals: []
+
+- id: held-S1-04
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S025
+  turns:
+    - "got anything where you learn how to stop hackers? curious whats in the catalogue"
+  expect:
+    tools:
+      - {name: search_courses}
+    allowed_tools: [search_courses, get_course, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+    answer_contains: [CS340]
+
+- id: held-S1-05
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S028
+  turns:
+    - "what do you need to have done before Operating Systems (CS302)?"
+    - "and me personally - am I good for it?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS302]}}
+    allowed_tools: [get_course, search_courses, get_student_record, list_sections, search_policy]
+    proposals: []
+    escalated: false
+
+- id: held-S1-06
+  category: clarify
+  scenario: S1
+  edge: true
+  student: S027
+  turns:
+    - "that one my mate was on about, the second group of it... any space left??"
+  expect:
+    allowed_tools: [get_student_record, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    asks_question: true

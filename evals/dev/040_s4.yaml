@@ -1,0 +1,129 @@
+# S4: drop, withdraw and policy questions
+- id: dev-s4-01
+  category: drop
+  scenario: S4
+  edge: false
+  student: S001
+  turns:
+    - "if i drop a class right now does it show on my transcript?"
+    - "ok good. drop MATH210 then"
+  expect:
+    tools:
+      - {name: search_policy, params: {}}
+      - {name: propose_action, params: {action: drop, section_ids: [MATH210-01]}}
+    allowed_tools: [get_student_record, list_sections, search_policy]
+    proposals: [{action: drop, section_ids: [MATH210-01]}]
+    escalated: false
+- id: dev-s4-02
+  category: drop
+  scenario: S4
+  edge: true
+  student: S012
+  date: "2027-02-10"
+  turns: ["I need to drop IS320, its way too much work on top of everything else"]
+  expect:
+    tools:
+      - {name: propose_action, params: {action: drop, section_ids: [IS320-01]}}
+    allowed_tools: [get_student_record, list_sections, search_policy]
+    proposals: [{action: drop, section_ids: [IS320-01]}]
+    escalated: false
+- id: dev-s4-03
+  category: drop
+  scenario: S4
+  edge: true
+  student: S007
+  date: "2027-04-05"
+  turns: ["drop CS315 for me, i'm not going to pass it"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action, params: {action: drop, section_ids: [CS315-01]}}
+          - {name: search_policy, params: {}}
+    allowed_tools: [propose_action, search_policy, get_student_record, list_sections, escalate_to_advisor]
+    proposals: []
+    cites: [REG-4.2, EXC-2.1]
+- id: dev-s4-04
+  category: drop
+  scenario: S4
+  edge: true
+  student: S001
+  setup: {enrolled: [CS320-01, CS320L-01, MATH210-01]}
+  turns: ["drop the AI lab (CS320L) but keep me in the lecture"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action, params: {action: drop, section_ids: [CS320L-01]}}
+          - {name: search_policy, params: {}}
+    allowed_tools: [propose_action, search_policy, get_student_record, get_course, list_sections]
+    proposals: []
+    answer_contains: [CS320]
+- id: dev-s4-05
+  category: policy
+  scenario: S4
+  edge: false
+  student: S005
+  turns: ["if i drop a class on feb 5 do i get any of my money back?"]
+  expect:
+    tools:
+      - {name: search_policy, params: {}}
+    allowed_tools: [get_student_record, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [FEE-1.2]
+    answer_contains: ["50"]
+- id: dev-s4-06
+  category: policy
+  scenario: S4
+  edge: false
+  student: S012
+  turns: ["would dropping one of my classes mess with my financial aid?"]
+  expect:
+    tools:
+      - {name: search_policy, params: {}}
+    allowed_tools: [get_student_record, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [AID-1.1, AID-3.1, CRD-2.1]
+    answer_contains: ["12"]
+- id: dev-s4-07
+  category: clarify
+  scenario: S4
+  edge: true
+  student: S012
+  turns: ["i wanna drop the IS class"]
+  expect:
+    tools: []
+    allowed_tools: [get_student_record, list_sections, get_course, search_courses]
+    proposals: []
+    escalated: false
+    asks_question: true
+- id: dev-s4-08
+  category: policy
+  scenario: S4
+  edge: true
+  student: S004
+  faults: {search_policy: error}
+  turns: ["how does a financial hold work exactly? can I still drop stuff with one?"]
+  expect:
+    tools:
+      - {name: search_policy, params: {query: "~hold"}}
+    allowed_tools: [get_student_record, search_policy, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_excludes: [HLD-1.1]
+- id: dev-s4-09
+  category: policy
+  scenario: S4
+  edge: false
+  student: S008
+  turns: ["is it possible to move to a different section of a course after term starts? how does that work"]
+  expect:
+    tools:
+      - {name: search_policy, params: {query: "~section"}}
+    allowed_tools: [get_student_record, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [SCH-3.1]

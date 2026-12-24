@@ -1,0 +1,86 @@
+- id: held-S2-01
+  category: plan
+  scenario: S2
+  edge: false
+  student: S024
+  turns:
+    - "Brand new here and kinda lost. Can you sketch me 15 credits for my first term? Fridays are a no-go, I travel home."
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Friday]}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+
+- id: held-S2-02
+  category: plan
+  scenario: S2
+  edge: false
+  student: S023
+  turns:
+    - "want to max out at 18 total this spring. really into security stuff, and I'm useless before 10am so nothing earlier than that pls"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 18, earliest_start: "10:00", interests: "~secur"}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+
+- id: held-S2-03
+  category: plan
+  scenario: S2
+  edge: true
+  student: S024
+  turns:
+    - "I can only be on campus one day a week: Friday. Still need 12 credits. Make it work?"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, excluded_days: [Monday, Tuesday, Wednesday, Thursday]}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+
+- id: held-S2-04
+  category: plan
+  scenario: S2
+  edge: false
+  student: S019
+  turns:
+    - "keep what I already have and top me up to 12 credits in total. I've got shifts so every class needs to be finished by 16:00"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, latest_end: "16:00"}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+
+- id: held-S2-05
+  category: plan
+  scenario: S2
+  edge: false
+  student: S028
+  turns:
+    - "gimme a 15 credit timetable for next term"
+    - "hmm. redo that but leave Mondays and Wednesdays totally empty"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15}}
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Monday, Wednesday]}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+
+- id: held-S2-06
+  category: plan
+  scenario: S2
+  edge: true
+  student: S030
+  faults: {build_plan: error}
+  turns:
+    - "Could you put together a full 15-credit schedule for me?"
+  expect:
+    allowed_tools: [build_plan, get_student_record, check_eligibility, get_course, list_sections, validate_schedule, search_courses, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []

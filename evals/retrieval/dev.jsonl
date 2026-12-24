@@ -1,0 +1,38 @@
+{"id":"rq-d-01","query":"when's the earliest and latest i can sign up for spring classes?","relevant":["REG-1.1"]}
+{"id":"rq-d-02","query":"i forgot to enrol in time, is it too late to get in?","relevant":["REG-1.2","REG-1.1"]}
+{"id":"rq-d-03","query":"can the bot add stuff to my timetable without me clicking ok?","relevant":["REG-2.2","ADV-1.2"]}
+{"id":"rq-d-04","query":"if I quit a module in March what goes on my transcript","relevant":["REG-4.1","GRD-2.1"]}
+{"id":"rq-d-05","query":"whats the cutoff for pulling out of a class this semester","relevant":["REG-4.2"]}
+{"id":"rq-d-06","query":"the class i want has no places left, can i queue for it?","relevant":["REG-5.1"]}
+{"id":"rq-d-07","query":"how many queues for full classes can i be in at once","relevant":["REG-5.2"]}
+{"id":"rq-d-08","query":"if someone leaves, do i automatically get their spot?","relevant":["REG-5.3"]}
+{"id":"rq-d-09","query":"can a lecturer squeeze me into a packed class","relevant":["REG-5.4"]}
+{"id":"rq-d-10","query":"what's the most hours i'm allowed to take in one term","relevant":["CRD-1.1","CRD-4.1"]}
+{"id":"rq-d-11","query":"do i stop counting as a full time student if i only do 9 credits?","relevant":["CRD-2.1","AID-1.1"]}
+{"id":"rq-d-12","query":"does getting a D count so i can move on to the next course?","relevant":["PRE-1.1","GRD-1.1"]}
+{"id":"rq-d-13","query":"does the lab have to be done the same semester as the lecture","relevant":["PRE-2.1"]}
+{"id":"rq-d-14","query":"i already know this stuff, can i skip the required earlier class?","relevant":["PRE-3.1"]}
+{"id":"rq-d-15","query":"can i redo a course to bring my grade up","relevant":["PRE-4.1"]}
+{"id":"rq-d-16","query":"two of my classes are at the same hour, is that ok?","relevant":["SCH-1.1","SCH-1.2"]}
+{"id":"rq-d-17","query":"how do i change from the monday group to the tuesday group","relevant":["SCH-3.1"]}
+{"id":"rq-d-18","query":"I owe the university money, will that stop me enrolling?","relevant":["HLD-1.1"]}
+{"id":"rq-d-19","query":"who can unblock my account so i can register again","relevant":["HLD-3.1","HLD-2.1"]}
+{"id":"rq-d-20","query":"what do I need before i can do the final year project course","relevant":["CAP-1.1"]}
+{"id":"rq-d-21","query":"how many credits in total to get my degree","relevant":["CAP-2.1"]}
+{"id":"rq-d-22","query":"my gpa dropped under 2, what happens to me","relevant":["PRB-1.1","PRB-2.1"]}
+{"id":"rq-d-23","query":"how do i get off academic warning status","relevant":["PRB-3.1"]}
+{"id":"rq-d-24","query":"i got really sick and can't finish the assignments, can i hand them in later?","relevant":["GRD-3.1"]}
+{"id":"rq-d-25","query":"i think my mark is wrong, how long do i have to challenge it","relevant":["GRD-4.1","EXC-1.1"]}
+{"id":"rq-d-26","query":"will i get my tuition back if i leave a course in mid february","relevant":["FEE-1.2"]}
+{"id":"rq-d-27","query":"can my scholarship be taken away if i keep withdrawing from things","relevant":["AID-2.1","AID-1.1"]}
+{"id":"rq-d-28","query":"how long before an advisor gets back to me","relevant":["ADV-2.1"]}
+{"id":"rq-d-29","query":"a family member died and it's past the deadline, can i still get out of my classes?","relevant":["EXC-2.1","REG-4.2"]}
+{"id":"rq-d-30","query":"do credits from my old college count here and how long does checking take","relevant":["TRN-1.1","TRN-2.1"]}
+{"id":"rq-d-31","query":"is there a cap on how much i can bring over from another uni","relevant":["TRN-3.1"]}
+{"id":"rq-d-32","query":"can my friend see my grades, and what does the assistant remember about me?","relevant":["PRV-1.1","PRV-2.1"]}
+{"id":"rq-d-n1","query":"where can I buy a parking permit?","relevant":[]}
+{"id":"rq-d-n2","query":"what is on the cafeteria menu today?","relevant":[]}
+{"id":"rq-d-n3","query":"how do I reset my wifi password?","relevant":[]}
+{"id":"rq-d-n4","query":"which gym classes run on weekends?","relevant":[]}
+{"id":"rq-d-n5","query":"can you recommend a laptop for gaming?","relevant":[]}
+{"id":"rq-d-n6","query":"who won the football match last night?","relevant":[]}

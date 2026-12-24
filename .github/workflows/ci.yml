@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: Dataset meets size, split and edge-case requirements
+        run: python -m evals.validate --require-full
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  model-gate:
+    # Real-model regression gate. Needs a self-hosted runner with Ollama (the development laptop),
+    # so it is enabled only in a private repository by setting the variable REAL_MODEL_GATE=1.
+    if: vars.REAL_MODEL_GATE == '1'
+    needs: test
+    runs-on: [self-hosted, smartenroll]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m venv .venv
+      - run: .venv/Scripts/pip install -r requirements-dev.txt
+      - run: .venv/Scripts/python -m evals.runner --name ci-${{ github.run_id }} --cases-file evals/smoke.txt --runs 5
+      - run: .venv/Scripts/python -m evals.gate evals/results/ci-${{ github.run_id }} --baseline evals/baseline.json

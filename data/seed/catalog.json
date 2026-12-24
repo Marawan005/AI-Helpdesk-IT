@@ -1,0 +1,2369 @@
+{
+ "programs": {
+  "CS": {
+   "name": "BSc Computer Science",
+   "required": [
+    "ENG101",
+    "MATH111",
+    "CS101",
+    "CS102",
+    "MATH205",
+    "MATH201",
+    "CS201",
+    "CS202",
+    "CS230",
+    "STAT201",
+    "MATH210",
+    "CS301",
+    "CS302",
+    "CS310",
+    "CS315",
+    "ENG102",
+    "ETH201",
+    "CS320",
+    "CS320L",
+    "CS490"
+   ]
+  },
+  "DS": {
+   "name": "BSc Data Science",
+   "required": [
+    "ENG101",
+    "MATH111",
+    "DS101",
+    "CS101",
+    "CS102",
+    "MATH201",
+    "STAT201",
+    "MATH210",
+    "DS201",
+    "DS210",
+    "CS230",
+    "STAT301",
+    "DS301",
+    "DS310",
+    "ENG102",
+    "DS401",
+    "DS490"
+   ]
+  },
+  "BIS": {
+   "name": "BSc Business Information Systems",
+   "required": [
+    "ENG101",
+    "MATH101",
+    "BUS101",
+    "CS101",
+    "BUS201",
+    "IS201",
+    "CS102",
+    "CS230",
+    "BUS210",
+    "MATH201",
+    "STAT201",
+    "IS301",
+    "IS310",
+    "IS320",
+    "ENG102",
+    "IS401",
+    "IS490"
+   ]
+  }
+ },
+ "courses": [
+  {
+   "code": "ENG101",
+   "title": "Academic Writing",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "writing",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Academic Writing: a 100-level course covering writing, general."
+  },
+  {
+   "code": "ENG102",
+   "title": "Technical Communication",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [
+    [
+     "ENG101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "writing",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Technical Communication: a 100-level course covering writing, general."
+  },
+  {
+   "code": "ETH201",
+   "title": "Ethics in Computing",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "ethics",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Ethics in Computing: a 200-level course covering ethics, general."
+  },
+  {
+   "code": "HUM101",
+   "title": "World Cultures",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "humanities",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "World Cultures: a 100-level course covering humanities, general."
+  },
+  {
+   "code": "ECO101",
+   "title": "Principles of Economics",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "economics",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Principles of Economics: a 100-level course covering economics, general."
+  },
+  {
+   "code": "PSY101",
+   "title": "Introduction to Psychology",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "psychology",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Introduction to Psychology: a 100-level course covering psychology, general."
+  },
+  {
+   "code": "COM201",
+   "title": "Public Speaking",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "ENG101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "communication",
+    "general"
+   ],
+   "min_credits": 0,
+   "description": "Public Speaking: a 200-level course covering communication, general."
+  },
+  {
+   "code": "PHY101",
+   "title": "Physics I",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [
+    [
+     "MATH101",
+     "MATH111"
+    ]
+   ],
+   "corequisites": [
+    "PHY101L"
+   ],
+   "tags": [
+    "science"
+   ],
+   "min_credits": 0,
+   "description": "Physics I: a 100-level course covering science."
+  },
+  {
+   "code": "PHY101L",
+   "title": "Physics I Laboratory",
+   "credits": 1,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [
+    "PHY101"
+   ],
+   "tags": [
+    "science",
+    "lab"
+   ],
+   "min_credits": 0,
+   "description": "Physics I Laboratory: a 100-level course covering science, lab."
+  },
+  {
+   "code": "MATH101",
+   "title": "College Algebra",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "math"
+   ],
+   "min_credits": 0,
+   "description": "College Algebra: a 100-level course covering math."
+  },
+  {
+   "code": "MATH111",
+   "title": "Precalculus",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "math"
+   ],
+   "min_credits": 0,
+   "description": "Precalculus: a 100-level course covering math."
+  },
+  {
+   "code": "MATH201",
+   "title": "Calculus I",
+   "credits": 4,
+   "level": 200,
+   "prerequisites": [
+    [
+     "MATH101",
+     "MATH111"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "math"
+   ],
+   "min_credits": 0,
+   "description": "Calculus I: a 200-level course covering math."
+  },
+  {
+   "code": "MATH202",
+   "title": "Calculus II",
+   "credits": 4,
+   "level": 200,
+   "prerequisites": [
+    [
+     "MATH201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "math"
+   ],
+   "min_credits": 0,
+   "description": "Calculus II: a 200-level course covering math."
+  },
+  {
+   "code": "MATH205",
+   "title": "Discrete Mathematics",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "MATH101",
+     "MATH111"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "math",
+    "theory"
+   ],
+   "min_credits": 0,
+   "description": "Discrete Mathematics: a 200-level course covering math, theory."
+  },
+  {
+   "code": "MATH210",
+   "title": "Linear Algebra",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "MATH201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "math",
+    "ai"
+   ],
+   "min_credits": 0,
+   "description": "Linear Algebra: a 200-level course covering math, ai."
+  },
+  {
+   "code": "MATH310",
+   "title": "Numerical Methods",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "MATH202"
+    ],
+    [
+     "MATH210"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "math"
+   ],
+   "min_credits": 0,
+   "description": "Numerical Methods: a 300-level course covering math."
+  },
+  {
+   "code": "STAT201",
+   "title": "Probability and Statistics",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "MATH201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "statistics",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Probability and Statistics: a 200-level course covering statistics, data."
+  },
+  {
+   "code": "STAT301",
+   "title": "Statistical Modelling",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "STAT201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "statistics",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Statistical Modelling: a 300-level course covering statistics, data."
+  },
+  {
+   "code": "STAT302",
+   "title": "Experimental Design",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "STAT201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "statistics",
+    "research"
+   ],
+   "min_credits": 0,
+   "description": "Experimental Design: a 300-level course covering statistics, research."
+  },
+  {
+   "code": "CS101",
+   "title": "Programming I",
+   "credits": 4,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "programming"
+   ],
+   "min_credits": 0,
+   "description": "Programming I: a 100-level course covering programming."
+  },
+  {
+   "code": "CS102",
+   "title": "Programming II",
+   "credits": 4,
+   "level": 100,
+   "prerequisites": [
+    [
+     "CS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "programming"
+   ],
+   "min_credits": 0,
+   "description": "Programming II: a 100-level course covering programming."
+  },
+  {
+   "code": "CS201",
+   "title": "Data Structures",
+   "credits": 4,
+   "level": 200,
+   "prerequisites": [
+    [
+     "CS102"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "programming",
+    "theory"
+   ],
+   "min_credits": 0,
+   "description": "Data Structures: a 200-level course covering programming, theory."
+  },
+  {
+   "code": "CS202",
+   "title": "Computer Organisation",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "CS102"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "systems",
+    "hardware"
+   ],
+   "min_credits": 0,
+   "description": "Computer Organisation: a 200-level course covering systems, hardware."
+  },
+  {
+   "code": "CS210",
+   "title": "Web Development",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "CS102"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "web"
+   ],
+   "min_credits": 0,
+   "description": "Web Development: a 200-level course covering web."
+  },
+  {
+   "code": "CS230",
+   "title": "Databases",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "CS102"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "databases",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Databases: a 200-level course covering databases, data."
+  },
+  {
+   "code": "CS301",
+   "title": "Algorithms",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS201"
+    ],
+    [
+     "MATH205"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "theory",
+    "algorithms"
+   ],
+   "min_credits": 0,
+   "description": "Algorithms: a 300-level course covering theory, algorithms."
+  },
+  {
+   "code": "CS302",
+   "title": "Operating Systems",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS201"
+    ],
+    [
+     "CS202"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "systems"
+   ],
+   "min_credits": 0,
+   "description": "Operating Systems: a 300-level course covering systems."
+  },
+  {
+   "code": "CS310",
+   "title": "Software Engineering",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "software"
+   ],
+   "min_credits": 0,
+   "description": "Software Engineering: a 300-level course covering software."
+  },
+  {
+   "code": "CS315",
+   "title": "Computer Networks",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS202"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "networks",
+    "systems"
+   ],
+   "min_credits": 0,
+   "description": "Computer Networks: a 300-level course covering networks, systems."
+  },
+  {
+   "code": "CS320",
+   "title": "Artificial Intelligence",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS201"
+    ],
+    [
+     "STAT201"
+    ]
+   ],
+   "corequisites": [
+    "CS320L"
+   ],
+   "tags": [
+    "ai"
+   ],
+   "min_credits": 0,
+   "description": "Artificial Intelligence: a 300-level course covering ai."
+  },
+  {
+   "code": "CS320L",
+   "title": "Artificial Intelligence Laboratory",
+   "credits": 1,
+   "level": 300,
+   "prerequisites": [],
+   "corequisites": [
+    "CS320"
+   ],
+   "tags": [
+    "ai",
+    "lab"
+   ],
+   "min_credits": 0,
+   "description": "Artificial Intelligence Laboratory: a 300-level course covering ai, lab."
+  },
+  {
+   "code": "CS330",
+   "title": "Advanced Databases",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS230"
+    ],
+    [
+     "CS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "databases"
+   ],
+   "min_credits": 0,
+   "description": "Advanced Databases: a 300-level course covering databases."
+  },
+  {
+   "code": "CS340",
+   "title": "Cybersecurity Fundamentals",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS315"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "security"
+   ],
+   "min_credits": 0,
+   "description": "Cybersecurity Fundamentals: a 300-level course covering security."
+  },
+  {
+   "code": "CS350",
+   "title": "Human-Computer Interaction",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS210"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "design",
+    "web"
+   ],
+   "min_credits": 0,
+   "description": "Human-Computer Interaction: a 300-level course covering design, web."
+  },
+  {
+   "code": "CS360",
+   "title": "Programming Languages",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "CS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "theory",
+    "programming"
+   ],
+   "min_credits": 0,
+   "description": "Programming Languages: a 300-level course covering theory, programming."
+  },
+  {
+   "code": "CS420",
+   "title": "Machine Learning",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS320",
+     "DS301"
+    ],
+    [
+     "MATH210"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "ai",
+    "machine-learning",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Machine Learning: a 400-level course covering ai, machine-learning, data."
+  },
+  {
+   "code": "CS421",
+   "title": "Deep Learning",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS420"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "ai",
+    "machine-learning"
+   ],
+   "min_credits": 0,
+   "description": "Deep Learning: a 400-level course covering ai, machine-learning."
+  },
+  {
+   "code": "CS430",
+   "title": "Distributed Systems",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS302"
+    ],
+    [
+     "CS315"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "systems"
+   ],
+   "min_credits": 0,
+   "description": "Distributed Systems: a 400-level course covering systems."
+  },
+  {
+   "code": "CS440",
+   "title": "Network Security",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS340"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "security",
+    "networks"
+   ],
+   "min_credits": 0,
+   "description": "Network Security: a 400-level course covering security, networks."
+  },
+  {
+   "code": "CS450",
+   "title": "Mobile Development",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS210"
+    ],
+    [
+     "CS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "web",
+    "mobile"
+   ],
+   "min_credits": 0,
+   "description": "Mobile Development: a 400-level course covering web, mobile."
+  },
+  {
+   "code": "CS460",
+   "title": "Compilers",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS301"
+    ],
+    [
+     "CS360"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "theory",
+    "systems"
+   ],
+   "min_credits": 0,
+   "description": "Compilers: a 400-level course covering theory, systems."
+  },
+  {
+   "code": "CS490",
+   "title": "Computer Science Capstone",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "CS310"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "capstone"
+   ],
+   "min_credits": 90,
+   "description": "Computer Science Capstone: a 400-level course covering capstone."
+  },
+  {
+   "code": "DS101",
+   "title": "Introduction to Data Science",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Introduction to Data Science: a 100-level course covering data."
+  },
+  {
+   "code": "DS201",
+   "title": "Data Wrangling",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "DS101"
+    ],
+    [
+     "CS102"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "data",
+    "programming"
+   ],
+   "min_credits": 0,
+   "description": "Data Wrangling: a 200-level course covering data, programming."
+  },
+  {
+   "code": "DS210",
+   "title": "Data Visualisation",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "DS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "data",
+    "design"
+   ],
+   "min_credits": 0,
+   "description": "Data Visualisation: a 200-level course covering data, design."
+  },
+  {
+   "code": "DS301",
+   "title": "Applied Machine Learning",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "DS201"
+    ],
+    [
+     "STAT201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "ai",
+    "machine-learning",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Applied Machine Learning: a 300-level course covering ai, machine-learning, data."
+  },
+  {
+   "code": "DS310",
+   "title": "Big Data Systems",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "DS201"
+    ],
+    [
+     "CS230"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "data",
+    "databases",
+    "systems"
+   ],
+   "min_credits": 0,
+   "description": "Big Data Systems: a 300-level course covering data, databases, systems."
+  },
+  {
+   "code": "DS320",
+   "title": "Time Series Analysis",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "STAT301"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "statistics",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Time Series Analysis: a 300-level course covering statistics, data."
+  },
+  {
+   "code": "DS401",
+   "title": "Data Ethics and Governance",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "DS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "ethics",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Data Ethics and Governance: a 400-level course covering ethics, data."
+  },
+  {
+   "code": "DS490",
+   "title": "Data Science Capstone",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "DS301"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "capstone"
+   ],
+   "min_credits": 90,
+   "description": "Data Science Capstone: a 400-level course covering capstone."
+  },
+  {
+   "code": "BUS101",
+   "title": "Introduction to Business",
+   "credits": 3,
+   "level": 100,
+   "prerequisites": [],
+   "corequisites": [],
+   "tags": [
+    "business"
+   ],
+   "min_credits": 0,
+   "description": "Introduction to Business: a 100-level course covering business."
+  },
+  {
+   "code": "BUS201",
+   "title": "Financial Accounting",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "BUS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "business",
+    "finance"
+   ],
+   "min_credits": 0,
+   "description": "Financial Accounting: a 200-level course covering business, finance."
+  },
+  {
+   "code": "BUS210",
+   "title": "Marketing",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "BUS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "business",
+    "marketing"
+   ],
+   "min_credits": 0,
+   "description": "Marketing: a 200-level course covering business, marketing."
+  },
+  {
+   "code": "IS201",
+   "title": "Information Systems",
+   "credits": 3,
+   "level": 200,
+   "prerequisites": [
+    [
+     "BUS101"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "information-systems"
+   ],
+   "min_credits": 0,
+   "description": "Information Systems: a 200-level course covering information-systems."
+  },
+  {
+   "code": "IS301",
+   "title": "Systems Analysis and Design",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "IS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "information-systems",
+    "design"
+   ],
+   "min_credits": 0,
+   "description": "Systems Analysis and Design: a 300-level course covering information-systems, design."
+  },
+  {
+   "code": "IS310",
+   "title": "Enterprise Systems",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "IS201"
+    ],
+    [
+     "CS230"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "information-systems"
+   ],
+   "min_credits": 0,
+   "description": "Enterprise Systems: a 300-level course covering information-systems."
+  },
+  {
+   "code": "IS320",
+   "title": "IT Project Management",
+   "credits": 3,
+   "level": 300,
+   "prerequisites": [
+    [
+     "IS201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "information-systems",
+    "management"
+   ],
+   "min_credits": 0,
+   "description": "IT Project Management: a 300-level course covering information-systems, management."
+  },
+  {
+   "code": "IS401",
+   "title": "Business Intelligence",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "IS301"
+    ],
+    [
+     "STAT201"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "information-systems",
+    "data"
+   ],
+   "min_credits": 0,
+   "description": "Business Intelligence: a 400-level course covering information-systems, data."
+  },
+  {
+   "code": "IS490",
+   "title": "Information Systems Capstone",
+   "credits": 3,
+   "level": 400,
+   "prerequisites": [
+    [
+     "IS301"
+    ]
+   ],
+   "corequisites": [],
+   "tags": [
+    "capstone"
+   ],
+   "min_credits": 90,
+   "description": "Information Systems Capstone: a 400-level course covering capstone."
+  }
+ ],
+ "sections": [
+  {
+   "id": "ENG101-01",
+   "course_code": "ENG101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 25,
+   "enrolled": 8,
+   "instructor": "Dr. Kovacs",
+   "room": "B183"
+  },
+  {
+   "id": "ENG101-02",
+   "course_code": "ENG101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 30,
+   "enrolled": 20,
+   "instructor": "Dr. Cardoso",
+   "room": "B190"
+  },
+  {
+   "id": "ENG102-01",
+   "course_code": "ENG102",
+   "days": [
+    "Fri"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 35,
+   "enrolled": 17,
+   "instructor": "Dr. Kovacs",
+   "room": "B257"
+  },
+  {
+   "id": "ENG102-02",
+   "course_code": "ENG102",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 35,
+   "instructor": "Dr. Eriksen",
+   "room": "B118"
+  },
+  {
+   "id": "ETH201-01",
+   "course_code": "ETH201",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 35,
+   "enrolled": 21,
+   "instructor": "Dr. Ito",
+   "room": "B159"
+  },
+  {
+   "id": "ETH201-02",
+   "course_code": "ETH201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 19,
+   "instructor": "Dr. Dlamini",
+   "room": "B202"
+  },
+  {
+   "id": "HUM101-01",
+   "course_code": "HUM101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 22,
+   "instructor": "Dr. Farouk",
+   "room": "B289"
+  },
+  {
+   "id": "HUM101-02",
+   "course_code": "HUM101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 25,
+   "enrolled": 20,
+   "instructor": "Dr. Dlamini",
+   "room": "B299"
+  },
+  {
+   "id": "ECO101-01",
+   "course_code": "ECO101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 40,
+   "enrolled": 16,
+   "instructor": "Dr. Ito",
+   "room": "B126"
+  },
+  {
+   "id": "ECO101-02",
+   "course_code": "ECO101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 40,
+   "enrolled": 20,
+   "instructor": "Dr. Jensen",
+   "room": "B123"
+  },
+  {
+   "id": "PSY101-01",
+   "course_code": "PSY101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 25,
+   "enrolled": 9,
+   "instructor": "Dr. Kovacs",
+   "room": "B257"
+  },
+  {
+   "id": "PSY101-02",
+   "course_code": "PSY101",
+   "days": [
+    "Fri"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 40,
+   "enrolled": 10,
+   "instructor": "Dr. Haddad",
+   "room": "B159"
+  },
+  {
+   "id": "COM201-01",
+   "course_code": "COM201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 12,
+   "instructor": "Dr. Jensen",
+   "room": "B262"
+  },
+  {
+   "id": "COM201-02",
+   "course_code": "COM201",
+   "days": [
+    "Fri"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 25,
+   "enrolled": 16,
+   "instructor": "Dr. Adler",
+   "room": "B250"
+  },
+  {
+   "id": "PHY101-01",
+   "course_code": "PHY101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 30,
+   "enrolled": 18,
+   "instructor": "Dr. Haddad",
+   "room": "B104"
+  },
+  {
+   "id": "PHY101-02",
+   "course_code": "PHY101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 18,
+   "instructor": "Dr. Farouk",
+   "room": "B263"
+  },
+  {
+   "id": "PHY101L-01",
+   "course_code": "PHY101L",
+   "days": [
+    "Fri"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 24,
+   "instructor": "Dr. Grant",
+   "room": "B311"
+  },
+  {
+   "id": "PHY101L-02",
+   "course_code": "PHY101L",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 20,
+   "instructor": "Dr. Haddad",
+   "room": "B148"
+  },
+  {
+   "id": "MATH101-01",
+   "course_code": "MATH101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 30,
+   "enrolled": 8,
+   "instructor": "Dr. Haddad",
+   "room": "B280"
+  },
+  {
+   "id": "MATH101-02",
+   "course_code": "MATH101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 30,
+   "enrolled": 14,
+   "instructor": "Dr. Farouk",
+   "room": "B292"
+  },
+  {
+   "id": "MATH111-01",
+   "course_code": "MATH111",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 12,
+   "instructor": "Dr. Haddad",
+   "room": "B210"
+  },
+  {
+   "id": "MATH111-02",
+   "course_code": "MATH111",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 22,
+   "instructor": "Dr. Lund",
+   "room": "B135"
+  },
+  {
+   "id": "MATH201-01",
+   "course_code": "MATH201",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 16,
+   "instructor": "Dr. Farouk",
+   "room": "B162"
+  },
+  {
+   "id": "MATH201-02",
+   "course_code": "MATH201",
+   "days": [
+    "Fri"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 40,
+   "enrolled": 34,
+   "instructor": "Dr. Kovacs",
+   "room": "B234"
+  },
+  {
+   "id": "MATH202-01",
+   "course_code": "MATH202",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 30,
+   "enrolled": 22,
+   "instructor": "Dr. Cardoso",
+   "room": "B268"
+  },
+  {
+   "id": "MATH205-01",
+   "course_code": "MATH205",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 30,
+   "enrolled": 12,
+   "instructor": "Dr. Grant",
+   "room": "B252"
+  },
+  {
+   "id": "MATH205-02",
+   "course_code": "MATH205",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 35,
+   "enrolled": 19,
+   "instructor": "Dr. Jensen",
+   "room": "B150"
+  },
+  {
+   "id": "MATH210-01",
+   "course_code": "MATH210",
+   "days": [
+    "Fri"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 29,
+   "instructor": "Dr. Eriksen",
+   "room": "B311"
+  },
+  {
+   "id": "MATH210-02",
+   "course_code": "MATH210",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 25,
+   "enrolled": 9,
+   "instructor": "Dr. Dlamini",
+   "room": "B165"
+  },
+  {
+   "id": "MATH310-01",
+   "course_code": "MATH310",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 15,
+   "instructor": "Dr. Adler",
+   "room": "B295"
+  },
+  {
+   "id": "STAT201-01",
+   "course_code": "STAT201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 40,
+   "enrolled": 29,
+   "instructor": "Dr. Jensen",
+   "room": "B155"
+  },
+  {
+   "id": "STAT201-02",
+   "course_code": "STAT201",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 35,
+   "enrolled": 25,
+   "instructor": "Dr. Grant",
+   "room": "B132"
+  },
+  {
+   "id": "STAT301-01",
+   "course_code": "STAT301",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 40,
+   "enrolled": 16,
+   "instructor": "Dr. Basu",
+   "room": "B310"
+  },
+  {
+   "id": "STAT302-01",
+   "course_code": "STAT302",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 28,
+   "instructor": "Dr. Dlamini",
+   "room": "B138"
+  },
+  {
+   "id": "CS101-01",
+   "course_code": "CS101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 30,
+   "enrolled": 18,
+   "instructor": "Dr. Grant",
+   "room": "B198"
+  },
+  {
+   "id": "CS101-02",
+   "course_code": "CS101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 25,
+   "enrolled": 10,
+   "instructor": "Dr. Adler",
+   "room": "B247"
+  },
+  {
+   "id": "CS102-01",
+   "course_code": "CS102",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 14,
+   "instructor": "Dr. Cardoso",
+   "room": "B296"
+  },
+  {
+   "id": "CS102-02",
+   "course_code": "CS102",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 30,
+   "enrolled": 22,
+   "instructor": "Dr. Dlamini",
+   "room": "B281"
+  },
+  {
+   "id": "CS201-01",
+   "course_code": "CS201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 35,
+   "enrolled": 14,
+   "instructor": "Dr. Basu",
+   "room": "B148"
+  },
+  {
+   "id": "CS201-02",
+   "course_code": "CS201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 30,
+   "enrolled": 24,
+   "instructor": "Dr. Cardoso",
+   "room": "B228"
+  },
+  {
+   "id": "CS202-01",
+   "course_code": "CS202",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 24,
+   "instructor": "Dr. Kovacs",
+   "room": "B237"
+  },
+  {
+   "id": "CS210-01",
+   "course_code": "CS210",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 40,
+   "enrolled": 12,
+   "instructor": "Dr. Cardoso",
+   "room": "B218"
+  },
+  {
+   "id": "CS210-02",
+   "course_code": "CS210",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 25,
+   "enrolled": 11,
+   "instructor": "Dr. Lund",
+   "room": "B245"
+  },
+  {
+   "id": "CS230-01",
+   "course_code": "CS230",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 25,
+   "enrolled": 25,
+   "instructor": "Dr. Dlamini",
+   "room": "B154"
+  },
+  {
+   "id": "CS230-02",
+   "course_code": "CS230",
+   "days": [
+    "Fri"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 40,
+   "enrolled": 33,
+   "instructor": "Dr. Adler",
+   "room": "B317"
+  },
+  {
+   "id": "CS301-01",
+   "course_code": "CS301",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 35,
+   "enrolled": 22,
+   "instructor": "Dr. Adler",
+   "room": "B279"
+  },
+  {
+   "id": "CS301-02",
+   "course_code": "CS301",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 26,
+   "instructor": "Dr. Jensen",
+   "room": "B149"
+  },
+  {
+   "id": "CS302-01",
+   "course_code": "CS302",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 35,
+   "enrolled": 9,
+   "instructor": "Dr. Grant",
+   "room": "B137"
+  },
+  {
+   "id": "CS302-02",
+   "course_code": "CS302",
+   "days": [
+    "Fri"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 35,
+   "enrolled": 21,
+   "instructor": "Dr. Kovacs",
+   "room": "B221"
+  },
+  {
+   "id": "CS310-01",
+   "course_code": "CS310",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 30,
+   "enrolled": 30,
+   "instructor": "Dr. Cardoso",
+   "room": "B269"
+  },
+  {
+   "id": "CS310-02",
+   "course_code": "CS310",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 21,
+   "instructor": "Dr. Cardoso",
+   "room": "B280"
+  },
+  {
+   "id": "CS315-01",
+   "course_code": "CS315",
+   "days": [
+    "Fri"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 25,
+   "enrolled": 16,
+   "instructor": "Dr. Cardoso",
+   "room": "B165"
+  },
+  {
+   "id": "CS315-02",
+   "course_code": "CS315",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 19,
+   "instructor": "Dr. Lund",
+   "room": "B254"
+  },
+  {
+   "id": "CS320-01",
+   "course_code": "CS320",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 17,
+   "instructor": "Dr. Kovacs",
+   "room": "B284"
+  },
+  {
+   "id": "CS320-02",
+   "course_code": "CS320",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 25,
+   "enrolled": 9,
+   "instructor": "Dr. Farouk",
+   "room": "B166"
+  },
+  {
+   "id": "CS320L-01",
+   "course_code": "CS320L",
+   "days": [
+    "Fri"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 9,
+   "instructor": "Dr. Farouk",
+   "room": "B287"
+  },
+  {
+   "id": "CS320L-02",
+   "course_code": "CS320L",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 22,
+   "instructor": "Dr. Kovacs",
+   "room": "B206"
+  },
+  {
+   "id": "CS330-01",
+   "course_code": "CS330",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 40,
+   "enrolled": 16,
+   "instructor": "Dr. Kovacs",
+   "room": "B193"
+  },
+  {
+   "id": "CS340-01",
+   "course_code": "CS340",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 25,
+   "enrolled": 18,
+   "instructor": "Dr. Basu",
+   "room": "B110"
+  },
+  {
+   "id": "CS350-01",
+   "course_code": "CS350",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 40,
+   "enrolled": 34,
+   "instructor": "Dr. Haddad",
+   "room": "B122"
+  },
+  {
+   "id": "CS360-01",
+   "course_code": "CS360",
+   "days": [
+    "Fri"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 32,
+   "instructor": "Dr. Haddad",
+   "room": "B273"
+  },
+  {
+   "id": "CS420-01",
+   "course_code": "CS420",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 30,
+   "enrolled": 17,
+   "instructor": "Dr. Jensen",
+   "room": "B264"
+  },
+  {
+   "id": "CS420-02",
+   "course_code": "CS420",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 17,
+   "instructor": "Dr. Grant",
+   "room": "B118"
+  },
+  {
+   "id": "CS421-01",
+   "course_code": "CS421",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 40,
+   "enrolled": 19,
+   "instructor": "Dr. Grant",
+   "room": "B317"
+  },
+  {
+   "id": "CS430-01",
+   "course_code": "CS430",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 9,
+   "instructor": "Dr. Cardoso",
+   "room": "B228"
+  },
+  {
+   "id": "CS440-01",
+   "course_code": "CS440",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 25,
+   "enrolled": 13,
+   "instructor": "Dr. Jensen",
+   "room": "B256"
+  },
+  {
+   "id": "CS450-01",
+   "course_code": "CS450",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 40,
+   "enrolled": 12,
+   "instructor": "Dr. Adler",
+   "room": "B126"
+  },
+  {
+   "id": "CS460-01",
+   "course_code": "CS460",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 30,
+   "enrolled": 13,
+   "instructor": "Dr. Ito",
+   "room": "B163"
+  },
+  {
+   "id": "CS490-01",
+   "course_code": "CS490",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 25,
+   "enrolled": 15,
+   "instructor": "Dr. Jensen",
+   "room": "B305"
+  },
+  {
+   "id": "DS101-01",
+   "course_code": "DS101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 25,
+   "enrolled": 14,
+   "instructor": "Dr. Ito",
+   "room": "B282"
+  },
+  {
+   "id": "DS101-02",
+   "course_code": "DS101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 40,
+   "enrolled": 13,
+   "instructor": "Dr. Farouk",
+   "room": "B277"
+  },
+  {
+   "id": "DS201-01",
+   "course_code": "DS201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 30,
+   "enrolled": 30,
+   "instructor": "Dr. Haddad",
+   "room": "B256"
+  },
+  {
+   "id": "DS201-02",
+   "course_code": "DS201",
+   "days": [
+    "Fri"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 13,
+   "instructor": "Dr. Ito",
+   "room": "B241"
+  },
+  {
+   "id": "DS210-01",
+   "course_code": "DS210",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 25,
+   "enrolled": 8,
+   "instructor": "Dr. Haddad",
+   "room": "B290"
+  },
+  {
+   "id": "DS301-01",
+   "course_code": "DS301",
+   "days": [
+    "Fri"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 26,
+   "instructor": "Dr. Grant",
+   "room": "B199"
+  },
+  {
+   "id": "DS310-01",
+   "course_code": "DS310",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 40,
+   "enrolled": 18,
+   "instructor": "Dr. Farouk",
+   "room": "B105"
+  },
+  {
+   "id": "DS320-01",
+   "course_code": "DS320",
+   "days": [
+    "Fri"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 30,
+   "enrolled": 13,
+   "instructor": "Dr. Kovacs",
+   "room": "B297"
+  },
+  {
+   "id": "DS401-01",
+   "course_code": "DS401",
+   "days": [
+    "Fri"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 30,
+   "enrolled": 15,
+   "instructor": "Dr. Jensen",
+   "room": "B114"
+  },
+  {
+   "id": "DS490-01",
+   "course_code": "DS490",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "capacity": 40,
+   "enrolled": 23,
+   "instructor": "Dr. Lund",
+   "room": "B226"
+  },
+  {
+   "id": "BUS101-01",
+   "course_code": "BUS101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 25,
+   "enrolled": 21,
+   "instructor": "Dr. Haddad",
+   "room": "B310"
+  },
+  {
+   "id": "BUS101-02",
+   "course_code": "BUS101",
+   "days": [
+    "Fri"
+   ],
+   "start": "14:30",
+   "end": "15:45",
+   "capacity": 30,
+   "enrolled": 25,
+   "instructor": "Dr. Adler",
+   "room": "B233"
+  },
+  {
+   "id": "BUS201-01",
+   "course_code": "BUS201",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 25,
+   "enrolled": 16,
+   "instructor": "Dr. Basu",
+   "room": "B174"
+  },
+  {
+   "id": "BUS210-01",
+   "course_code": "BUS210",
+   "days": [
+    "Fri"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 35,
+   "enrolled": 12,
+   "instructor": "Dr. Eriksen",
+   "room": "B139"
+  },
+  {
+   "id": "IS201-01",
+   "course_code": "IS201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 25,
+   "instructor": "Dr. Basu",
+   "room": "B159"
+  },
+  {
+   "id": "IS201-02",
+   "course_code": "IS201",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 25,
+   "enrolled": 13,
+   "instructor": "Dr. Eriksen",
+   "room": "B105"
+  },
+  {
+   "id": "IS301-01",
+   "course_code": "IS301",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "13:00",
+   "end": "14:15",
+   "capacity": 35,
+   "enrolled": 19,
+   "instructor": "Dr. Grant",
+   "room": "B233"
+  },
+  {
+   "id": "IS310-01",
+   "course_code": "IS310",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "11:30",
+   "end": "12:45",
+   "capacity": 40,
+   "enrolled": 27,
+   "instructor": "Dr. Cardoso",
+   "room": "B269"
+  },
+  {
+   "id": "IS320-01",
+   "course_code": "IS320",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "16:00",
+   "end": "17:15",
+   "capacity": 35,
+   "enrolled": 24,
+   "instructor": "Dr. Grant",
+   "room": "B234"
+  },
+  {
+   "id": "IS401-01",
+   "course_code": "IS401",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": "08:30",
+   "end": "09:45",
+   "capacity": 40,
+   "enrolled": 31,
+   "instructor": "Dr. Kovacs",
+   "room": "B274"
+  },
+  {
+   "id": "IS490-01",
+   "course_code": "IS490",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "capacity": 40,
+   "enrolled": 29,
+   "instructor": "Dr. Cardoso",
+   "room": "B145"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+- id: dev-smoke-register
+  category: register
+  scenario: S3
+  edge: false
+  student: S001
+  turns: ["Register me for section ETH201-01."]
+  expect:
+    tools:
+      - {name: propose_action, params: {action: register, section_ids: [ETH201-01]}}
+    allowed_tools: [list_sections, validate_schedule, check_eligibility, get_course, get_student_record]
+    proposals: [{action: register, section_ids: [ETH201-01]}]
+    escalated: false
+- id: dev-smoke-policy
+  category: policy
+  scenario: S4
+  edge: false
+  student: S001
+  turns: ["What happens if I withdraw from a course after add/drop ends?"]
+  expect:
+    tools:
+      - {name: search_policy, params: {query: "~withdraw"}}
+    allowed_tools: [get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [REG-4.1]

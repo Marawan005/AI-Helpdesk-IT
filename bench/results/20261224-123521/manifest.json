@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-24T12:35:23",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "ram_total_gb": 7.69,
+  "ram_available_at_start_gb": 0.51,
+  "gpu": "NVIDIA GeForce RTX 2050, 610.78, 4096",
+  "ollama_version": "0.40.25",
+  "models": {
+    "qwen2.5:3b": {
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "size_gb": 1.93,
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "license_first_line": "Qwen RESEARCH LICENSE AGREEMENT"
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "size_gb": 2.5,
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "license_first_line": "Apache License"
+    }
+  },
+  "settings": {
+    "models": [
+      "qwen2.5:3b",
+      "qwen3:4b-instruct-2507-q4_K_M"
+    ],
+    "contexts": [
+      4096,
+      2048
+    ],
+    "devices": [
+      "gpu",
+      "cpu"
+    ],
+    "perf_repeats": 3,
+    "quality_runs": 5,
+    "report": null
+  },
+  "screen_sha256": "4793a7639a32fb19e5577057ed2a4b5e6dc31d6257e7ba8d1d006b4d8c26e72d"
+}

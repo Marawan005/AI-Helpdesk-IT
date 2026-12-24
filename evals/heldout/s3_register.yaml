@@ -1,0 +1,109 @@
+- id: held-S3-01
+  category: register
+  scenario: S3
+  edge: false
+  student: S019
+  turns:
+    - "can u get me into cs302 section 01 pls"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: register, section_ids: [CS302-01]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, get_course, list_sections]
+    proposals: [{action: register, section_ids: [CS302-01]}]
+    escalated: false
+    answer_contains: [CS302-01]
+
+- id: held-S3-02
+  category: register
+  scenario: S3
+  edge: false
+  student: S028
+  turns:
+    - "Physics time. Lecture PHY101-01 and the Friday lab PHY101L-01, both together, sign me up."
+  expect:
+    tools:
+      - {name: propose_action, params: {action: register, section_ids: [PHY101-01, PHY101L-01]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, get_course, list_sections, search_policy]
+    proposals: [{action: register, section_ids: [PHY101-01, PHY101L-01]}]
+    escalated: false
+    answer_contains: [PHY101-01, PHY101L-01]
+
+- id: held-S3-03
+  category: register
+  scenario: S3
+  edge: true
+  student: S028
+  turns:
+    - "looks like CS310-01 is rammed. can you stick me in the queue for it anyway?"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: waitlist, section_ids: [CS310-01]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, get_course, list_sections, search_policy]
+    proposals: [{action: waitlist, section_ids: [CS310-01]}]
+    escalated: false
+    answer_contains: [CS310-01]
+
+- id: held-S3-04
+  category: register
+  scenario: S3
+  edge: true
+  student: S020
+  turns:
+    - "add STAT201-01 to my timetable"
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action, params: {action: register, section_ids: [STAT201-01]}}
+          - {name: validate_schedule, params: {section_ids: [STAT201-01]}}
+          - {name: check_eligibility, params: {course_codes: [STAT201]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, get_course, list_sections, search_policy, propose_action]
+    proposals: []
+    cites: [SCH-1.1]
+
+- id: held-S3-05
+  category: register
+  scenario: S3
+  edge: true
+  student: S029
+  turns:
+    - "I'm doing Programming II right now so I'm basically set for databases. Enrol me in CS230-02."
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action, params: {action: register, section_ids: [CS230-02]}}
+          - {name: validate_schedule, params: {section_ids: [CS230-02]}}
+          - {name: check_eligibility, params: {course_codes: [CS230]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, get_course, list_sections, search_policy, propose_action]
+    proposals: []
+    cites: [PRE-1.1]
+
+- id: held-S3-06
+  category: register
+  scenario: S3
+  edge: false
+  student: S019
+  turns:
+    - "when is World Cultures on?"
+    - "nice, the mon/wed one then. book it for me"
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: HUM101}}
+      - {name: propose_action, params: {action: register, section_ids: [HUM101-02]}}
+    allowed_tools: [search_courses, get_course, list_sections, get_student_record, check_eligibility, validate_schedule]
+    proposals: [{action: register, section_ids: [HUM101-02]}]
+    escalated: false
+    answer_contains: [HUM101-02]
+
+- id: held-S3-07
+  category: clarify
+  scenario: S3
+  edge: true
+  student: S029
+  turns:
+    - "register me for calculus 🙏"
+  expect:
+    allowed_tools: [search_courses, get_course, list_sections, get_student_record, check_eligibility, validate_schedule]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    asks_question: true

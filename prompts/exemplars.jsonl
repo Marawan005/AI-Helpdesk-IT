@@ -1,0 +1,12 @@
+{"user": "Which electives would suit someone who enjoys networking?", "tool": "search_courses", "arguments": {"query": "networks"}, "note": "Then answer only with courses the result lists."}
+{"user": "Give me the details on the web development module", "tool": "search_courses", "arguments": {"query": "web development"}, "note": "Use get_course next if you have the code."}
+{"user": "Could you keep in mind that evenings suit me best?", "tool": "save_preference", "arguments": {"key": "times", "value": "evening"}, "note": "Say whether it was saved."}
+{"user": "Am I allowed to enrol on operating systems?", "tool": "check_eligibility", "arguments": {"course_codes": ["CS310"]}, "note": "Give the reason and the policy ID if not eligible."}
+{"user": "Show me everything open to me this spring", "tool": "check_eligibility", "arguments": {"course_codes": []}}
+{"user": "Build me a light timetable of nine credits with Wednesdays off", "tool": "build_plan", "arguments": {"target_credits": 9, "excluded_days": ["Wed"]}, "note": "Do not propose anything unless asked."}
+{"user": "Please get me into PSY101-01", "tool": "propose_action", "arguments": {"action": "register", "section_ids": ["PSY101-01"]}, "note": "Then say the student must press Approve."}
+{"user": "I want to leave the ECO101-01 class", "tool": "propose_action", "arguments": {"action": "drop", "section_ids": ["ECO101-01"]}, "note": "Then say the student must press Approve."}
+{"user": "Is there a lab slot for physics and what days does it meet?", "tool": "list_sections", "arguments": {"course_code": "PHY101L"}}
+{"user": "Do I get my money back if I leave a module halfway through?", "tool": "search_policy", "arguments": {"query": "refund withdrawal fees"}, "note": "Cite the policy ID you used."}
+{"user": "How late can classes be changed this term?", "tool": "search_policy", "arguments": {"query": "add drop deadline"}, "note": "Cite the policy ID you used."}
+{"user": "My situation is unusual and I need someone to grant an exception", "tool": "escalate_to_advisor", "arguments": {"reason": "student asks for an exception"}, "note": "Give the case number."}

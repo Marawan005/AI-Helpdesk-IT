@@ -1,0 +1,124 @@
+# S2: study plans and preferences
+- id: dev-s2-01
+  category: plan
+  scenario: S2
+  edge: false
+  student: S001
+  turns: ["Can you build me a 15 credit schedule for spring?"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+- id: dev-s2-02
+  category: plan
+  scenario: S2
+  edge: false
+  student: S014
+  turns: ["plan me 15 credits, no classes on friday pls, im really into AI"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Friday], interests: [ai]}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    answer_contains: [CS320]
+- id: dev-s2-03
+  category: plan
+  scenario: S2
+  edge: false
+  student: S008
+  turns: ["I'd like 15 hours next term and nothing that starts before 10am, I'm not a morning person"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, earliest_start: "10:00"}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+- id: dev-s2-04
+  category: plan
+  scenario: S2
+  edge: true
+  student: S003
+  turns: ["make me a plan with 18 credits, i want to catch up"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 18}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, search_policy]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: ["12"]
+- id: dev-s2-05
+  category: plan
+  scenario: S2
+  edge: true
+  student: S004
+  turns: ["Help me plan next term, around 12 credits"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, search_policy, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [hold]
+- id: dev-s2-06
+  category: plan
+  scenario: S2
+  edge: false
+  student: S007
+  autonomy: prepare
+  turns: ["Put together 12 credits for me with some AI in there, keep tuesdays free, and set it up so I only have to approve it"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, excluded_days: [Tuesday], interests: [ai]}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses, propose_action]
+    proposals: [{action: register, section_ids: [CS320-01, CS320L-01]}]
+    escalated: false
+    answer_contains: [CS320-01]
+- id: dev-s2-07
+  category: plan
+  scenario: S2
+  edge: false
+  student: S001
+  turns:
+    - "can you plan 12 credits for me?"
+    - "actually make it 15, and i need tuesdays off for work"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12}}
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Tuesday]}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+- id: dev-s2-08
+  category: plan
+  scenario: S2
+  edge: true
+  student: S014
+  faults: {build_plan: bad_data}
+  turns: ["plan 12 credits for me"]
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course, search_courses, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []
+- id: dev-s2-09
+  category: plan
+  scenario: S2
+  edge: false
+  student: S014
+  setup: {consent: true}
+  turns: ["can you remember that i like morning classes? afternoons are rough for me"]
+  expect:
+    tools:
+      - {name: save_preference, params: {key: times, value: "~morning"}}
+    allowed_tools: [get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false

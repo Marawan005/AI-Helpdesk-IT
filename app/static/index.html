@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartEnroll AI</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f5f6f8; --card:#fff; --text:#1b1f24; --muted:#59636e;
+          --line:#d3d9e0; --accent:#1f5fbf; --good:#1a7f37; --warn:#8a5a00; --bad:#b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171b; --card:#1d2127; --text:#e8eaed; --muted:#9aa4af; --line:#343b44;
+            --accent:#7fb0ff; --good:#5fd08a; --warn:#f0b44c; --bad:#ff8a80; }
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header, main { max-width:1100px; margin:0 auto; padding:10px 14px; }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  h1 { font-size:20px; margin:0 auto 0 0; }
+  h2 { font-size:16px; margin:0 0 8px; }
+  button, input, select, textarea { font:inherit; color:inherit; background:var(--card);
+          border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
+  button { cursor:pointer; }
+  button:disabled, textarea:disabled, select:disabled { opacity:.5; cursor:default; }
+  button.primary, button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  input, textarea { width:100%; }
+  input[type="checkbox"] { width:auto; }
+  label { display:block; margin:8px 0 3px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px;
+          overflow-wrap:anywhere; }
+  .narrow { max-width:380px; margin:20px auto; }
+  .columns { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); gap:12px; }
+  @media (max-width: 800px) { .columns { grid-template-columns:minmax(0, 1fr); } }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .row input { flex:1; width:auto; min-width:140px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .pre { white-space:pre-wrap; }
+  .error { color:var(--bad); }
+  .good { color:var(--good); }
+  .warn { color:var(--warn); }
+  .banner { border:2px solid var(--warn); color:var(--warn); font-weight:700; text-align:center; }
+  .badge { display:inline-block; border:1px solid currentColor; border-radius:10px; padding:0 8px; font-weight:600; }
+  .item { border-top:1px solid var(--line); padding:8px 0; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; vertical-align:top; border-top:1px solid var(--line); padding:4px 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SmartEnroll AI</h1>
+  <button id="tabStudent" type="button" aria-pressed="true">Student</button>
+  <button id="tabAdvisor" type="button" aria-pressed="false">Advisor</button>
+  <span id="who" class="muted"></span>
+  <button id="signOut" type="button" hidden>Sign out</button>
+</header>
+
+<main>
+  <div id="mockBanner" class="card banner" role="alert" hidden>SIMULATED (MOCK) MODEL: answers are scripted test output, not real advice.</div>
+  <div id="healthBanner" class="card banner" role="alert" hidden></div>
+
+  <section id="studentView">
+    <form id="studentLogin" class="card narrow">
+      <h2>Student sign-in</h2>
+      <label for="sid">Student id</label>
+      <input id="sid" required maxlength="10" autocomplete="username" placeholder="S001">
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" required maxlength="40" autocomplete="current-password">
+      <p class="muted">Demo system: the PINs are listed in data/seed/students.json.</p>
+      <button class="primary">Sign in</button>
+      <p id="studentError" class="error" role="alert"></p>
+    </form>
+
+    <div id="studentApp" class="columns" hidden>
+      <div>
+        <div id="log" aria-live="polite"></div>
+        <form id="chatForm" class="card">
+          <label for="autonomy">How much may the assistant do?</label>
+          <select id="autonomy">
+            <option value="advise">Advise only</option>
+            <option value="propose" selected>Propose</option>
+            <option value="prepare">Prepare a plan</option>
+          </select>
+          <div id="autonomyHelp" class="muted"></div>
+          <label for="message">Your question</label>
+          <textarea id="message" rows="3" required maxlength="4000"></textarea>
+          <div class="row">
+            <button id="send" class="primary">Send</button>
+            <span id="waiting" class="muted" role="status"></span>
+          </div>
+          <p id="chatError" class="error" role="alert"></p>
+        </form>
+      </div>
+      <aside>
+        <div class="card">
+          <h2>Pending approval</h2>
+          <div id="approvalResult" role="status"></div>
+          <div id="proposals"></div>
+        </div>
+        <div class="card">
+          <h2>My record</h2>
+          <div id="record"></div>
+        </div>
+        <div class="card">
+          <h2>Preference memory</h2>
+          <label><input id="consent" type="checkbox"> Allow the assistant to remember my preferences</label>
+          <p class="muted">Tell the assistant your preferred days, times, interests or load. Unticking deletes them.</p>
+          <ul id="preferences"></ul>
+          <button id="forget" type="button">Delete saved preferences</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="advisorView" hidden>
+    <form id="advisorLogin" class="card narrow">
+      <h2>Advisor sign-in</h2>
+      <label for="advisorPin">Advisor PIN</label>
+      <input id="advisorPin" type="password" required maxlength="80" autocomplete="current-password">
+      <div class="row"><button class="primary">Sign in</button></div>
+      <p id="advisorError" class="error" role="alert"></p>
+    </form>
+    <div id="advisorApp" hidden>
+      <div class="row"><button id="reload" type="button">Refresh</button><span id="advisorStatus" role="status"></span></div>
+      <div class="card"><h2>Open cases</h2><div id="cases"></div></div>
+      <div class="card">
+        <h2>Audit log (latest 100)</h2>
+        <p id="chain"></p>
+        <div class="scroll"><table>
+          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead>
+          <tbody id="audit"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+// All server and user text goes through textContent, so it can never run as HTML.
+function el(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+function box(className, ...children) {
+  const node = el("div", "", className);
+  node.append(...children);
+  return node;
+}
+function button(text, onClick, className = "") {
+  const node = el("button", text, className);
+  node.type = "button";
+  node.onclick = onClick;
+  return node;
+}
+
+// Sign-ins live in sessionStorage: they survive a reload and vanish when the tab closes.
+const saved = (role) => JSON.parse(sessionStorage.getItem(role) || "null");
+const save = (role, value) => sessionStorage.setItem(role, JSON.stringify(value));
+let view = "student";
+
+async function api(path, { role, method = "GET", body } = {}) {
+  const token = role ? saved(role)?.token : null;
+  const headers = {};
+  if (token) headers.Authorization = "Bearer " + token;
+  if (body) headers["Content-Type"] = "application/json";
+  let response, data;
+  try {
+    response = await fetch(path, { method, headers, body: body && JSON.stringify(body) });
+    data = await response.json();
+  } catch {
+    throw new Error(response ? `The server returned an error (${response.status}).` : "Cannot reach the server. Is it running?");
+  }
+  // The user signed out (or in again) while we were waiting: drop this reply silently.
+  if (role && saved(role)?.token !== token) throw new Error("");
+  if (response.status === 401 && role) {
+    signOut(role, "Your session expired. Please sign in again.");
+    throw new Error("");
+  }
+  if (!response.ok) {
+    const detail = Array.isArray(data.detail) ? data.detail.map((d) => d.msg).join("; ") : data.detail;
+    throw new Error(detail || `Request failed (${response.status}).`);
+  }
+  return data;
+}
+
+// Runs an action and shows any failure in the given element.
+async function attempt(errorId, action) {
+  $(errorId).textContent = "";
+  try { await action(); } catch (error) { $(errorId).textContent = error.message; }
+}
+
+function render() {
+  const student = saved("student"), advisor = saved("advisor");
+  $("studentView").hidden = view !== "student";
+  $("advisorView").hidden = view !== "advisor";
+  $("tabStudent").setAttribute("aria-pressed", view === "student");
+  $("tabAdvisor").setAttribute("aria-pressed", view === "advisor");
+  $("studentLogin").hidden = !!student;
+  $("studentApp").hidden = !student;
+  $("advisorLogin").hidden = !!advisor;
+  $("advisorApp").hidden = !advisor;
+  const current = view === "student" ? student : advisor;
+  $("signOut").hidden = !current;
+  $("who").textContent = current ? (view === "student" ? `${current.name} (${current.id})` : "Advisor") : "";
+}
+
+function signOut(role, reason = "") {
+  sessionStorage.removeItem(role);
+  if (role === "student") {
+    for (const id of ["log", "record", "proposals", "preferences", "approvalResult", "chatError"]) $(id).replaceChildren();
+    $("message").value = "";
+    $("consent").checked = false;
+    setWaiting(false);
+  } else {
+    for (const id of ["cases", "audit", "chain", "advisorStatus"]) $(id).replaceChildren();
+  }
+  $(role + "Error").textContent = reason;
+  render();
+}
+
+// ---- Student record, preferences and approvals ----
+async function refresh() {
+  const me = await api("/api/me", { role: "student" });
+  const list = el("ul");
+  for (const s of me.registered) list.append(el("li", `${s.id} ${s.title}: ${s.days.join("/")} ${s.start}-${s.end}`));
+  $("record").replaceChildren(
+    el("div", me.program), el("div", `Standing: ${me.standing}`),
+    el("div", `Holds: ${me.holds.join(", ") || "none"}`, me.holds.length ? "warn" : ""),
+    el("div", `Credits: ${me.credits} of ${me.credit_limit} (${me.term})`),
+    el("div", "Registered sections:"), me.registered.length ? list : el("div", "None", "muted"),
+    el("div", `Waitlisted: ${me.waitlisted.join(", ") || "none"}`));
+  const preferences = Object.entries(me.preferences);
+  $("preferences").replaceChildren(...preferences.map(([key, value]) => el("li", `${key}: ${value}`)));
+  if (!preferences.length) $("preferences").append(el("li", "Nothing saved.", "muted"));
+  $("consent").checked = me.consent;
+  await loadProposals();
+}
+
+async function loadProposals() {
+  const proposals = await api("/api/proposals", { role: "student" });
+  $("proposals").replaceChildren();
+  if (!proposals.length) $("proposals").append(el("div", "Nothing is waiting for you.", "muted"));
+  for (const p of proposals) {
+    const timer = el("div", "", "muted");
+    timer.dataset.expires = p.expires_at;
+    const item = box("item", el("strong", `${p.action.toUpperCase()}: ${p.section_ids.join(", ")}`));
+    for (const w of p.warnings) item.append(el("div", `Warning: ${w.message} [${w.policy}]`, "warn"));
+    item.append(timer, box("row", button("Approve", () => decide(p, true), "primary"),
+                                  button("Reject", () => decide(p, false))));
+    $("proposals").append(item);
+  }
+  tick();
+}
+
+// Only these buttons can change a registration: the model never sees the approval token.
+async function decide(proposal, approve) {
+  for (const b of $("proposals").querySelectorAll("button")) b.disabled = true;
+  await attempt("approvalResult", async () => {
+    const path = `/api/proposals/${encodeURIComponent(proposal.id)}/${approve ? "approve" : "reject"}`;
+    const outcome = await api(path, { role: "student", method: "POST", body: approve ? { token: proposal.token } : undefined });
+    const what = `${proposal.action} ${proposal.section_ids.join(", ")}`;
+    const issues = (outcome.error?.issues || []).map((i) => i.message).join(" ");
+    $("approvalResult").append(el("p",
+      outcome.ok ? (approve ? `Done: ${what}.` : `Rejected: ${what}. Nothing changed.`)
+                 : `Not done: ${outcome.error.message} ${issues}`,
+      outcome.ok ? "good" : "error"));
+  });
+  if (saved("student")) await attempt("chatError", refresh);
+}
+
+// Once a second: update the time left and reload when a request runs out.
+function tick() {
+  for (const timer of $("proposals").querySelectorAll("[data-expires]")) {
+    const left = Math.max(0, Math.round(timer.dataset.expires - Date.now() / 1000));
+    timer.textContent = `Time left: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (left === 0) {
+      delete timer.dataset.expires;
+      attempt("chatError", loadProposals);
+    }
+  }
+}
+setInterval(tick, 1000);
+
+// ---- Chat ----
+let waitTimer = null;
+function setWaiting(waiting) {
+  clearInterval(waitTimer);
+  $("waiting").textContent = "";
+  for (const id of ["message", "send", "autonomy"]) $(id).disabled = waiting;
+  if (!waiting) return;
+  const start = Date.now();
+  const show = () => { $("waiting").textContent = `Thinking… ${Math.round((Date.now() - start) / 1000)} s (this can take a minute)`; };
+  show();
+  waitTimer = setInterval(show, 1000);
+}
+
+function answerCard(question, reply) {
+  const colour = { High: "good", Medium: "warn", Low: "error" }[reply.confidence.level];
+  const card = box("card",
+    el("p", "You: " + question, "pre muted"),
+    el("p", reply.answer, "pre"),
+    box(colour, el("span", `Confidence: ${reply.confidence.level}`, "badge")),
+    el("div", "Why: " + reply.confidence.reasons.join("; "), "muted"));
+  if (reply.citations.length) {
+    card.append(el("div", "Policy sections: " + reply.citations.map((c) => `[${c.id}] ${c.title}`).join("; "), "muted"));
+  }
+  if (reply.escalation) card.append(el("p", `Sent to a human advisor: case ${reply.escalation}`, "warn"));
+
+  const checked = el("details");
+  checked.append(el("summary", `What I checked (${reply.tool_calls.length})`));
+  for (const call of reply.tool_calls) {
+    checked.append(el("div", `${call.name}: ${call.ok ? "ok" : "error " + call.error}`, call.ok ? "muted" : "error"));
+  }
+  if (!reply.tool_calls.length) checked.append(el("div", "No records were looked up.", "muted"));
+  card.append(checked, feedbackRow(reply.trace_id));
+  return card;
+}
+
+function feedbackRow(traceId) {
+  const comment = el("input");
+  comment.maxLength = 500;
+  comment.placeholder = "Comment (optional)";
+  comment.setAttribute("aria-label", "Feedback comment");
+  const status = el("span", "", "muted");
+  status.setAttribute("role", "status");
+  const row = box("row", el("span", "Was this helpful?"));
+  const send = async (helpful) => {
+    try {
+      await api("/api/feedback", { role: "student", method: "POST", body: { trace_id: traceId, helpful, comment: comment.value } });
+      row.replaceChildren(el("span", "Thanks for your feedback.", "muted"));
+    } catch (error) { status.textContent = error.message; }
+  };
+  row.append(button("Yes", () => send(true)), button("No", () => send(false)), comment, status);
+  return row;
+}
+
+$("chatForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const message = $("message").value.trim();
+  const token = saved("student")?.token;
+  if (!message || $("send").disabled) return;
+  setWaiting(true);
+  await attempt("chatError", async () => {
+    const body = { message, autonomy: $("autonomy").value, session_id: saved("student").session_id };
+    const reply = await api("/api/chat", { role: "student", method: "POST", body });
+    save("student", { ...saved("student"), session_id: reply.session_id });
+    const card = answerCard(message, reply);
+    $("log").append(card);
+    $("message").value = "";
+    $("approvalResult").replaceChildren();
+    card.scrollIntoView({ block: "nearest" });
+    await refresh();
+  });
+  if (saved("student")?.token === token) setWaiting(false);
+};
+$("message").onkeydown = (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    $("chatForm").requestSubmit();
+  }
+};
+
+const AUTONOMY_HELP = {
+  advise: "Explains your options and the steps. It never prepares a registration request.",
+  propose: "May prepare a request when you ask. Nothing changes until you press Approve.",
+  prepare: "Builds a schedule plan and prepares the registration request for you to approve.",
+};
+$("autonomy").onchange = () => { $("autonomyHelp").textContent = AUTONOMY_HELP[$("autonomy").value]; };
+$("autonomy").onchange();
+
+$("consent").onchange = () => attempt("chatError", async () => {
+  const allowed = $("consent").checked;
+  await api("/api/preferences/consent", { role: "student", method: "POST", body: { allowed } });
+  await refresh();
+});
+$("forget").onclick = () => attempt("chatError", async () => {
+  await api("/api/preferences", { role: "student", method: "DELETE" });
+  await refresh();
+});
+
+// ---- Advisor ----
+const when = (seconds) => new Date(seconds * 1000).toLocaleString();
+
+async function loadAdvisor() {
+  const cases = await api("/api/advisor/cases", { role: "advisor" });
+  const log = await api("/api/advisor/audit", { role: "advisor" });
+  $("cases").replaceChildren(...cases.map(caseItem));
+  if (!cases.length) $("cases").append(el("div", "No open cases.", "muted"));
+  $("chain").textContent = log.chain_intact ? "Hash chain intact: no entry has been altered."
+                                            : "WARNING: the hash chain is broken. The log was altered.";
+  $("chain").className = log.chain_intact ? "good" : "error";
+  $("audit").replaceChildren(...log.entries.map((entry) => {
+    const row = el("tr");
+    row.append(...[when(entry.ts), entry.actor, entry.action, entry.detail].map((text) => el("td", text)));
+    return row;
+  }));
+}
+
+function caseItem(item) {
+  const node = box("item", el("strong", `${item.id}: ${item.category}`),
+                   el("div", `Student ${item.student_id}, opened ${when(item.created_at)}`, "muted"));
+  const { message, reason, student, history, checks } = item.data;
+  for (const [label, text] of [["Reason", reason], ["Student wrote", message], ["Student summary", student]]) {
+    if (text) node.append(el("div", `${label}: ${text}`, "pre"));
+  }
+  for (const [label, value] of [["Earlier conversation", history], ["Checks run", checks]]) {
+    if (!value?.length) continue;
+    const details = el("details");
+    details.append(el("summary", label), el("div", JSON.stringify(value, null, 2), "pre muted"));
+    node.append(details);
+  }
+  const note = el("input");
+  note.maxLength = 500;
+  note.placeholder = "Closing note";
+  note.setAttribute("aria-label", `Closing note for ${item.id}`);
+  const close = () => attempt("advisorStatus", async () => {
+    await api(`/api/advisor/cases/${encodeURIComponent(item.id)}/close`, { role: "advisor", method: "POST", body: { note: note.value } });
+    await loadAdvisor();
+  });
+  node.append(box("row", note, button("Close case", close)));
+  return node;
+}
+
+// ---- Sign-in, tabs and health banners ----
+$("studentLogin").onsubmit = (event) => {
+  event.preventDefault();
+  attempt("studentError", async () => {
+    const data = await api("/api/login", { method: "POST", body: { student_id: $("sid").value.trim(), pin: $("pin").value } });
+    $("pin").value = "";
+    save("student", { token: data.token, id: data.student_id, name: data.name });
+    render();
+    await attempt("chatError", refresh);
+  });
+};
+$("advisorLogin").onsubmit = (event) => {
+  event.preventDefault();
+  attempt("advisorError", async () => {
+    const data = await api("/api/advisor/login", { method: "POST", body: { pin: $("advisorPin").value } });
+    $("advisorPin").value = "";
+    save("advisor", { token: data.token });
+    render();
+    await attempt("advisorStatus", loadAdvisor);
+  });
+};
+function show(name) {
+  view = name;
+  render();
+  if (name === "advisor" && saved("advisor")) attempt("advisorStatus", loadAdvisor);
+}
+$("tabStudent").onclick = () => show("student");
+$("tabAdvisor").onclick = () => show("advisor");
+$("signOut").onclick = async () => {
+  const role = view;
+  // End the session on the server too; sign out locally even if that call fails.
+  await api("/api/logout", { role, method: "POST" }).catch(() => {});
+  signOut(role);
+};
+$("reload").onclick = () => attempt("advisorStatus", loadAdvisor);
+
+async function checkHealth() {
+  let warning = "";
+  try {
+    const health = await api("/health");
+    $("mockBanner").hidden = health.llm.provider !== "mock";
+    if (health.status === "degraded") {
+      warning = `Degraded: the model ${health.llm.model} is ${health.llm.reachable ? "not installed" : "not reachable"}. Answers will be limited.`;
+    }
+  } catch (error) { warning = error.message; }
+  $("healthBanner").textContent = warning;
+  $("healthBanner").hidden = !warning;
+}
+checkHealth();
+setInterval(checkHealth, 30000);
+render();
+if (saved("student")) attempt("chatError", refresh);
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: smartenroll
+  folder: SmartEnroll
+  interval: 10s
+  rules:
+  - uid: se-tool-errors
+    title: Tool error rate above 10%
+    condition: B
+    for: 1m
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: sum(rate(se_tool_errors_total[2m])) / clamp_min(sum(rate(se_tool_calls_total[2m])), 0.001)
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.1
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: Check which tool fails on the dashboard; turn off any injected fault.
+  - uid: se-latency
+    title: p95 turn latency above 45 s
+    condition: B
+    for: 1m
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: histogram_quantile(0.95, sum by (le) (rate(se_turn_duration_seconds_bucket[5m])))
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 45
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: Check queue wait and model latency; confirm the model is on the GPU.
+  - uid: se-unauthorized
+    title: Approval attempt with a wrong token or wrong student
+    condition: B
+    for: 0s
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: sum(increase(se_unauthorized_blocked_total[5m]))
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: Read the audit log; nothing was committed.
+  - uid: se-guard
+    title: Burst of blocked inputs
+    condition: B
+    for: 0s
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: sum(increase(se_guard_blocks_total[5m]))
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 5
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: 'Possible attack: review the redacted logs.'
+  - uid: se-drift
+    title: Intent mix has drifted (PSI above 0.2)
+    condition: B
+    for: 30s
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: max(se_drift_psi)
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.2
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: Compare recent traffic with the design mix; add eval cases for the new requests.
+  - uid: se-tokens
+    title: Token use above budget
+    condition: B
+    for: 2m
+    data:
+    - refId: A
+      datasourceUid: prometheus
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        refId: A
+        expr: sum(rate(se_tokens_total[5m])) * 60
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 60000
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      summary: Look for loops or oversized context.

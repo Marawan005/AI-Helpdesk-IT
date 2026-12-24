@@ -1,0 +1,11 @@
+# Laptop mode: use the natively installed Ollama; skip the Ollama containers.
+services:
+  app:
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: !reset {}
+  ollama:
+    profiles: [bundled-llm]
+  ollama-pull:
+    profiles: [bundled-llm]

@@ -1,0 +1,11 @@
+{
+ "config": {
+  "llm_provider": "none",
+  "llm_model": "keyword-workflow"
+ },
+ "runs": 5,
+ "cases": 80,
+ "dataset_hash": "87bd2536aa290554",
+ "code_hash": "069b96b58592435b",
+ "started": "2026-12-24T12:51:43"
+}
