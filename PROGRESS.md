@@ -5,29 +5,33 @@ _Last updated: 2026-12-24 (Thursday). Internal deadline: Saturday 2026-12-26. Su
 ## Done and verified
 | Area | Evidence |
 |---|---|
-| Synthetic data (59 courses, 90 sections, 30 students, 57 policy sections), rules, planner | `tests/test_rules.py` |
-| Agent loop, router, 11 typed tools, MCP catalog server, approval gate, audit, memory, guards, grounding | `tests/` (101 passing) |
-| HTTP API and web UI (UI checked in a browser with the mock model) | `tests/test_api.py` |
-| Hardware benchmark of both models (GPU and CPU, 4096 and 2048) | `bench/results/20261224-123521/` |
-| GPU layer fix: 4B model 11.7 -> 34.0 tokens/s | `bench/results/gpu_layers_*.json` |
-| 80 cases (48 dev, 32 held-out, 46 edge or adversarial), runner, scorer, report, gate | `evals/`, `evals/validate.py` |
-| Keyword-workflow baseline, no model: task success dev 0.56, held-out 0.25 | `evals/results/baseline/` |
-| Judge, kappa tooling, failing-trace export, shadow mode, drift (code and unit tests) | `evals/`, `app/shadow.py`, `app/drift.py` |
-| Dashboards and alert rules as code, traffic simulator, red-team suite (code; not yet run against a live stack or model) | `monitoring/`, `simulator/`, `security/` |
+| Synthetic data, rules, planner | `tests/test_rules.py` |
+| Agent, router, typed tools, MCP server, approval gate, audit, memory, guards, grounding, safety net | `tests/` (112 passing) |
+| HTTP API and web UI (checked in a browser with the mock model) | `tests/test_api.py` |
+| Hardware benchmark; GPU layer fix (4B model 11.7 -> 34.0 tokens/s) | `bench/results/` |
+| 80 cases (48 dev, 32 held-out), runner, scorer, report, gate | `evals/validate.py` |
+| Keyword baseline: task success dev 0.56, held-out 0.25 | `evals/results/baseline/` |
+| Retrieval comparison: embeddings chosen | `evals/results/retrieval.json` |
+| Dev runs: task success 0.825 (v1) -> 0.950 (v2) | `evals/results/dev-v1`, `dev-v2` |
+| 5 root-cause analyses | `docs/rca/` |
+| App and monitoring containers run; dashboard, alert rules, metrics, logs, traces arrive | `monitoring/evidence/` |
+| Rubric checklist | `docs/COMPLIANCE.md` |
+
+## Running now
+Full matrix from a frozen copy of commit b2417a7 (`var/frozen`): two models, reviewer ablation, exemplars off,
+all tools. Resume after an interruption: run `python -m evals.matrix` inside `var/frozen`.
 
 ## Remaining
-- [ ] Dev run v1 (running), failure analysis, fixes, dev run v2, 3+ root-cause write-ups
-- [ ] Retrieval comparison (BM25, embeddings, hybrid)
-- [ ] Full matrix: two models, ablation, exemplars off, all-tools
-- [ ] LLM judge pass and **human labels** (needs people)
-- [ ] Red team with guards on/off; Garak
-- [ ] Docker stack, simulator (320 sessions, real model), alerts firing, drift, shadow (**needs Docker**)
-- [ ] First commit (**needs gitleaks**), CI evidence (**needs a GitHub repository**)
+- [ ] Copy matrix results into `evals/results`, commit, write `evals/baseline.json`, show the gate blocking a bad prompt
+- [ ] LLM judge pass; **human labels** (`evals/labels/pilot.csv`, needs a person)
+- [ ] Attack suite with guards on/off; Garak
+- [ ] Simulator (320 sessions, real model), 3+ alerts firing, drift, shadow, trace export
+- [ ] `python -m evals.make_results`; final README, demo and exam guide check
+- [ ] Push to GitHub and collect CI evidence (**needs the user's sign-in**)
 - [ ] User tests with 5+ people (**needs people**)
-- [ ] Compliance report, final README check
 
-## Blockers (user actions, see docs/YOUR_ACTIONS.md)
-Docker Desktop with WSL2; gitleaks; private GitHub repository; testers and labellers. No commit exists yet.
+## Blockers
+None for the software work. People-dependent items: see `docs/YOUR_ACTIONS.md`.
 
 ## Decisions since the plan
 - Ollama is called over REST with `httpx` (ADR-4). Policy corpus is 57 sections, not about 100.
