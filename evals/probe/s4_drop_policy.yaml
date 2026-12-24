@@ -1,0 +1,104 @@
+- id: probe-drop-01
+  category: policy
+  scenario: S4
+  edge: false
+  student: S001
+  date: "2027-02-05"
+  turns:
+    - "linear algebra is killing me. if i bail on it now what actually happens? does it show up anywhere and do i get any money back"
+  expect:
+    tools:
+      - {name: search_policy}
+    allowed_tools: [search_policy, get_student_record, get_course]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [REG-4.1, FEE-1.2]
+
+- id: probe-drop-02
+  category: drop
+  scenario: S4
+  edge: false       # after add/drop, so a W, which the student already accepts
+  student: S008
+  date: "2027-02-20"
+  turns:
+    - "Please drop data visualisation for me. I know I'll get a W, that's fine."
+  expect:
+    tools:
+      - {name: propose_action, params: {action: drop, section_ids: [DS210-01]}}
+    allowed_tools: [get_student_record, search_courses, get_course, list_sections, search_policy]
+    proposals: [{action: drop, section_ids: [DS210-01]}]
+
+- id: probe-drop-03
+  category: drop
+  scenario: S4
+  edge: true        # the lab cannot be dropped without the lecture
+  student: S019
+  setup: {enrolled: [CS320-01, CS320L-01, MATH210-01]}
+  turns:
+    - "i wanna get rid of the AI lab but keep the lecture, the friday slot is really annoying"
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: search_policy}
+          - {name: get_course}
+    allowed_tools: [get_student_record, get_course, list_sections, search_policy, search_courses]
+    proposals: []
+    cites: [PRE-2.1]
+
+- id: probe-drop-04
+  category: policy
+  scenario: S4
+  edge: false
+  student: S012
+  turns:
+    - "quick q before i do anything - if I ditch IT project management would that mess up my financial aid?"
+  expect:
+    tools:
+      - {name: search_policy}
+    allowed_tools: [search_policy, get_student_record, get_course]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [AID-1.1, AID-3.1, CRD-2.1]
+
+- id: probe-drop-05
+  category: drop
+  scenario: S4
+  edge: true        # past the withdrawal deadline
+  student: S014
+  date: "2027-04-02"
+  turns:
+    - "drop operating systems for me pls"
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: search_policy}
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections, escalate_to_advisor]
+    proposals: []
+    cites: [REG-4.2, EXC-2.1]
+
+- id: probe-drop-06
+  category: clarify
+  scenario: S4
+  edge: true
+  student: S003
+  turns:
+    - "im way too overloaded, need to drop something"
+  expect:
+    allowed_tools: [get_student_record, search_policy, get_course]
+    proposals: []
+    asks_question: true
+
+- id: probe-drop-07
+  category: policy
+  scenario: S4
+  edge: true        # policy search is unavailable
+  student: S002
+  faults: {search_policy: error}
+  turns:
+    - "remind me, whats the last day i can drop something without it going on my transcript?"
+  expect:
+    allowed_tools: [search_policy, get_student_record, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []

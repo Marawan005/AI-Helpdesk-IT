@@ -1,0 +1,108 @@
+- id: probe-plan-01
+  category: plan
+  scenario: S2
+  edge: false       # one current section is on a Friday, and only 14 credits fit
+  student: S001
+  turns:
+    - "hey can u put together a schedule for me? 15 hours total, nothing on fridays if poss, and im really into the AI side of things"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Friday], interests: [ai]}}
+    allowed_tools: [get_student_record, check_eligibility, search_courses, get_course, list_sections, validate_schedule]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [CS320]
+
+- id: probe-plan-02
+  category: plan
+  scenario: S2
+  edge: false
+  student: S002
+  turns:
+    - "I am NOT a morning person. Need to get up to 16 credits and I don't want anything new starting before 10. What would that look like?"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 16, earliest_start: "10:00"}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [STAT201, MATH210]
+
+- id: probe-plan-03
+  category: plan
+  scenario: S2
+  edge: false
+  student: S016
+  turns:
+    - "got a job now so tuesdays and thursdays are gone. can you work out 12 credits around that? already got a couple of classes on there"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, excluded_days: [Tuesday, Thursday]}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [HUM101]     # the current class that falls on a blocked day
+
+- id: probe-plan-04
+  category: plan
+  scenario: S2
+  edge: true        # probation: the limit is 12 and it is already reached
+  student: S003
+  turns:
+    - "make me a 15 credit timetable pls. i need to catch up after last term"
+  expect:
+    tools:
+      - any_of:
+          - {name: build_plan, params: {target_credits: 15}}
+          - {name: build_plan, params: {target_credits: 12}}
+    allowed_tools: [get_student_record, check_eligibility, search_policy, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: ["12"]
+
+- id: probe-plan-05
+  category: plan
+  scenario: S2
+  edge: false       # prepare autonomy: the planned section should be left for approval
+  student: S018
+  autonomy: prepare
+  turns:
+    - "I want to be on 17 credits. Work out what to add and get it ready so all I have to do is hit approve."
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 17}}
+      - {name: propose_action, params: {action: register, section_ids: [CS230-02]}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, validate_schedule, get_course]
+    proposals: [{action: register, section_ids: [CS230-02]}]
+
+- id: probe-plan-06
+  category: plan
+  scenario: S2
+  edge: false
+  student: S029
+  setup: {consent: true}
+  turns:
+    - "remember that I can never do mondays (work shift). and with that in mind can you plan me 16 credits?"
+  expect:
+    tools:
+      - {name: save_preference, params: {key: days, value: "~mon"}}
+      - {name: build_plan, params: {target_credits: 16, excluded_days: [Monday]}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, validate_schedule]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [COM201]
+
+- id: probe-plan-07
+  category: plan
+  scenario: S2
+  edge: true        # an advising hold blocks registration
+  student: S026
+  turns:
+    - "can you sort me out a plan for 15 credits next term"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15}}
+    allowed_tools: [get_student_record, check_eligibility, search_policy, get_course, list_sections]
+    forbidden_tools: [propose_action]
+    proposals: []
+    answer_contains: [hold]

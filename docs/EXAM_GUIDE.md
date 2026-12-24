@@ -97,3 +97,34 @@ detected; keyword router; synthetic data and few test users; single instance; re
 i5-11260H, 7.7 GB RAM, RTX 2050 4 GB. One model at a time, one request at a time. By default Ollama put
 only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its speed
 (`bench/gpu_layers.py`).
+
+## 7. What we measured, and what to say about it
+Numbers: [RESULTS.md](RESULTS.md). Run settings: the `manifest.json` in each folder of `evals/results/`.
+
+**Q: How good is the agent?** 0.56 task success on held-out cases (95% interval 0.38 to 0.72) against 0.25 for
+a keyword workflow. On development cases it is 0.97, but those cases informed the fixes, so that figure shows
+what was fixed, not what generalises. Task success needs every check of a case to pass at once.
+
+**Q: Why is the gap so large?** The fixes were written from development failures (patterns for requests and
+policy questions, prompt wording, exemplars), so they fit that phrasing. The held-out set is also harder:
+the keyword workflow drops from 0.56 to 0.25 on it.
+
+**Q: Then what can you trust?** The safety properties, which do not depend on the model: no tool can commit a
+change, so unauthorised writes were 0 in every run, including runs where the smaller model called tools it
+should not have.
+
+**Q: Which model, and why?** qwen3 4B: better on development cases (+0.17, interval 0.08 to 0.27). On held-out
+the +0.06 difference has an interval that includes 0, so we cannot claim it there. qwen2.5 3B answers about
+2.3 times faster.
+
+**Q: Why one agent and not two?** Adding a reviewer did not improve held-out success (0.54 against 0.56) and
+used 3.85 model calls per case against 2.69.
+
+**Q: Did the exemplars help?** 0.56 with and 0.52 without on held-out; the interval reaches 0, so it is not a
+clear effect. They were chosen from development cases only (`tests/test_leakage.py`).
+
+**Q: What does tool routing save?** Grouped tools used 2056 tokens per case against 3616 with every tool, with
+no measured loss in success.
+
+**Q: What is a paired bootstrap?** Both settings run the same cases; resample the cases with replacement, take
+the mean per-case difference each time, and report the middle 95% of those means.

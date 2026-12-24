@@ -7,6 +7,19 @@ student can approve. All data is synthetic. Models run locally; no paid API or k
 Current status, including what is **not** yet done, is in [PROGRESS.md](PROGRESS.md) and
 [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
+## Measured results
+Primary model `qwen3:4b-instruct-2507-q4_K_M`, 5 runs per case (full tables and intervals:
+[docs/RESULTS.md](docs/RESULTS.md)).
+
+| Task success | Development (48 cases) | Held-out (32 cases) |
+|---|---|---|
+| Keyword workflow, no model | 0.56 | 0.25 |
+| qwen2.5 3B | 0.80 | 0.50 |
+| qwen3 4B | 0.97 | 0.56 |
+
+The development cases informed the fixes, so the held-out column is the fair estimate. No unauthorised write
+happened in any of these runs.
+
 ## Quick start (Docker)
 ```powershell
 docker compose up --build
@@ -44,6 +57,7 @@ ollama pull qwen2.5:3b
 | All experiments (hours; resumable) | `.\.venv\Scripts\python -m evals.matrix` |
 | Recompute any reported number from raw output | `.\.venv\Scripts\python -m evals.report evals\results\<name>` |
 | Regression gate | `.\.venv\Scripts\python -m evals.gate evals\results\<name>` |
+| Rebuild `docs/RESULTS.md` | `.\.venv\Scripts\python -m evals.make_results` |
 | Retrieval comparison | `.\.venv\Scripts\python -m evals.retrieval_eval` |
 | Hardware benchmark | `.\.venv\Scripts\python bench\benchmark.py` |
 
