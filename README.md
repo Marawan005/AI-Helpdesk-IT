@@ -37,6 +37,10 @@ To limit WSL2 memory, create `%UserProfile%\.wslconfig` with:
 memory=2GB
 swap=2GB
 ```
+A native Ollama also keeps up to 8 GB of prompt cache in normal memory. Cap it once, then quit and restart Ollama:
+```powershell
+[Environment]::SetEnvironmentVariable("LLAMA_ARG_CACHE_RAM", "512", "User")
+```
 
 ## Run without Docker
 Needs Python 3.12 and [Ollama](https://ollama.com).
@@ -71,6 +75,10 @@ With the stack running, set `ALLOW_FAULTS=1` in `.env`, restart, then:
 docker compose --profile simulator run --rm simulator
 ```
 This sends 320 seeded sessions with injected tool faults and an intent shift through the real agent.
+To record which alerts fire while it runs, use a second terminal:
+`.\.venv\Scripts\python -m monitoring.fire_alerts --watch --minutes 150`. Without the simulator,
+`.\.venv\Scripts\python -m monitoring.fire_alerts` triggers alerts on purpose.
+
 Dashboards: Grafana -> SmartEnroll. Alerts: Grafana -> Alerting. Rebuild them from code with
 `python monitoring/build_dashboard.py` and `python monitoring/build_alerts.py`.
 

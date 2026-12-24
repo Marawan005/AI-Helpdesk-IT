@@ -61,3 +61,20 @@ BM25 0.38 / 0.38 (dev), 0.54 / 0.40 (held-out); embeddings 0.63 / 0.70, 0.68 / 0
 **Rejected:** BM25 (misses paraphrases); hybrid (the weak keyword ranking pulled good results down).
 **Limit:** on held-out only 1 of 4 unanswerable questions returned nothing, so the model must still be told to
 say when the returned sections do not answer the question.
+
+## ADR-11 Code takes over steps the small model skips
+**Context:** the 4B model often answers a clear request ("put me on the waitlist for X") or an eligibility
+question without calling a tool, and invents course codes from course names.
+**Decision:** code resolves course names and codes (`app/mentions.py`). When a request names exactly one
+possible section, or a plan or eligibility question was not acted on, code runs that tool itself and the model
+only words the result. A request made this way is still only a proposal that the student approves.
+**Rejected:** more prompt text (the v3 candidate scored 0.73 against 0.775 on the practice cases); fine-tuning
+(no time, 4 GB of video memory).
+**Measured:** practice cases 0.46 to 0.84; held-out 0.556 to 0.537, so the patterns did **not** generalise.
+**Consequence:** reliable for phrasing the patterns cover, no gain elsewhere, and more code to maintain.
+
+## ADR-12 Cap the model server's prompt cache
+**Context:** llama.cpp keeps up to 8 GB of prompts in normal memory; after a few hundred calls the model server
+held 12 GB on an 8 GB laptop.
+**Decision:** `LLAMA_ARG_CACHE_RAM=512` for the bundled Ollama in Compose, and the same variable is
+recommended for a native Ollama. **Consequence:** less prompt reuse; no memory exhaustion from the cache.

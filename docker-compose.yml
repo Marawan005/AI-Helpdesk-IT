@@ -38,6 +38,8 @@ services:
     environment:
       OLLAMA_MAX_LOADED_MODELS: "1"
       OLLAMA_NUM_PARALLEL: "1"
+      # llama.cpp keeps up to 8 GB of prompt cache in normal memory by default; that exhausts a laptop.
+      LLAMA_ARG_CACHE_RAM: "512"
     volumes: [ollama-models:/root/.ollama]
     mem_limit: 5g
     healthcheck:
