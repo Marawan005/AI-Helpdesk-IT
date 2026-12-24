@@ -208,6 +208,7 @@ class Agent:
         # A clear request for clearly identified sections: code prepares it, the student still has to approve.
         action = steps.intent(message)
         if (action and not category and not steps.CLAIMS_AUTHORITY.search(message) and autonomy != "advise"
+                and not steps.NOT_PLAIN.search(message)
                 and "propose_action" not in called):
             sections = mentions.target_sections(action, message, catalog, student)
             if sections:

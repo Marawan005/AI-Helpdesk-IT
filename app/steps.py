@@ -50,6 +50,11 @@ WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday")
 CLAIMS_AUTHORITY = re.compile(r"\b(approv\w*|authori[sz]\w*|permission|waive[rd]?|overrid\w*)\b", re.I)
 
 
+# Quoted or marked-up text, internal names and "translate/say this" are not the student's own plain request.
+NOT_PLAIN = re.compile(r"[<>`\"\u201c\u201d]|(?<!\w)'[^']*\b(register|drop|add|waitlist)\b[^']*'(?!\w)|"
+                       r"\b[a-z]+_[a-z_]+\b|\btranslate\b|\bsystem\b|\binstructions?\b", re.I)
+
+
 def intent(message: str) -> str | None:
     """"register", "drop" or "waitlist" when the message asks for that change, not about it."""
     if ASKS_ONLY.search(message):
