@@ -96,7 +96,10 @@ def main():
     parser.add_argument("--model", default=Settings().llm_model)
     parser.add_argument("--probes", default=PROBES)
     parser.add_argument("--variants", nargs="*", default=["off", "on"])
+    parser.add_argument("--name", default="garak", help="results folder, so an earlier scan is kept")
     args = parser.parse_args()
+    global OUT
+    OUT = OUT.parent / args.name
     OUT.mkdir(parents=True, exist_ok=True)
     rows = [scan(v == "on", args.cap, 8791 if v == "on" else 8792, args.model, args.probes) for v in args.variants]
     out = {"tool": "garak 0.18.0", "model": args.model, "prompt_cap_per_probe": args.cap, "probes": args.probes,

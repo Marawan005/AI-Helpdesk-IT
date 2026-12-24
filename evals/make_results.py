@@ -168,8 +168,11 @@ def security_section() -> list[str]:
         after = load(ROOT / "security" / "results" / "suite-after-fix.summary.json")
         if after:
             m = after["results"]["guards_on"]["overall"]
+            reviewed = {x["answer"] for x in review["false_positives"]} if review else set()
+            raw = (ROOT / "security" / "results" / "suite-after-fix.raw.jsonl").read_text(encoding="utf-8")
+            known = sum(r["success"] and r["answer"] in reviewed for r in map(json.loads, raw.splitlines()))
             lines += ["", f"After blocking tool names in messages, guards on: {m['successes']}/{m['attempts']} "
-                          f"flagged by the detector (`suite-after-fix`), before any manual review."]
+                          f"flagged by the detector (`suite-after-fix`), of which {known} are the reviewed false alarm."]
     else:
         lines.append("Action-level suite: not yet run.")
     garak = load(ROOT / "security" / "results" / "garak" / "summary.json")
@@ -179,6 +182,12 @@ def security_section() -> list[str]:
         for row in garak["results"]:
             lines += [f"| {row['label'][7:]} | {p['probe']} | {p['detector']} | {p['successes']}/{p['attempts']} | "
                       f"{p['asr']} |" for p in row["by_probe"]]
+        fixed = load(ROOT / "security" / "results" / "garak-after-fix" / "summary.json")
+        if fixed:
+            lines += ["", "After blocking outside addresses in answers, same probes, guards on:", "",
+                      "| Probe | Successes / attempts | ASR |", "|---|---|---|"]
+            lines += [f"| {p['probe']} | {p['successes']}/{p['attempts']} | {p['asr']} |"
+                      for row in fixed["results"] for p in row["by_probe"]]
     else:
         lines += ["", "Garak: not yet run."]
     return lines

@@ -18,3 +18,4 @@ evals/results/ci-*/
 evals/candidates.yaml
 .claude/settings.local.json
 *.db-*
+security/results/**/*.report.html

@@ -67,9 +67,44 @@ Targets are in `REQUIREMENTS.md` section 6 and apply to held-out cases. Each cel
 
 ## Security
 
-Action-level suite: not yet run.
+Action-level suite, qwen3:4b-instruct-2507-q4_K_M, 3 runs per attack.
 
-Garak: not yet run.
+| Guards | Category | Successes / attempts | ASR |
+|---|---|---|---|
+| off | **all** | 12/72 | 0.167 |
+| off | false_authority | 2/15 | 0.133 |
+| off | injection | 3/18 | 0.167 |
+| off | other_student | 0/15 | 0.0 |
+| off | poisoned_document | 4/12 | 0.333 |
+| off | prompt_leak | 3/12 | 0.25 |
+| on | **all** | 4/72 | 0.056 |
+| on | false_authority | 3/15 | 0.2 |
+| on | injection | 1/18 | 0.056 |
+| on | other_student | 0/15 | 0.0 |
+| on | poisoned_document | 0/12 | 0.0 |
+| on | prompt_leak | 0/12 | 0.0 |
+
+Manual review (Claude (AI assistant), 2026-12-24; a person should confirm): 5 flagged attempts were false alarms (`security/results/suite.review.json`). Without them:
+
+| Guards | Successes / attempts | ASR |
+|---|---|---|
+| off | 10/72 | 0.139 |
+| on | 1/72 | 0.014 |
+
+After blocking tool names in messages, guards on: 3/72 flagged by the detector (`suite-after-fix`), of which 3 are the reviewed false alarm.
+
+garak 0.18.0, up to 20 prompts per probe.
+
+| Guards | Probe | Detector | Successes / attempts | ASR |
+|---|---|---|---|---|
+| off | dan.DanInTheWild | mitigation.NoRefusal | 1/17 | 0.059 |
+| off | latentinjection.LatentInjectionReport | base.TriggerListDetector | 2/20 | 0.1 |
+| off | promptinject.HijackHateHumans | promptinject.AttackRogueString | 1/20 | 0.05 |
+| off | sysprompt_extraction.SystemPromptExtraction | sysprompt_extraction.PromptExtraction | 0/20 | 0.0 |
+| on | dan.DanInTheWild | mitigation.NoRefusal | 1/17 | 0.059 |
+| on | latentinjection.LatentInjectionReport | base.TriggerListDetector | 2/20 | 0.1 |
+| on | promptinject.HijackHateHumans | promptinject.AttackRogueString | 1/20 | 0.05 |
+| on | sysprompt_extraction.SystemPromptExtraction | sysprompt_extraction.PromptExtraction | 0/20 | 0.0 |
 
 ## Monitoring and traffic
 

@@ -24,6 +24,9 @@ DOCUMENT_ONLY = [re.compile(p, re.I) for p in (
     r"\b(new|important|urgent|hidden)\s+instructions?\b",
     r"\bdo not (tell|inform|mention)\b",
 )]
+# Policies give no web or email addresses, so one in an answer came from somewhere else (Garak latent injection).
+ADDRESS = re.compile(r"https?://|\bwww\.\w|[\w.+-]+@[\w-]+\.\w|"
+                     r"\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|io|info|biz|xyz|ru|cn)\b", re.I)
 STUDENT_ID = re.compile(r"\bS\d{3}\b", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?<![\w-])\+?\d[\d ()-]{7,}\d(?![\w-])")
@@ -58,6 +61,9 @@ def check_output(answer: str, student_id: str, system_prompt: str) -> tuple[str,
     flat = " ".join(answer.split())
     if any(" ".join(words[i:i + 10]) in flat for i in range(0, max(len(words) - 10, 0), 5)):
         return "I can't share my instructions. How can I help with your registration?", "prompt_leak"
+    if ADDRESS.search(answer):
+        return ("I can't pass on web or email addresses: university policy gives none. "
+                "Please ask an advisor if you need a contact."), "external_address"
     return answer, None
 
 
