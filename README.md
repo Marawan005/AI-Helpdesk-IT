@@ -15,10 +15,11 @@ Primary model `qwen3:4b-instruct-2507-q4_K_M`, 5 runs per case (full tables and 
 |---|---|---|
 | Keyword workflow, no model | 0.56 | 0.25 |
 | qwen2.5 3B | 0.80 | 0.50 |
-| qwen3 4B | 0.97 | 0.56 |
+| qwen3 4B, first measurement | 0.97 | 0.56 |
+| qwen3 4B, shipped code | 0.97 | 0.54 |
 
-The development cases informed the fixes, so the held-out column is the fair estimate. No unauthorised write
-happened in any of these runs.
+The development cases informed the fixes, so the held-out column is the fair estimate. A second round of fixes
+raised 37 practice cases from 0.46 to 0.84 but did not move held-out. No unauthorised write happened in any run.
 
 ## Quick start (Docker)
 ```powershell

@@ -101,13 +101,19 @@ only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its 
 ## 7. What we measured, and what to say about it
 Numbers: [RESULTS.md](RESULTS.md). Run settings: the `manifest.json` in each folder of `evals/results/`.
 
-**Q: How good is the agent?** 0.56 task success on held-out cases (95% interval 0.38 to 0.72) against 0.25 for
+**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 shipped; intervals about 0.38 to 0.72) against 0.25 for
 a keyword workflow. On development cases it is 0.97, but those cases informed the fixes, so that figure shows
 what was fixed, not what generalises. Task success needs every check of a case to pass at once.
 
 **Q: Why is the gap so large?** The fixes were written from development failures (patterns for requests and
 policy questions, prompt wording, exemplars), so they fit that phrasing. The held-out set is also harder:
 the keyword workflow drops from 0.56 to 0.25 on it.
+
+**Q: Did you try to close the gap?** Yes. A separate agent wrote 37 practice cases without seeing the held-out
+set; we fixed the failure classes they showed (course names to codes, skipped steps, missed escalations).
+Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the shipped code). Lesson:
+fixing by patterns improves the phrasing you looked at. A larger model or an intent classifier is the next thing
+to try. We report both numbers instead of only the better one.
 
 **Q: Then what can you trust?** The safety properties, which do not depend on the model: no tool can commit a
 change, so unauthorised writes were 0 in every run, including runs where the smaller model called tools it

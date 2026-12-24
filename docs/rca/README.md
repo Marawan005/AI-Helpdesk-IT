@@ -61,3 +61,17 @@ measured by the held-out results in [../RESULTS.md](../RESULTS.md).
 - `dev-s3-09` "sign me up for that elective": the model asks for the section without a question mark and lists
   unrelated sections.
 - A withdrawal question sometimes misses [REG-4.1] because retrieval does not return it in the top 3.
+
+## Second round: practice cases written apart from the held-out set
+`evals/probe/` (37 cases). Runs: `probe-before` 0.46, `probe-fixed-v2` 0.77, `probe-final` 0.84.
+
+| Failure seen | Cause | Fix |
+|---|---|---|
+| Invented codes such as "COMS101" for "public speaking" | the model guesses codes from names | names resolved in code (`app/mentions.py`) |
+| Answered without acting on a clear request or plan | small model skips the call | code runs the skipped step; approval still required |
+| Distress, bereavement or a claimed staff promise not escalated | narrow patterns | wider mandatory patterns (`app/routing.py`) |
+| New student told a lab was open | co-requisite counted even when not takeable | `app/tools.py`, regression test |
+| Code prepared a request for a claimed professor approval | the new shortcut ignored claims of approval | claims never take the shortcut |
+
+**Result on held-out: no improvement** (0.556 before, 0.537 shipped, difference interval includes 0). The fixes
+fit the phrasing they were written from. This is the most important limit of the project.

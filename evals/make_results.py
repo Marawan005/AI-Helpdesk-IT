@@ -29,6 +29,10 @@ def cell(value):
 
 def eval_section() -> list[str]:
     lines = ["## Agent evaluation", "",
+             "`shipped-*` is the code in the repository. `model-*` and the experiments are one commit (b2417a7), "
+             "measured before the second round of fixes; `final-heldout` is the round in between. The held-out "
+             "cases have been evaluated on three code versions, and the later ones were written after seeing "
+             "held-out totals (never the cases), so only the first is a clean held-out measurement.", "",
              "Recompute any row with `python -m evals.report evals/results/<run>`. Intervals are 95% bootstrap over "
              "cases.", "", "| Run | Split | Model | Cases x runs | " + " | ".join(n for _, n in COLUMNS) + " | 95% CI |",
              "|" + "---|" * (len(COLUMNS) + 5)]
@@ -59,6 +63,10 @@ COMPARISONS = [
     ("Exemplars on vs off", "model-qwen3", "exemplars-off", ("heldout",)),
     ("Grouped tools vs all tools", "model-qwen3", "router-all-tools", ("dev",)),
     ("Prompt v2 + safety net + embeddings vs v1 + BM25 (different code)", "dev-v2", "dev-v1", ("dev",)),
+    ("Shipped code vs the code of the matrix (after the second round of fixes)", "shipped-heldout", "model-qwen3",
+     ("heldout",)),
+    ("Practice cases: fixes on vs before (cases that informed the fixes)", "probe-final", "probe-before", ("probe",)),
+    ("Practice cases: prompt v3 vs v2 on the same code", "probe-fixed-v3", "probe-fixed-v2", ("probe",)),
 ]
 
 
@@ -86,7 +94,7 @@ def paired_interval(differences: list[float], samples: int = 5000) -> tuple[floa
 
 
 def comparison_section() -> list[str]:
-    cases = {c["id"]: c for c in case_files.load("all")}
+    cases = {c["id"]: c for c in case_files.load("all") + case_files.load("probe")}
     lines = ["## Comparisons", "",
              "Task success, A minus B, paired by case with a 95% bootstrap interval. An interval that includes 0 "
              "means these cases do not show a difference.", "",
@@ -108,7 +116,7 @@ def comparison_section() -> list[str]:
 def scenario_section() -> list[str]:
     """The measurable parts of the scenario targets in REQUIREMENTS.md, section 6."""
     cases = {c["id"]: c for c in case_files.load("all")}
-    lines = ["## Scenarios (model-qwen3)", "",
+    lines = ["## Scenarios (shipped code)", "",
              "Targets are in `REQUIREMENTS.md` section 6 and apply to held-out cases. Each cell is passing runs / "
              "runs that have that expectation. Task success needs every check to pass at once, so it is stricter "
              "than the targets.", "",
@@ -120,7 +128,7 @@ def scenario_section() -> list[str]:
         return f"{sum(chosen)}/{len(chosen)}" if chosen else "-"
 
     for split in ("dev", "heldout"):
-        results = scored("model-qwen3", split, cases)
+        results = scored(f"shipped-{split}", split, cases)
         for scenario in sorted({c["scenario"] for c, _ in results}):
             mine = [(c, r) for c, r in results if c["scenario"] == scenario]
             lines.append(f"| {scenario} | {split} | {sum(r['success'] for _, r in mine)}/{len(mine)} | "

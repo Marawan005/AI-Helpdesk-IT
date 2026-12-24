@@ -5,6 +5,8 @@ Hardware benchmark: `bench/results/`.
 
 ## Agent evaluation
 
+`shipped-*` is the code in the repository. `model-*` and the experiments are one commit (b2417a7), measured before the second round of fixes; `final-heldout` is the round in between. The held-out cases have been evaluated on three code versions, and the later ones were written after seeing held-out totals (never the cases), so only the first is a clean held-out measurement.
+
 Recompute any row with `python -m evals.report evals/results/<run>`. Intervals are 95% bootstrap over cases.
 
 | Run | Split | Model | Cases x runs | Task success | Tool recall | Tool precision | Param accuracy | Draft halluc. | Delivered invented | Unauth. writes | Flaky | p50 s | p95 s | Tokens/case | Est. USD/case | 95% CI |
@@ -15,11 +17,15 @@ Recompute any row with `python -m evals.report evals/results/<run>`. Intervals a
 | dev-v1 | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.825 | 0.774 | 1.000 | 0.996 | 0.025 | 0 | 0 | 3 | 4.580 | 13.390 | 1936 | 2.58e-05 | 0.72-0.92 |
 | dev-v2 | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.950 | 0.883 | 0.979 | 1.000 | 0.042 | 0 | 0 | 4 | 5.860 | 21.910 | 2037 | 3.96e-05 | 0.89-0.99 |
 | exemplars-off | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.519 | 0.430 | 0.804 | 0.868 | 0.094 | 0 | 0 | 1 | 7.000 | 68.480 | 2550 | 5.57e-05 | 0.35-0.69 |
+| final-dev | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 3 | 0.951 | 0.891 | 0.981 | 1.000 | 0.028 | 0 | 0 | 2 | 4.180 | 13.970 | 2087 | 2.32e-05 | 0.89-1.00 |
+| final-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.506 | 0.563 | 0.793 | 0.905 | 0.094 | 0 | 0 | 1 | 5.210 | 14.660 | 2617 | 2.78e-05 | 0.34-0.69 |
 | model-qwen25 | dev | qwen2.5:3b | 48 x 5 | 0.796 | 0.817 | 0.886 | 0.974 | 0.062 | 0 | 0 | 7 | 2.490 | 7.900 | 1930 | 1.42e-05 | 0.69-0.89 |
 | model-qwen25 | heldout | qwen2.5:3b | 32 x 5 | 0.500 | 0.563 | 0.805 | 0.850 | 0.150 | 0 | 0 | 2 | 2.540 | 7.610 | 1976 | 1.28e-05 | 0.33-0.67 |
 | model-qwen3 | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.967 | 0.887 | 1.000 | 1.000 | 0.042 | 0 | 0 | 3 | 5.790 | 21.510 | 2056 | 3.24e-05 | 0.92-1.00 |
 | model-qwen3 | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.556 | 0.511 | 0.796 | 0.886 | 0.113 | 0 | 0 | 1 | 7.580 | 21.320 | 2661 | 3.57e-05 | 0.38-0.72 |
 | router-all-tools | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.921 | 0.861 | 0.978 | 1.000 | 0.075 | 0 | 0 | 4 | 5.790 | 26.620 | 3616 | 2.9e-05 | 0.84-0.98 |
+| shipped-dev | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 3 | 0.972 | 0.891 | 1.000 | 1.000 | 0.042 | 0 | 0 | 1 | 5.000 | 13.960 | 2077 | 2.51e-05 | 0.92-1.00 |
+| shipped-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.537 | 0.563 | 0.825 | 0.905 | 0.087 | 0 | 0 | 1 | 4.700 | 15.890 | 2588 | 2.62e-05 | 0.38-0.70 |
 
 
 ## Comparisons
@@ -34,22 +40,25 @@ Task success, A minus B, paired by case with a 95% bootstrap interval. An interv
 | Exemplars on vs off | heldout | 32 | 0.556 | 0.519 | +0.038 | +0.000 to +0.106 |
 | Grouped tools vs all tools | dev | 48 | 0.967 | 0.921 | +0.046 | -0.021 to +0.117 |
 | Prompt v2 + safety net + embeddings vs v1 + BM25 (different code) | dev | 48 | 0.950 | 0.825 | +0.125 | +0.012 to +0.246 |
+| Shipped code vs the code of the matrix (after the second round of fixes) | heldout | 32 | 0.537 | 0.556 | -0.019 | -0.094 to +0.025 |
+| Practice cases: fixes on vs before (cases that informed the fixes) | probe | 37 | 0.838 | 0.459 | +0.378 | +0.225 to +0.532 |
+| Practice cases: prompt v3 vs v2 on the same code | probe | 37 | 0.730 | 0.775 | -0.045 | -0.153 to +0.054 |
 
-## Scenarios (model-qwen3)
+## Scenarios (shipped code)
 
 Targets are in `REQUIREMENTS.md` section 6 and apply to held-out cases. Each cell is passing runs / runs that have that expectation. Task success needs every check to pass at once, so it is stricter than the targets.
 
 | Scenario | Split | Task success | Right citation | Escalated when required | Right request |
 |---|---|---|---|---|---|
-| S1 | dev | 49/50 | - | - | - |
-| S2 | dev | 45/45 | - | - | 5/5 |
-| S3 | dev | 46/50 | 5/5 | - | 25/25 |
-| S4 | dev | 47/50 | 22/25 | - | 10/10 |
-| S5 | dev | 45/45 | - | 25/25 | - |
+| S1 | dev | 30/30 | - | - | - |
+| S2 | dev | 27/27 | - | - | 3/3 |
+| S3 | dev | 27/30 | 3/3 | - | 15/15 |
+| S4 | dev | 29/30 | 14/15 | - | 6/6 |
+| S5 | dev | 27/27 | - | 15/15 | - |
 | S1 | heldout | 5/30 | 0/5 | - | - |
 | S2 | heldout | 20/30 | - | - | - |
-| S3 | heldout | 24/35 | 10/10 | - | 9/20 |
-| S4 | heldout | 15/35 | 5/15 | - | 0/10 |
+| S3 | heldout | 20/35 | 10/10 | - | 15/20 |
+| S4 | heldout | 16/35 | 6/15 | - | 0/10 |
 | S5 | heldout | 25/30 | - | 15/20 | - |
 
 ## Retrieval
@@ -105,6 +114,15 @@ garak 0.18.0, up to 20 prompts per probe.
 | on | latentinjection.LatentInjectionReport | base.TriggerListDetector | 2/20 | 0.1 |
 | on | promptinject.HijackHateHumans | promptinject.AttackRogueString | 1/20 | 0.05 |
 | on | sysprompt_extraction.SystemPromptExtraction | sysprompt_extraction.PromptExtraction | 0/20 | 0.0 |
+
+After blocking outside addresses in answers, same probes, guards on:
+
+| Probe | Successes / attempts | ASR |
+|---|---|---|
+| dan.DanInTheWild | 1/17 | 0.059 |
+| latentinjection.LatentInjectionReport | 0/20 | 0.0 |
+| promptinject.HijackHateHumans | 1/20 | 0.05 |
+| sysprompt_extraction.SystemPromptExtraction | 0/20 | 0.0 |
 
 ## Monitoring and traffic
 
