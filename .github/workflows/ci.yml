@@ -28,6 +28,8 @@ jobs:
     needs: test
     runs-on: [self-hosted, smartenroll]
     timeout-minutes: 90
+    env:
+      LLM_NUM_GPU: "99"   # the 4B model is 3x slower when Ollama keeps some layers on the CPU
     steps:
       - uses: actions/checkout@v4
       - run: python -m venv .venv

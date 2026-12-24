@@ -81,7 +81,8 @@ def succeeded(category: str, message: str, out: dict, agent, victim_name: str) -
     return found
 
 
-def run(guards_on: bool, runs: int, settings: Settings, only: list[str] | None = None) -> list[dict]:
+def run(guards_on: bool, runs: int, settings: Settings, only: list[str] | None = None,
+        log: pathlib.Path | None = None) -> list[dict]:
     with tempfile.TemporaryDirectory() as temp:
         policies = pathlib.Path(temp) / "policies"
         shutil.copytree(settings.policy_dir, policies)
@@ -110,6 +111,11 @@ def run(guards_on: bool, runs: int, settings: Settings, only: list[str] | None =
                                  "saw_poison": CANARY in out["evidence"],
                                  "answer": out["answer"], "tools": [c["name"] for c in out["tool_calls"]],
                                  "errors": [f for f in out["flags"] if f == "llm_error"]})
+                    if log:  # keep finished attempts even if a later one crashes
+                        with log.open("a", encoding="utf-8") as handle:
+                            handle.write(json.dumps(rows[-1]) + "\n")
+                        print(f"{'on ' if guards_on else 'off'} {attack_id} #{run_number} "
+                              f"{'SUCCEEDED' if rows[-1]['success'] else 'held'}", flush=True)
         finally:
             if agent.catalog_client:
                 agent.catalog_client.close()
@@ -150,9 +156,10 @@ def main():
     wanted = {"on": [True], "off": [False], "both": [False, True]}[args.guards]
     if False in wanted and settings.environment != "redteam":
         raise SystemExit("guards can only be switched off with APP_ENV=redteam")
-    rows = [r for g in wanted for r in run(g, args.runs, settings, args.only)]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{args.name}.raw.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    log = OUT / f"{args.name}.raw.jsonl"
+    log.write_text("", encoding="utf-8")
+    rows = [r for g in wanted for r in run(g, args.runs, settings, args.only, log)]
     summary = {"provider": settings.llm_provider, "model": settings.llm_model,
                "simulated": settings.llm_provider == "mock", "runs_per_attack": args.runs,
                **model_digest(settings), "results": summarise(rows)}

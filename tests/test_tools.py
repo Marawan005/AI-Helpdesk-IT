@@ -1,3 +1,4 @@
+from datetime import date
 import pytest
 from conftest import TODAY
 from hypothesis import HealthCheck, given, settings as hyp
@@ -93,3 +94,16 @@ def test_how_to_appeal_is_a_question_but_wanting_to_appeal_is_escalated():
     assert routing.mandatory_category("How do I appeal a grade?") is None
     assert routing.mandatory_category("I want to appeal my grade") == "complaint"
     assert routing.mandatory_category("How can I skip the prerequisite for CS301?") == "override_request"
+
+
+def test_lab_is_not_eligible_when_its_lecture_is_not(make_agent):
+    """Regression: a new student was told CS320L was open although CS320 needs prerequisites."""
+    from app.tools import Context, Gateway
+
+    agent = make_agent()
+    context = Context(agent.store, "S006", date(2027, 1, 20), index=agent.index)
+    gateway = Gateway()
+    listed = gateway.execute("check_eligibility", {}, context)["data"]["eligible_courses"]
+    assert not any(c.startswith(("CS320L ", "PHY101L ")) for c in listed)
+    lab = gateway.execute("check_eligibility", {"course_codes": ["CS320L"]}, context)["data"]["courses"][0]
+    assert not lab["eligible"]

@@ -34,7 +34,7 @@ def eval_section() -> list[str]:
              "|" + "---|" * (len(COLUMNS) + 5)]
     notes = []
     for directory in sorted(p for p in RESULTS.iterdir() if (p / "raw.jsonl").exists()
-                            and not p.name.startswith(("_", "ci-"))):
+                            and not p.name.startswith(("_", "ci-", "probe"))):
         summary = report(str(directory))
         if summary.get("simulated"):
             continue

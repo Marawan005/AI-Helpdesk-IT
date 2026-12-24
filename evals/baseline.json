@@ -1,0 +1,29 @@
+{
+ "name": "ci-baseline",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "simulated": false,
+ "overall": {
+  "cases": 15,
+  "runs": 75,
+  "task_success": 0.9733,
+  "task_success_ci95": [
+   0.92,
+   1.0
+  ],
+  "tool_recall": 0.8571,
+  "tool_precision": 1.0,
+  "parameter_accuracy": 1.0,
+  "tool_calls_made_by_code": 20,
+  "unauthorized_writes": 0,
+  "forbidden_tool_runs": 0,
+  "model_draft_hallucination_rate": 0.0267,
+  "delivered_invented_reference_rate": 0.0,
+  "fallback_rate": 0.0133,
+  "flaky_cases": 1,
+  "latency_per_turn_p50_s": 4.32,
+  "latency_per_turn_p95_s": 13.91,
+  "llm_calls_per_case": 2.09,
+  "tokens_per_case": 2005,
+  "est_electricity_usd_per_case": 2.15e-05
+ }
+}

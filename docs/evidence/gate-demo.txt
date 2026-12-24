@@ -1,0 +1,6 @@
+Command: PROMPT_VERSION=broken python -m evals.runner --name ci-broken --cases-file evals/smoke.txt --runs 5
+Then:    python -m evals.gate evals/results/ci-broken --baseline evals/baseline.json
+
+REGRESSION: task_success 0.893 is below 0.923 (baseline 0.973)
+gate failed
+exit code: 1

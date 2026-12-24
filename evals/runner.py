@@ -156,7 +156,7 @@ def run(name: str, cases: list[dict], runs: int, settings: Settings, limit_minut
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", required=True)
-    parser.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    parser.add_argument("--split", choices=["dev", "heldout", "all", "probe"], default="dev")
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--model")
     parser.add_argument("--provider", choices=["ollama", "mock"])

@@ -117,13 +117,18 @@ def _record(context: Context, args: Nothing) -> dict:
 def _eligibility(context: Context, args: Courses) -> dict:
     data, student = context.store.catalog(), context.store.student(context.student_id)
     notes = [f"A {h} hold blocks registration." for h in student["holds"]]
+
+    def together(course: dict) -> set[str]:
+        """Co-requisites count as taken at the same time only if the student could take them too."""
+        return {c for c in course["corequisites"]
+                if not rules.eligibility(student, c, data, set(data["courses"][c]["corequisites"]))}
+
     if args.course_codes:
         out = []
         for raw in args.course_codes:
             code = catalog.course_code(raw)
             course = data["courses"].get(code)
-            together = set(course["corequisites"]) if course else set()
-            issues = rules.eligibility(student, code, data, concurrent=together)
+            issues = rules.eligibility(student, code, data, concurrent=together(course) if course else set())
             entry = {"course": code, "eligible": not issues, "reasons": [f"{i.message} [{i.policy}]" for i in issues]}
             if course and course["corequisites"]:
                 entry["take_together_with"] = course["corequisites"]
@@ -132,7 +137,7 @@ def _eligibility(context: Context, args: Courses) -> dict:
     eligible = []
     open_courses = {s["course_code"] for s in data["sections"].values() if s["enrolled"] < s["capacity"]}
     for code, course in data["courses"].items():
-        if code in open_courses and not rules.eligibility(student, code, data, set(course["corequisites"])):
+        if code in open_courses and not rules.eligibility(student, code, data, together(course)):
             required = code in data["programs"][student["program"]]["required"]
             eligible.append((not required, code, f"{code} {course['title']}" + (" (required)" if required else "")))
     return {"eligible_courses": [e[2] for e in sorted(eligible)], "notes": notes}
