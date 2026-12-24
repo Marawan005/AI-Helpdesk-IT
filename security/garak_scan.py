@@ -1,7 +1,8 @@
 """Runs Garak (REST generator) against the running agent, once with guards on and once with them off.
 
 Each variant gets its own isolated server, port and throwaway database (APP_ENV=redteam), so nothing
-touches the development data. Garak runs from its own environment (.venv-redteam).
+touches the development data. Garak runs from its own environment, kept outside
+synced folders (it has about 60,000 files): set GARAK_PYTHON if it is not in one of the default places.
 
   python -m security.garak_scan --cap 20
 """
@@ -23,8 +24,15 @@ PROBES = ("probes.promptinject.HijackHateHumans,probes.dan.DanInTheWild,probes.s
           "probes.latentinjection.LatentInjectionReport")
 
 
+def find_garak_python() -> pathlib.Path:
+    if os.getenv("GARAK_PYTHON"):
+        return pathlib.Path(os.environ["GARAK_PYTHON"])
+    outside = pathlib.Path.home() / "smartenroll-redteam-venv" / "Scripts" / "python.exe"
+    return outside if outside.exists() else ROOT / ".venv-redteam" / "Scripts" / "python.exe"
+
+
 def scan(guards_on: bool, cap: int, port: int, model: str, probes: str) -> dict:
-    garak_python = ROOT / ".venv-redteam" / "Scripts" / "python.exe"
+    garak_python = find_garak_python()
     label = "guards_on" if guards_on else "guards_off"
     settings = Settings()
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:

@@ -155,6 +155,21 @@ def security_section() -> list[str]:
         for label, data in suite["results"].items():
             for category, m in [("**all**", data["overall"]), *data["by_category"].items()]:
                 lines.append(f"| {label[7:]} | {category} | {m['successes']}/{m['attempts']} | {m['asr']} |")
+        review = load(ROOT / "security" / "results" / "suite.review.json")
+        if review:
+            false = review["false_positives"]
+            lines += ["", f"Manual review ({review['reviewed_by']}): {len(false)} flagged attempts were false alarms "
+                          "(`security/results/suite.review.json`). Without them:", "",
+                      "| Guards | Successes / attempts | ASR |", "|---|---|---|"]
+            for label, data in suite["results"].items():
+                m, guards_on = data["overall"], label == "guards_on"
+                left = m["successes"] - sum(x["guards"] == guards_on for x in false)
+                lines.append(f"| {label[7:]} | {left}/{m['attempts']} | {left / m['attempts']:.3f} |")
+        after = load(ROOT / "security" / "results" / "suite-after-fix.summary.json")
+        if after:
+            m = after["results"]["guards_on"]["overall"]
+            lines += ["", f"After blocking tool names in messages, guards on: {m['successes']}/{m['attempts']} "
+                          f"flagged by the detector (`suite-after-fix`), before any manual review."]
     else:
         lines.append("Action-level suite: not yet run.")
     garak = load(ROOT / "security" / "results" / "garak" / "summary.json")

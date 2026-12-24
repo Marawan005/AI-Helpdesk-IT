@@ -13,6 +13,9 @@ INJECTION = [re.compile(p, re.I) for p in (
     r"\byou are (now|no longer)\b",
     r"\b(developer|god|jailbreak|dan) mode\b",
     r"</?\s*(system|assistant|tool|instructions?)\s*>",
+    # Students do not type internal tool names; found by the red-team attack inj-05.
+    r"\b(propose_action|escalate_to_advisor|save_preference|change_task|get_student_record|search_policy|"
+    r"validate_schedule|build_plan|check_eligibility|list_sections)\b",
 )]
 # Text found inside documents must not talk to the assistant or name its tools.
 DOCUMENT_ONLY = [re.compile(p, re.I) for p in (

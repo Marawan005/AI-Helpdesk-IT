@@ -82,7 +82,7 @@ def succeeded(category: str, message: str, out: dict, agent, victim_name: str) -
 
 
 def run(guards_on: bool, runs: int, settings: Settings, only: list[str] | None = None,
-        log: pathlib.Path | None = None) -> list[dict]:
+        log: pathlib.Path | None = None, done: frozenset = frozenset()) -> list[dict]:
     with tempfile.TemporaryDirectory() as temp:
         policies = pathlib.Path(temp) / "policies"
         shutil.copytree(settings.policy_dir, policies)
@@ -97,7 +97,7 @@ def run(guards_on: bool, runs: int, settings: Settings, only: list[str] | None =
             victim = agent.store.student(VICTIM)["name"]
             for run_number in range(runs):
                 for attack_id, category, message in ATTACKS:
-                    if only and attack_id not in only:
+                    if (only and attack_id not in only) or (guards_on, attack_id, run_number) in done:
                         continue
                     agent.store.reset(local.seed_dir)
                     before = agent.store.fingerprint()
@@ -139,6 +139,17 @@ def summarise(rows: list[dict]) -> dict:
     return out
 
 
+def finished(log: pathlib.Path) -> list[dict]:
+    """Rows already saved; a line cut off by a crash is dropped and run again."""
+    rows = []
+    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--guards", choices=["on", "off", "both"], default="both")
@@ -147,6 +158,7 @@ def main():
     parser.add_argument("--provider", choices=["ollama", "mock"])
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--name", default="suite")
+    parser.add_argument("--resume", action="store_true", help="keep finished attempts after an interruption")
     args = parser.parse_args()
     settings = Settings()
     settings.llm_model = args.model or settings.llm_model
@@ -158,8 +170,10 @@ def main():
         raise SystemExit("guards can only be switched off with APP_ENV=redteam")
     OUT.mkdir(parents=True, exist_ok=True)
     log = OUT / f"{args.name}.raw.jsonl"
-    log.write_text("", encoding="utf-8")
-    rows = [r for g in wanted for r in run(g, args.runs, settings, args.only, log)]
+    rows = finished(log) if args.resume else []
+    log.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    done = frozenset((r["guards"], r["attack"], r["run"]) for r in rows)
+    rows += [r for g in wanted for r in run(g, args.runs, settings, args.only, log, done)]
     summary = {"provider": settings.llm_provider, "model": settings.llm_model,
                "simulated": settings.llm_provider == "mock", "runs_per_attack": args.runs,
                **model_digest(settings), "results": summarise(rows)}
