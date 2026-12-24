@@ -73,5 +73,19 @@ measured by the held-out results in [../RESULTS.md](../RESULTS.md).
 | New student told a lab was open | co-requisite counted even when not takeable | `app/tools.py`, regression test |
 | Code prepared a request for a claimed professor approval | the new shortcut ignored claims of approval | claims never take the shortcut |
 
-**Result on held-out: no improvement** (0.556 before, 0.537 shipped, difference interval includes 0). The fixes
+**Result on held-out: no improvement** (0.556 before, 0.537 after, difference interval includes 0). The fixes
 fit the phrasing they were written from. This is the most important limit of the project.
+
+## RCA-6 Course questions answered "I don't have reliable information" (found by monitoring)
+**Seen:** Low-confidence turns in the traffic traces, for example "tell me about MATH205 pls" as a third turn.
+**Cause:** the model answered from the conversation without calling a tool. The grounding check correctly
+rejected the unsupported sections it named, the repair failed too, and the student got the fallback sentence.
+**Fix:** if a question about a named course or a topic was answered with no tool call, code runs `get_course`
+or `search_courses` and the model words the result (`app/agent.py`).
+**Before / after** (`regression-before`, `regression-after`, cases rebuilt from the failing sessions): 0 of 6
+runs to 6 of 6.
+
+## RCA-7 A failed policy search was reported as "I found no policy" (found by monitoring)
+**Seen:** during the injected `search_policy` fault. **Cause:** the system prompt says to report when no policy
+is found, and the model did not tell an error from an empty result. A student could read it as "no rule exists".
+**Fix:** code states that the search is unavailable. **Before / after:** 0 of 6 runs to 6 of 6.

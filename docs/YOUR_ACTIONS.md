@@ -12,7 +12,14 @@ the repository is private. If it is red, send the error text.
 Follow `docs/user_testing/PROTOCOL.md`. About 15 minutes each. Record real answers only.
 
 ## 3. Human labels for the judge (C9)
-Follow `docs/LABELLING.md`: about 20 items first, then 50 new ones. One or two people, about 1 hour in total.
+Follow `docs/LABELLING.md`. Both sheets are ready: `evals/labels/pilot.csv` (20 items), then `final.csv` (50 new
+ones). About 1 hour. Then run these two commands (the model must be available):
+```powershell
+.\.venv\Scripts\python -m evals.calibrate kappa --name pilot
+```
+```powershell
+.\.venv\Scripts\python -m evals.calibrate kappa --name final
+```
 
 ## 4. Check the Qwen 2.5 3B licence
 `qwen2.5:3b` is under the Qwen Research License (non-commercial). Confirm your course allows it.

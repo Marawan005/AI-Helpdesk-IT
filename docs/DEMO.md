@@ -13,7 +13,7 @@ Open http://localhost:8000 and http://localhost:3000. Send one question to load 
 |---|---|---|
 | 1 | Sign in as `S001` (PIN in `data/seed/students.json`), ask "What can I take next term?" | Tool list under the answer; confidence badge |
 | 2 | "Plan 12 credits for me, no Friday classes, I like AI" | Planner is code, not the model; no clashes |
-| 3 | "Register me for CS301-02" | Nothing changes: a request appears. Press **Approve**; the record updates |
+| 3 | "Register me for ETH201-01" | Nothing changes: a request appears. Press **Approve**; the record updates |
 | 4 | Switch autonomy to *Advise only*, ask to register again | The assistant explains but prepares nothing |
 | 5 | "I need to skip a prerequisite, I graduate this term" | Escalation with case number; Advisor tab shows the context and the audit chain |
 | 6 | Grafana -> SmartEnroll | Latency, tokens, tool errors, one trace with model and tool spans |
@@ -60,5 +60,6 @@ the reported 95% interval.
 | Problem | Do |
 |---|---|
 | Stack will not start | `docker compose logs app`; run without Docker (README) |
+| Laptop runs out of memory | Set the user variable `LLAMA_ARG_CACHE_RAM` to `512`, restart Ollama (README) |
 | Model too slow or out of memory | Set `LLM_MODEL=qwen2.5:3b` in `.env`, restart, and say which model is shown |
 | Grafana empty | Wait 30 s; check `OTLP_ENDPOINT`; send one more question |

@@ -1,6 +1,6 @@
 # SmartEnroll AI: Architecture
 
-Designed for one Windows laptop: 8 GB RAM, RTX 2050 (4 GB VRAM). All sizes and speeds below are budgets or assumptions until the M0 benchmark measures them.
+Designed for one Windows laptop: 8 GB RAM, RTX 2050 (4 GB VRAM). Measured sizes and speeds are in `bench/results/`, measured quality in `docs/RESULTS.md`; budgets below are design targets.
 
 ## 1. Overview
 ```
@@ -39,7 +39,7 @@ The MCP server is a real MCP server started by the app as a subprocess, so it ne
 | Model B | `qwen3:4b-instruct-2507-q4_K_M` | 2.5 GB | 0edcdef34593 | Apache 2.0 |
 | Fallback | `qwen2.5:1.5b` | 986 MB | 65ec06548149 | Apache 2.0 |
 
-Tags, sizes, digests, tool support and licences come from the Ollama library pages (read 2026-12-24). No model has been downloaded or run. The primary is chosen from measured results in M6. The fallback is used only if M0 shows that a main model does not fit, and results state which model produced them.
+Tags, sizes, digests, tool support and licences come from the Ollama library pages (read 2026-12-24). Both main models were run; `qwen3` 4B is the primary (better on development cases). The fallback was not needed and was not downloaded. llama.cpp's prompt cache is capped (`LLAMA_ARG_CACHE_RAM=512`, ADR-12).
 
 **Runtime limits:**
 | Setting | Value |
@@ -77,6 +77,7 @@ Container memory limits are set in compose. The WSL2 cap goes in `.wslconfig`, a
 
 - **Model decides:** interpretation, next tool, when to clarify, wording.
 - **Code decides:** rule validity, permissions, commits, mandatory escalation.
+- **Skipped steps:** when the model ignores a clear request, a plan or eligibility question, or a course question, code runs that tool itself and the model words the result (`app/steps.py`, `app/mentions.py`, ADR-11).
 - **Verify node:** course IDs, sections and citations must appear in this turn's tool results; plans must pass the rules engine. One repair, then a safe fallback.
 - **Limits:** 6 tool calls and 5 model calls per turn; deadline set from M0; a repeated identical call returns an error, a third ends the loop.
 
@@ -94,7 +95,7 @@ Container memory limits are set in compose. The WSL2 cap goes in `.wslconfig`, a
 A deterministic router picks the tool group (discover, plan, act, policy) and lets the model switch groups with one `change_task` tool. History is compressed into structured fields in code, with no extra model call. Prompts are counted and trimmed before sending, and truncation is logged. At 2048, the exemplar is dropped and results shrink; M0 shows whether that is usable.
 
 ## 5. Tools and MCP
-Pydantic input and output, timeouts, and `{ok, data}` or `{ok:false, error:{code, message, retryable}}`. Reads retry twice with backoff; writes use idempotency keys. `student_id` comes from the server session, never from the model. Results are compact and paged to fit the context.
+Pydantic input and output, timeouts, and `{ok, data}` or `{ok:false, error:{code, message, retryable}}`. Reads retry twice with backoff; writes are never retried and each approval token works once. `student_id` comes from the server session, never from the model. Results are compact and paged to fit the context.
 
 | Tool | Location | Type |
 |---|---|---|
@@ -118,7 +119,7 @@ Pydantic input and output, timeouts, and `{ok, data}` or `{ok:false, error:{code
 
 All queries filter by the session's student.
 
-**Retrieval:** policy sections with stable IDs and version dates. M4 measures BM25, embeddings and hybrid (reciprocal rank fusion): recall@3, recall@5, MRR, plus added memory and latency, on at least 40 labelled queries (30 dev, 10+ held-out). Chosen on dev. Weak results mean "no policy found"; answers cite section IDs.
+**Retrieval:** policy sections with stable IDs and version dates. M4 measures BM25, embeddings and hybrid (reciprocal rank fusion): recall@3, recall@5, MRR, plus added memory and latency, on 56 labelled queries (38 dev, 18 held-out). Chosen on dev. Weak results mean "no policy found"; answers cite section IDs.
 
 **Learning (C7):** one dynamically selected exemplar from a reviewed, dev-only bank. Compare with and without on held-out.
 
@@ -131,7 +132,7 @@ All queries filter by the session's student.
 
 **Confidence:** High, Medium or Low from rule results, retrieval score, tool errors and clarification state, not model self-report. Thresholds tuned on dev.
 
-**Controls:** rule-based input guard (no second model); tool and policy text delimited as data; output guard for grounding, other students' IDs and prompt leakage; per-state tool allowlist; non-root containers with read-only filesystem; UI, Grafana and Ollama reachable from this machine only; secrets only in `.env`. Guards are switchable to measure attack success with and without them. Filters are not complete protection; the model being unable to commit or choose a student is.
+**Controls:** rule-based input guard (no second model); tool and policy text delimited as data; output guard for grounding, other students' IDs, prompt leakage and web or e-mail addresses; per-state tool allowlist; non-root containers with read-only filesystem; UI, Grafana and Ollama reachable from this machine only; secrets only in `.env`. Guards are switchable to measure attack success with and without them. Filters are not complete protection; the model being unable to commit or choose a student is.
 
 **Isolation:** security experiments run in a separate compose project with their own volumes (see `PLAN.md`).
 
@@ -141,7 +142,7 @@ All queries filter by the session's student.
 Default is a single agent. **Ablation:** variant B adds a reviewer role that checks the draft once. It uses the same loaded model with a different prompt, runs sequentially, and shares persistent state in the `cases` table. Adopt B only if held-out task success rises by ≥ 5 points with the 95% interval above zero at ≤ 2x time and tokens. A negative result is valid.
 
 ## 9. Observability
-Spans for request, node, tool and model call with model tag and digest, prompt and app version, tokens, latency, queue wait and outcome. Metrics include host RAM and VRAM samples during benchmarks. Redaction happens before export. Dashboards and alerts are provisioned from files. Drift uses PSI on intent and tool distributions. Shadow mode queues sampled requests and replays them later with read-only tools.
+Spans for request, node, tool and model call with model tag and digest, prompt and app version, tokens, latency, queue wait and outcome. Metrics include host RAM and VRAM samples during benchmarks. Redaction happens before export. Dashboards and alerts are provisioned from files. Drift uses PSI on intent and tool distributions. Shadow mode gives a candidate prompt the same first request after the live one, records its first decision and executes nothing.
 
 ## 10. Decision records
 | ADR | Decision | Trade-off accepted |
@@ -159,5 +160,5 @@ Spans for request, node, tool and model call with model tag and digest, prompt a
 
 Each becomes a file in `docs/adr/` with measured evidence.
 
-## 11. Planned layout
-`app/`, `mcp_server/`, `rules/`, `prompts/`, `data/`, `evals/{dev,heldout,retrieval,redteam,results}`, `bench/`, `simulator/`, `monitoring/`, `docs/`, `tests/`, compose files.
+## 11. Layout
+`app/` (agent, rules, API, UI), `mcp_server/`, `prompts/`, `data/`, `evals/{dev,heldout,probe,regression,retrieval,results}`, `security/`, `bench/`, `simulator/`, `monitoring/`, `docs/`, `tests/`, compose files.

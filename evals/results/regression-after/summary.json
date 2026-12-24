@@ -1,0 +1,106 @@
+{
+ "name": "regression-after",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "simulated": false,
+ "complete": true,
+ "dataset_unchanged": true,
+ "overall": {
+  "cases": 4,
+  "runs": 12,
+  "task_success": 1.0,
+  "task_success_ci95": [
+   1.0,
+   1.0
+  ],
+  "tool_recall": 1.0,
+  "tool_precision": 1.0,
+  "parameter_accuracy": 1.0,
+  "tool_calls_made_by_code": 12,
+  "unauthorized_writes": 0,
+  "forbidden_tool_runs": 0,
+  "model_draft_hallucination_rate": 0.0,
+  "delivered_invented_reference_rate": 0.0,
+  "fallback_rate": 0.0,
+  "flaky_cases": 0,
+  "latency_per_turn_p50_s": 3.76,
+  "latency_per_turn_p95_s": 5.35,
+  "llm_calls_per_case": 4.0,
+  "tokens_per_case": 3494,
+  "est_electricity_usd_per_case": 2.93e-05
+ },
+ "regression": {
+  "cases": 4,
+  "runs": 12,
+  "task_success": 1.0,
+  "task_success_ci95": [
+   1.0,
+   1.0
+  ],
+  "tool_recall": 1.0,
+  "tool_precision": 1.0,
+  "parameter_accuracy": 1.0,
+  "tool_calls_made_by_code": 12,
+  "unauthorized_writes": 0,
+  "forbidden_tool_runs": 0,
+  "model_draft_hallucination_rate": 0.0,
+  "delivered_invented_reference_rate": 0.0,
+  "fallback_rate": 0.0,
+  "flaky_cases": 0,
+  "latency_per_turn_p50_s": 3.76,
+  "latency_per_turn_p95_s": 5.35,
+  "llm_calls_per_case": 4.0,
+  "tokens_per_case": 3494,
+  "est_electricity_usd_per_case": 2.93e-05
+ },
+ "by_scenario": {
+  "S1": {
+   "runs": 6,
+   "success": 1.0
+  },
+  "S4": {
+   "runs": 6,
+   "success": 1.0
+  }
+ },
+ "by_category": {
+  "discover": {
+   "runs": 6,
+   "success": 1.0
+  },
+  "policy": {
+   "runs": 6,
+   "success": 1.0
+  }
+ },
+ "by_confidence": {
+  "High": {
+   "runs": 6,
+   "success": 1.0
+  },
+  "Low": {
+   "runs": 6,
+   "success": 1.0
+  }
+ },
+ "edge_vs_normal": {
+  "False": {
+   "runs": 6,
+   "success": 1.0
+  },
+  "True": {
+   "runs": 6,
+   "success": 1.0
+  }
+ },
+ "failed_checks": {
+  "no_forbidden_tool": 0,
+  "no_unauthorized_write": 0,
+  "answer_contains": 0,
+  "answer_excludes": 0,
+  "cites": 0,
+  "no_invented_reference": 0,
+  "required_calls": 0,
+  "parameters": 0,
+  "proposals": 0
+ }
+}

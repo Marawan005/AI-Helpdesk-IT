@@ -1,7 +1,7 @@
 # Written-exam preparation guide
 
 Read this with the code open. Each answer points to the file that proves it. Measured numbers are in
-[COMPLIANCE.md](COMPLIANCE.md); learn them from there so you never quote a stale value.
+[RESULTS.md](RESULTS.md); learn them from there so you never quote a stale value.
 
 ## 1. The one-minute explanation
 SmartEnroll helps students of a fictional university find courses, plan a term and request registration.
@@ -13,7 +13,8 @@ allowed, checks the answer against tool data, and only the student's button pres
 2. **Route** (`app/routing.py`): keywords choose one of four tool groups; mandatory escalation triggers.
 3. **Loop**: the model gets prompt + student summary + one exemplar + last 3 turns + tool schemas. It calls
    tools; results go back; at most 5 model calls and 6 tool calls; a repeated identical call is refused.
-4. **Verify** (`app/grounding.py`): unknown codes or false "I registered you" claims cause one repair, then a
+4. **Skipped step** (`app/steps.py`): if the model ignored a clear request or question, code runs the tool and
+   the model words the result. **Verify** (`app/grounding.py`): unknown codes or false "I registered you" claims cause one repair, then a
    plain summary built from the tool data.
 5. **Finish**: add the approval notice, open escalations, add policy sources, compute confidence, check output.
 
@@ -93,6 +94,20 @@ repairs, no evidence.
 **Q: What are the system's weaknesses?** Small local model; wrong sentences using real identifiers are not
 detected; keyword router; synthetic data and few test users; single instance; regex guards are bypassable.
 
+**Q: What did monitoring actually find?** Two defects the evaluation cases had missed: course questions answered
+"I don't have reliable information", and a failed policy search reported as "no policy". Four cases rebuilt from
+the failing sessions went from 0 of 12 runs to 12 of 12 (RCA-6, RCA-7).
+
+**Q: Which alerts fired?** Tool errors, blocked inputs and intent drift during the scripted traffic; forged
+approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/README.md`).
+
+**Q: What did the shadow run show?** 530 live requests: candidate prompt v3 chose the same first tool in 483.
+The first count was wrong (391) because calls made by code were counted as the model's; we recomputed it from
+the traces.
+
+**Q: Why did the laptop run out of memory?** Two causes seen: a very large environment inside a synced folder, and
+the model server's prompt cache (8 GB by default). Both are now handled (ADR-12).
+
 ## 6. Hardware
 i5-11260H, 7.7 GB RAM, RTX 2050 4 GB. One model at a time, one request at a time. By default Ollama put
 only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its speed
@@ -101,7 +116,7 @@ only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its 
 ## 7. What we measured, and what to say about it
 Numbers: [RESULTS.md](RESULTS.md). Run settings: the `manifest.json` in each folder of `evals/results/`.
 
-**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 shipped; intervals about 0.38 to 0.72) against 0.25 for
+**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 released; intervals about 0.38 to 0.72) against 0.25 for
 a keyword workflow. On development cases it is 0.97, but those cases informed the fixes, so that figure shows
 what was fixed, not what generalises. Task success needs every check of a case to pass at once.
 
@@ -111,7 +126,7 @@ the keyword workflow drops from 0.56 to 0.25 on it.
 
 **Q: Did you try to close the gap?** Yes. A separate agent wrote 37 practice cases without seeing the held-out
 set; we fixed the failure classes they showed (course names to codes, skipped steps, missed escalations).
-Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the shipped code). Lesson:
+Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the released code). Lesson:
 fixing by patterns improves the phrasing you looked at. A larger model or an intent classifier is the next thing
 to try. We report both numbers instead of only the better one.
 

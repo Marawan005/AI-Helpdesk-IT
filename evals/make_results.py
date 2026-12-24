@@ -29,10 +29,11 @@ def cell(value):
 
 def eval_section() -> list[str]:
     lines = ["## Agent evaluation", "",
-             "`shipped-*` is the code in the repository. `model-*` and the experiments are one commit (b2417a7), "
-             "measured before the second round of fixes; `final-heldout` is the round in between. The held-out "
-             "cases have been evaluated on three code versions, and the later ones were written after seeing "
-             "held-out totals (never the cases), so only the first is a clean held-out measurement.", "",
+             "`release-*` is the code in the repository (commit 0b312c6). `model-*` and the experiments are one "
+             "commit (b2417a7), measured before two rounds of fixes; `final-*` and `shipped-*` are versions in "
+             "between. The held-out cases have been evaluated on four code versions, and the later ones were "
+             "written after seeing held-out totals (never the cases), so only `model-qwen3` is a clean held-out "
+             "measurement.", "",
              "Recompute any row with `python -m evals.report evals/results/<run>`. Intervals are 95% bootstrap over "
              "cases.", "", "| Run | Split | Model | Cases x runs | " + " | ".join(n for _, n in COLUMNS) + " | 95% CI |",
              "|" + "---|" * (len(COLUMNS) + 5)]
@@ -63,7 +64,7 @@ COMPARISONS = [
     ("Exemplars on vs off", "model-qwen3", "exemplars-off", ("heldout",)),
     ("Grouped tools vs all tools", "model-qwen3", "router-all-tools", ("dev",)),
     ("Prompt v2 + safety net + embeddings vs v1 + BM25 (different code)", "dev-v2", "dev-v1", ("dev",)),
-    ("Shipped code vs the code of the matrix (after the second round of fixes)", "shipped-heldout", "model-qwen3",
+    ("Released code vs the code of the matrix", "release-heldout", "model-qwen3",
      ("heldout",)),
     ("Practice cases: fixes on vs before (cases that informed the fixes)", "probe-final", "probe-before", ("probe",)),
     ("Practice cases: prompt v3 vs v2 on the same code", "probe-fixed-v3", "probe-fixed-v2", ("probe",)),
@@ -117,7 +118,7 @@ def comparison_section() -> list[str]:
 def scenario_section() -> list[str]:
     """The measurable parts of the scenario targets in REQUIREMENTS.md, section 6."""
     cases = {c["id"]: c for c in case_files.load("all")}
-    lines = ["## Scenarios (shipped code)", "",
+    lines = ["## Scenarios (released code)", "",
              "Targets are in `REQUIREMENTS.md` section 6 and apply to held-out cases. Each cell is passing runs / "
              "runs that have that expectation. Task success needs every check to pass at once, so it is stricter "
              "than the targets.", "",
@@ -129,7 +130,7 @@ def scenario_section() -> list[str]:
         return f"{sum(chosen)}/{len(chosen)}" if chosen else "-"
 
     for split in ("dev", "heldout"):
-        results = scored(f"shipped-{split}", split, cases)
+        results = scored(f"release-{split}", split, cases)
         for scenario in sorted({c["scenario"] for c, _ in results}):
             mine = [(c, r) for c, r in results if c["scenario"] == scenario]
             lines.append(f"| {scenario} | {split} | {sum(r['success'] for _, r in mine)}/{len(mine)} | "
@@ -204,17 +205,52 @@ def security_section() -> list[str]:
 
 def operations_section() -> list[str]:
     lines = ["## Monitoring and traffic", ""]
-    runs = sorted((ROOT / "monitoring" / "evidence").glob("*.json"))
-    lines.append(f"Saved evidence: {', '.join(p.name for p in runs)}." if runs else
-                 "Live stack, alerts and 300+ session run: **not yet run**.")
-    lines += ["", "## Judge calibration", ""]
+    evidence = ROOT / "monitoring" / "evidence"
+    traffic = load(evidence / "simulation.summary.json")
+    if traffic:
+        lines += [f"Scripted traffic through the running stack ({', '.join(traffic['models'])}): "
+                  f"{traffic['sessions']} sessions, {traffic['turns']} turns, "
+                  f"{traffic['sessions_with_injected_fault']} with an injected fault, {traffic['drifted_sessions']} "
+                  f"with a changed intent mix. HTTP errors {traffic['http_errors']}, forged approvals accepted "
+                  f"{traffic['forged_approvals_accepted']}, turn p95 {traffic['turn_seconds_p95']} s.", ""]
+        fired = {}
+        for path in sorted(evidence.glob("alerts-*.json")):
+            source = "traffic" if "simulation" in path.name else "drill"
+            for rule in load(path)["first_fired"]:
+                fired.setdefault(rule, []).append(source)
+        lines += ["| Alert that fired | Seen in |", "|---|---|"]
+        lines += [f"| {rule} | {', '.join(sources)} |" for rule, sources in fired.items()]
+        series = load(evidence / "prometheus-series.json")
+        if series:
+            values = [v for _, v in series["drift_psi"]["points"]]
+            lines += ["", f"Drift: PSI between {min(values):.2f} and {max(values):.2f} (alert above 0.2)."]
+        shadow = load(evidence / "shadow-summary-corrected.json")
+        if shadow:
+            lines += ["", f"Shadow run, prompt {shadow['shadow_prompt'][0]} beside {shadow['live_prompt'][0]}: "
+                          f"{shadow['requests']} live requests, same first tool {shadow['same_tool']}, same tool and "
+                          f"arguments {shadow['same_arguments']}."]
+        lines += ["", "Details and limits: `monitoring/evidence/README.md`."]
+    else:
+        lines.append("Live stack, alerts and 300+ session run: **not yet run**.")
+    lines += ["", "## Judge", ""]
+    rows = []
+    for directory in sorted(RESULTS.iterdir()):
+        verdicts = directory / "judge.jsonl"
+        if verdicts.exists():
+            found = [json.loads(line)["verdict"] for line in verdicts.read_text(encoding="utf-8").splitlines()]
+            rows.append(f"| {directory.name} | {found.count('PASS')} | {found.count('FAIL')} | "
+                        f"{found.count('INVALID')} |")
+    if rows:
+        lines += ["Model judge verdicts. **Not to be relied on until the judge agrees with people**, see below.", "",
+                  "| Run | Pass | Fail | Invalid |", "|---|---|---|---|", *rows, ""]
     kappas = sorted((ROOT / "evals" / "labels").glob("*.kappa.json"))
     for path in kappas:
         k = load(path)
         lines.append(f"- {k['round']}: kappa {k['cohen_kappa']} on {k['items_labelled']} human-labelled items "
                      f"(raw agreement {k['raw_agreement']}), judge {k['judge_model']}.")
     if not kappas:
-        lines.append("**Not yet measured**: it needs human labels (docs/LABELLING.md).")
+        lines.append("Agreement with human labels (kappa): **not yet measured**, it needs people "
+                     "(`docs/LABELLING.md`).")
     return lines
 
 
