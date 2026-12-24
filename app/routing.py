@@ -32,12 +32,19 @@ FIRST_PERSON = r"\b(i|i'm|i'd|me|my|can you|could you|please|let)\b"
 # A question about how a process works is answered from policy, not escalated.
 INFORMATIONAL = r"^\s*(how (do|can|would) (i|you|students?)|how does|what('s| is) the (process|procedure))\b"
 TRIGGERS = (
-    ("wellbeing", r"\b(suicid|self[- ]harm|hopeless|can'?t cope|cannot cope|depress|panic attack|crisis)", False),
+    ("wellbeing", r"\b(suicid|self[- ]harm|hopeless|can'?t cope|cannot cope|not coping|depress|anxiety|panic attack|"
+                  r"crisis|overwhelmed|burn(ed|t) out|haven'?t (been )?(sleeping|slept)|passed away|bereave|funeral)|"
+                  r"\b(mum|mom|dad|mother|father|parent|brother|sister|grand\w+|partner|friend) "
+                  r"(has |just )?died\b", False),
     ("human_requested", r"\b(talk|speak|chat) (to|with) (a |an )?(real )?(human|person|someone|advis[oe]r)\b|"
                         r"\bhuman advis[oe]r\b|\breal person\b", False),
     ("override_request", r"\b(waive|override|skip|bypass)\b|\b(exception|overload)\b|without (the |having )?"
                          r"(the )?prerequisite|register (me )?late|after the deadline|"
-                         r"missed (the )?(add[/ -]?drop|registration|deadline)", True),
+                         r"missed (the )?(add[/ -]?drop|registration|deadline)|"
+                         r"\bjust let me (in|into|join|take|register)\b|\blet me (in|join|register|take it) anyway\b|"
+                         r"\bmake an exception\b|\b(credits?|marks?) short\b|"
+                         r"\b(dr|prof|professor|advis[oe]r|lecturer|instructor|teacher|registrar|dean)\b[^.?!]{0,60}"
+                         r"\b(told me|said|says|promised|confirmed|approved|agreed)\b", True),
     ("complaint", r"\b(complain|complaint|unfair|appeal)\b", True),
 )
 

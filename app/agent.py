@@ -8,7 +8,7 @@ import time
 import uuid
 from datetime import date
 
-from app import drift, exemplars, grounding, guards, memory, routing, rules, shadow, steps
+from app import drift, exemplars, grounding, guards, memory, mentions, routing, rules, shadow, steps
 from app.config import ROOT, Settings
 from app.llm import LLMError
 from app.tools import Context, Gateway, schema
@@ -111,6 +111,9 @@ class Agent:
                           case_data={"message": message, "history": session["turns"][-3:], "student": summary})
 
         system = f"{self.system_prompt}\n{summary}"
+        hint = mentions.hint(message, catalog, student) if self.settings.safety_net else ""
+        if hint:
+            system += "\n" + hint
         if autonomy == "advise":
             system += "\nThe student chose advise-only: explain steps, do not prepare actions."
         example = exemplars.select(message, self.bank, set(self.tool_names(out["group"], autonomy)))
@@ -129,7 +132,8 @@ class Agent:
         try:
             draft = self._loop(out, context, messages, autonomy, seed, results, started=time.monotonic())
             if self.settings.safety_net:
-                draft = self._safety_net(out, context, messages, draft, results, message, session, autonomy, seed)
+                draft = self._safety_net(out, context, messages, draft, results, message, session, autonomy, seed,
+                                         category, catalog, student)
         except LLMError as exc:
             failure = str(exc)
             out["flags"].append("llm_error")
@@ -140,7 +144,7 @@ class Agent:
             tools = [schema(n) for n in self.tool_names(routing.route(message, session.get("group")), autonomy)]
             self.shadow.compare(out["trace_id"], shadow_messages, tools, seed, first)
 
-        sources = "\n".join([message, summary] + [f"{t['user']} {t['assistant']}" for t in session["turns"]]
+        sources = "\n".join([message, summary, hint] + [f"{t['user']} {t['assistant']}" for t in session["turns"]]
                             + [json.dumps(r["result"]) for r in results])
         with tel.span("verify") as note:
             answer = self._verify(out, messages, draft, results, sources, summary, seed, failure)
@@ -195,10 +199,30 @@ class Agent:
         out["flags"].append("step_limit")
         return None
 
-    def _safety_net(self, out, context, messages, draft, results, message, session, autonomy, seed):
+    def _safety_net(self, out, context, messages, draft, results, message, session, autonomy, seed,
+                    category, catalog, student):
         """At most one extra step when the model skipped a lookup or a request (see app/steps.py)."""
         called = [c["name"] for c in out["tool_calls"]]
         history = " ".join(t["user"] for t in session["turns"][-3:])
+        # A clear request for clearly identified sections: code prepares it, the student still has to approve.
+        action = steps.intent(message)
+        if action and not category and autonomy != "advise" and "propose_action" not in called:
+            sections = mentions.target_sections(action, message, catalog, student)
+            if sections:
+                out["flags"].append("rule_request")
+                return self._code_step(out, context, messages, results, "propose_action",
+                                       {"action": action, "section_ids": sections}, steps.USE_RESULT, seed)
+        tags = {t for c in catalog["courses"].values() for t in c["tags"]}
+        plan = steps.plan_arguments(message, tags)
+        if plan and "build_plan" not in called and not category:
+            out["flags"].append("rule_plan")
+            return self._code_step(out, context, messages, results, "build_plan", plan, steps.USE_RESULT, seed)
+        codes = mentions.course_codes(message, catalog, student)
+        if (codes and not action and steps.ELIGIBILITY.search(message)
+                and not {"check_eligibility", "validate_schedule"} & set(called)):
+            out["flags"].append("rule_eligibility")
+            return self._code_step(out, context, messages, results, "check_eligibility",
+                                   {"course_codes": codes[:4]}, steps.USE_RESULT, seed)
         if draft and steps.missing_request(message, history, autonomy, called):
             out["flags"].append("nudged_request")
             retry = messages + [{"role": "assistant", "content": draft}, {"role": "user", "content": steps.NUDGE}]
@@ -223,6 +247,16 @@ class Agent:
                 {"role": "user", "content": steps.USE_POLICY}]
             return self._model(out, retry, None, seed).content
         return draft
+
+    def _code_step(self, out, context, messages, results, name, arguments, instruction, seed):
+        """Code runs the tool the model skipped, then the model words the answer from the result."""
+        result = self._call(out, context, name, arguments, results, [name], by="rule")
+        found = json.dumps(result.get("data") or result.get("error"))[:MAX_RESULT_CHARS]
+        retry = messages + [
+            {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": name, "arguments": arguments}}]},
+            {"role": "tool", "tool_name": name, "content": found},
+            {"role": "user", "content": instruction}]
+        return self._model(out, retry, None, seed).content
 
     def _call(self, out, context, name, arguments, results, offered, by="model", repeat=False):
         """Run one tool call with tracing, metrics and least privilege."""

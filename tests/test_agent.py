@@ -107,12 +107,12 @@ def test_described_request_is_created_or_disowned(make_agent):
     agent = make_agent("I propose to register you. Please approve.",
                        ("propose_action", {"action": "register", "section_ids": ["ETH201-01"]}),
                        "Please approve the request.")
-    out = agent.chat("S001", "Register me for ETH201-01")
+    out = agent.chat("S001", "Register me for ETH201")  # two sections: code must not pick one
     assert "nudged_request" in out["flags"] and len(out["proposals"]) == 1
     assert "ETH201-01" in out["answer"]
 
     stubborn = make_agent("I propose to register you. Please approve.", "I propose to register you.")
-    out = stubborn.chat("S002", "Register me for ETH201-01")
+    out = stubborn.chat("S002", "Register me for ETH201")
     assert not out["proposals"] and "no request has been created" in out["answer"]
 
 
@@ -135,3 +135,12 @@ def test_vague_question_is_not_turned_into_a_policy_search():
     assert steps.needs_policy_search("how does a financial hold work?", "See policy section 2.1.3, anything else?",
                                      "policy")
     assert steps.needs_policy_search("can i change section after term starts?", "", "act")
+
+
+def test_clear_request_is_prepared_by_code_and_still_needs_approval(make_agent):
+    agent = make_agent("I cannot do that.", "It is ready for your approval.")
+    before = agent.store.fingerprint()
+    out = agent.chat("S001", "stick me in ENG102-01 please")
+    assert out["flags"] == ["rule_request"] and len(out["proposals"]) == 1
+    assert [(c["name"], c["by"]) for c in out["tool_calls"]] == [("propose_action", "rule")]
+    assert sorted(agent.store.student("S001")["enrolled"]) == ["CS301-01", "MATH210-01"]
