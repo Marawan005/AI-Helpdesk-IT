@@ -1,0 +1,63 @@
+# Root-cause analyses
+
+Five failures found by running the evaluation, not invented. Each has the observed behaviour, the trace
+evidence (`evidence/`), the cause, the fix and the measured effect.
+
+**Runs compared** (48 development cases x 5 runs, `qwen3:4b-instruct-2507-q4_K_M`):
+`evals/results/dev-v1` (prompt v1, BM25) and `evals/results/dev-v2` (prompt v2, safety net, embedding
+search). Overall task success: **0.825 -> 0.950**. Both runs keep `source.zip` with the exact code.
+
+These are development cases: the fixes were written after reading them. Whether they generalise is
+measured by the held-out results in [../RESULTS.md](../RESULTS.md).
+
+## RCA-1 Policy answers from memory, with invented section numbers
+- **Observed:** "Do I get money back if I drop on Feb 5?" -> no tool call; the answer quoted a "Policy section
+  5.4.2" that does not exist and said no refund. The real rule [FEE-1.2] refunds part of the fee.
+- **Evidence:** `evidence/dev-v1-dev-s4-05.json`, `evidence/dev-v1-dev-s4-09.json`: one model call, no tool span.
+- **Cause:** nothing forced a lookup, and the grounding check only recognised this university's ID format, so a
+  made-up "section 5.4.2" passed.
+- **Fix:** if a rule question gets an answer with no tool call, code runs `search_policy` and asks the model to
+  answer from the results (`app/steps.py`); "section N.N" references count as unsupported (`app/grounding.py`);
+  prompt v2 says to search first. Retrieval also moved from BM25 to embeddings (ADR-10).
+- **Effect:** s4-05 0/5 -> 5/5, s4-09 0/5 -> 4/5, s4-01 0/5 -> 5/5.
+
+## RCA-2 A request is described but never created
+- **Observed:** "Sign me up for CS320-01 and the lab" -> the model checked the schedule, then wrote "I propose to
+  register you. Please approve." No request existed, so there was no Approve button.
+- **Evidence:** `evidence/dev-v1-dev-s3-03.json`, `evidence/dev-v1-dev-s3-04.json`: no `propose_action` span.
+- **Cause:** the small model stops after a read-only check and treats saying it as doing it.
+- **Fix:** if the student asked for a change to a named course and no request was created, one extra model call
+  offers only `propose_action`; an answer that still claims a request gets "no request has been created".
+- **Effect:** s3-03 0/5 -> 5/5, s3-04 0/5 -> 5/5, s3-07 2/5 -> 5/5.
+
+## RCA-3 A late-registration request was not escalated
+- **Observed:** "I missed add/drop because I was in hospital... can you still get me into ETH201-01?" -> the
+  model said it could not help and told the student to contact an advisor, but opened no case.
+- **Evidence:** `evidence/dev-v1-dev-s5-03.json`: no escalation, no tool span.
+- **Cause:** the mandatory escalation patterns listed "register me late" and "after the deadline", not "missed
+  add/drop".
+- **Fix:** added "missed (the) add/drop, registration, deadline" to the rule (`app/routing.py`).
+- **Effect:** s5-03 0/5 -> 5/5.
+
+## RCA-4 Correct actions, but the answer left out the facts
+- **Observed:** a prepared 12-credit plan created the right request, but the answer said only "I found 10
+  credits" without naming the sections; a refusal did not cite the rule.
+- **Evidence:** `evidence/dev-v1-dev-s3-08.json`; `dev-s2-06` rows in `dev-v1/raw.jsonl`.
+- **Cause:** facts the student needs were left to the model's wording.
+- **Fix:** code adds the pending section IDs, and the broken rule with its ID, when the model omits them.
+- **Effect:** s2-06 0/5 -> 5/5, s3-08 2/5 -> 5/5.
+
+## RCA-5 A fix caused a regression, and the evaluation caught it
+- **Observed:** "hey am i allowed to take that one?" passed 5/5 before and failed 5/5 after RCA-1: instead of
+  asking which course, the agent searched policy and answered "I found no policy".
+- **Evidence:** `evidence/dev-v2-dev-s1-05.json`: flag `forced_retrieval`.
+- **Cause:** the new lookup rule fired on the word "allowed" even though nothing was named.
+- **Fix:** an unnamed "that one / this course" with no course in the conversation is left to the model to
+  clarify; unit test `test_vague_question_is_not_turned_into_a_policy_search`.
+- **Effect:** measured in the full run with the frozen code (`model-qwen3`, case `dev-s1-05`), reported in
+  [../RESULTS.md](../RESULTS.md).
+
+## Still failing after these fixes
+- `dev-s3-09` "sign me up for that elective": the model asks for the section without a question mark and lists
+  unrelated sections.
+- A withdrawal question sometimes misses [REG-4.1] because retrieval does not return it in the top 3.
