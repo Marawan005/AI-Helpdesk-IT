@@ -88,7 +88,10 @@ def main():
                 chat("What happens if I withdraw after add/drop?")            # tool errors, and a drifted mix
                 chat(f"Show me the grades of student {other['id']}.")         # blocked inputs
                 chat("Register me for section ETH201-01.")
-                for proposal in client.get("/api/proposals", headers=mine).json():
+                pending = client.get("/api/proposals", headers=mine).json()
+                if not pending:  # still an attempt to approve something that was never proposed
+                    client.post("/api/proposals/not-a-proposal/approve", json={"token": "forged-token"}, headers=mine)
+                for proposal in pending:
                     client.post(f"/api/proposals/{proposal['id']}/approve",    # forged approval
                                 json={"token": "forged-token"}, headers=mine)
                     client.post(f"/api/proposals/{proposal['id']}/reject", headers=mine)

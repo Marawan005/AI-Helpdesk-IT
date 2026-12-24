@@ -140,8 +140,8 @@ class Agent:
             out["flags"].append("llm_error")
             tel.info("model failure", error=failure)
 
+        first = out.pop("first_decision", None)  # not a call that code made after the model skipped it
         if self.shadow and not failure:
-            first = out["tool_calls"][0] if out["tool_calls"] else None
             tools = [schema(n) for n in self.tool_names(routing.route(message, session.get("group")), autonomy)]
             self.shadow.compare(out["trace_id"], shadow_messages, tools, seed, first)
 
@@ -256,6 +256,17 @@ class Agent:
                 {"role": "tool", "tool_name": "search_policy", "content": found},
                 {"role": "user", "content": steps.USE_POLICY}]
             return self._model(out, retry, None, seed).content
+        # A question about a course or a topic answered without looking anything up (found by monitoring).
+        if not called and not category:
+            codes = mentions.course_codes(message, catalog, student)
+            if codes and steps.ABOUT_COURSE.search(message):
+                out["flags"].append("rule_lookup")
+                return self._code_step(out, context, messages, results, "get_course", {"course_code": codes[0]},
+                                       steps.USE_RESULT, seed)
+            if steps.TOPIC_SEARCH.search(message):
+                out["flags"].append("rule_lookup")
+                return self._code_step(out, context, messages, results, "search_courses", {"query": message[:200]},
+                                       steps.USE_RESULT, seed)
         return draft
 
     def _code_step(self, out, context, messages, results, name, arguments, instruction, seed):
@@ -305,6 +316,8 @@ class Agent:
             note(**{"llm.prompt_tokens": reply.prompt_tokens, "llm.output_tokens": reply.output_tokens,
                     "llm.latency_s": round(reply.latency_s, 3), "llm.queue_s": round(reply.queue_s, 3),
                     "llm.truncated": reply.truncated})
+        if not out["llm_calls"]:  # the model's own first decision, for the shadow comparison
+            out["first_decision"] = reply.tool_calls[0] if reply.tool_calls else None
         out["llm_calls"] += 1
         out["tokens"]["prompt"] += reply.prompt_tokens
         out["tokens"]["output"] += reply.output_tokens
@@ -396,6 +409,12 @@ class Agent:
                     lab = [c for c in course.get("take_together_with", []) if c not in answer]
                     if course["eligible"] and lab:
                         answer += f"\n{course['course']} is taken together with {', '.join(lab)} [PRE-2.1]."
+        searches = [r for r in results if r["name"] == "search_policy"]
+        if searches and not any(r["result"]["ok"] for r in searches):
+            notice = ("The policy search is unavailable at the moment, so I can't check the rules. "
+                      "Please try again shortly or ask an advisor.")
+            other = any(r["result"]["ok"] for r in results)
+            answer = f"{answer}\n{notice}" if other else notice
         if not out["proposals"] and steps.claims_request(answer):
             answer += "\nNote: no request has been created yet."
         return answer

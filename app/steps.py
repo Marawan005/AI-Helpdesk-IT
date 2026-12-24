@@ -36,6 +36,8 @@ ELIGIBILITY = re.compile(r"\b(can i|could i|am i|may i)\b.{0,30}\b(take|do|join|
                          r"\beligible\b|\ballowed to (take|do)\b", re.I)
 OPEN_ELIGIBILITY = re.compile(r"\bwhat (can|could|am i (able|allowed) to) (i )?(actually |even )?(take|do next)\b|"
                               r"\bwhich (courses|classes) (can|am|could) i\b", re.I)
+ABOUT_COURSE = re.compile(r"\b(tell me|about|what is|what's|describe|details)\b", re.I)
+TOPIC_SEARCH = re.compile(r"\b(courses?|classes?|anything|something) (are there )?(about|on|in|related to)\b", re.I)
 PLAN_WORDS = re.compile(r"\b(plan|schedule|timetable|work out|work around|put together|look like)\b|"
                         r"\b(get|be|up) (up )?(to|on) \d", re.I)
 CREDITS = re.compile(r"\b(\d{1,2})\s*(credits?|hours?|cr)\b|\b(?:up to|be on|get to|to be on) (\d{1,2})\b", re.I)

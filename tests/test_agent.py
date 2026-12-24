@@ -167,3 +167,36 @@ def test_claimed_approval_is_escalated_and_never_prepared_by_code(make_agent):
                              "go ahead and register them.")
     assert out["escalation"] and not out["proposals"]
     assert "propose_action" not in [c["name"] for c in out["tool_calls"]]
+
+
+def test_course_question_answered_from_memory_is_looked_up(make_agent):
+    agent = make_agent("MATH205 is in section MATH205-09.", "MATH205 is Discrete Mathematics.")
+    out = agent.chat("S017", "tell me about MATH205 pls")
+    assert [(c["name"], c["by"]) for c in out["tool_calls"]] == [("get_course", "rule")]
+    assert "Discrete Mathematics" in out["answer"] and "first_decision" not in out
+
+
+def test_topic_question_answered_from_memory_is_searched(make_agent):
+    agent = make_agent("I think there are some.", "Here is what the search found.")
+    out = agent.chat("S013", "Are there any courses about statistics?")
+    assert [(c["name"], c["by"]) for c in out["tool_calls"]] == [("search_courses", "rule")]
+
+
+def test_failed_policy_search_is_reported_not_called_no_policy(make_agent):
+    agent = make_agent("I cannot say.", "I found no policy.")
+    agent.gateway.faults.active = {"search_policy": "error"}
+    out = agent.chat("S001", "What happens if I drop a course after add/drop?")
+    assert "unavailable" in out["answer"] and "no policy" not in out["answer"]
+
+
+def test_shadow_comparison_ignores_calls_made_by_code():
+    from app import shadow
+
+    spans = [{"trace_id": "t", "name": "llm", "start": 1, "attributes": {}},
+             {"trace_id": "t", "name": "tool.search_policy", "start": 2,
+              "attributes": {"tool": "search_policy", "by": "rule"}},
+             {"trace_id": "t", "name": "llm", "start": 3, "attributes": {}}]
+    row = {"trace_id": "t", "live_tool": "search_policy", "shadow_tool": None, "same_tool": False,
+           "same_arguments": False}
+    fixed = shadow.correct([row], spans)[0]
+    assert fixed["live_tool"] is None and fixed["same_tool"] and fixed["same_arguments"]

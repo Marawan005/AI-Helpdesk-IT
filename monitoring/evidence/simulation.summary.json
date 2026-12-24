@@ -1,0 +1,21 @@
+{
+ "sessions": 320,
+ "turns": 564,
+ "providers": [
+  "ollama"
+ ],
+ "models": [
+  "qwen3:4b-instruct-2507-q4_K_M"
+ ],
+ "sessions_with_injected_fault": 43,
+ "drifted_sessions": 64,
+ "http_errors": 0,
+ "turns_with_tool_error": 11,
+ "blocked_inputs": 34,
+ "escalated_turns": 58,
+ "approvals": 23,
+ "refused_approvals": 0,
+ "forged_approvals_accepted": 0,
+ "turn_seconds_p50": 5.72,
+ "turn_seconds_p95": 10.98
+}

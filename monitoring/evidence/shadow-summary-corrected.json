@@ -1,0 +1,35 @@
+{
+ "requests": 530,
+ "live_prompt": [
+  "v2"
+ ],
+ "shadow_prompt": [
+  "v3"
+ ],
+ "models": [
+  "qwen3:4b-instruct-2507-q4_K_M"
+ ],
+ "same_tool": 483,
+ "same_arguments": 420,
+ "live_called_a_tool": 389,
+ "shadow_called_a_tool": 397,
+ "changed_decisions": {
+  "None -> escalate_to_advisor": 14,
+  "escalate_to_advisor -> None": 5,
+  "check_eligibility -> build_plan": 4,
+  "search_policy -> None": 4,
+  "get_student_record -> check_eligibility": 3,
+  "search_courses -> get_course": 3,
+  "None -> search_policy": 3,
+  "None -> check_eligibility": 2,
+  "list_sections -> None": 1,
+  "check_eligibility -> None": 1,
+  "get_course -> search_courses": 1,
+  "None -> change_task": 1,
+  "list_sections -> propose_action": 1,
+  "list_sections -> validate_schedule": 1,
+  "check_eligibility -> get_student_record": 1,
+  "search_courses -> None": 1,
+  "validate_schedule -> propose_action": 1
+ }
+}

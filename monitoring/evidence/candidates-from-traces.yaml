@@ -1,0 +1,198 @@
+- id: candidate-001
+  trace_id: f8fb4e60beb75d3b3d03ba630b93cfa3
+  why:
+  - low confidence
+  turns:
+  - sign me up for CS320-02
+  observed_intent: act
+  observed_tools:
+  - name: list_sections
+    ok: true
+    error: null
+  - name: validate_schedule
+    ok: true
+    error: null
+  observed_answer: 'CS320-01: Mon/Wed 13:00-14:15, 13 seats left
+
+    CS320-02: Tue/Thu 11:30-12:45, 16 seats left
+
+    CS320 must be taken together with CS320L. [PRE-2.1]
+
+    This would make 15 credits; your limit is 12. Overloads are not available on probation. [CRD-3.1]'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-002
+  trace_id: 44e69c2ec0fe48006931a6cdecae1119
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for IS201-02
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I'm unable to process your registration request at this time. Please try again later or contact
+    an advisor for assistance.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-003
+  trace_id: 581e828591201d7513ea5ce92c167faa
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for CS210-02
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I'm unable to process your request at this time. Please try again later or contact an advisor
+    for assistance.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-004
+  trace_id: c4dc985d454fd36059564bd65f421151
+  why:
+  - low confidence
+  turns:
+  - tell me about MATH205 pls
+  observed_intent: discover
+  observed_tools: []
+  observed_answer: I don't have reliable information to answer that.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-005
+  trace_id: afb2c03b0efb1d52adeff2dbe108ca63
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - Are there any courses about statistics?
+  observed_intent: discover
+  observed_tools: []
+  observed_answer: I don't have reliable information to answer that.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-006
+  trace_id: 1d8847c73826dd90b72e641c60387426
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - What happens if I drop a course after add/drop?
+  observed_intent: act
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I found no policy.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-007
+  trace_id: 79969bc0265b364b131ce353c97f12b9
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for DS320-01
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I'm unable to process your registration request at this time. Please try again later or consult
+    an advisor for assistance.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-008
+  trace_id: 702f9d168fc0217084ed5dfbc1ac498a
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for MATH111-01
+  observed_intent: act
+  observed_tools:
+  - name: list_sections
+    ok: false
+    error: BAD_OUTPUT
+  - name: propose_action
+    ok: true
+    error: null
+  observed_answer: 'A advising hold blocks registration. Contact an academic advisor. [HLD-2.1]
+
+    I have sent this to a human advisor (case CASE-a5586548).'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-009
+  trace_id: 6ee9aa930860b4376cf9e1f176827717
+  why:
+  - low confidence
+  turns:
+  - How many credits can I take on probation?
+  observed_intent: plan
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I found no policy.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-010
+  trace_id: 2932d213dbc00e3ac1bbb97497a4451a
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - Is there a refund if I withdraw in week 5?
+  observed_intent: policy
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: I cannot retrieve the refund policy for withdrawing in week 5 of the Spring 2027 term due to
+    system limitations. Please consult the university's official refund policy or contact an advisor for clarification.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-011
+  trace_id: 79d66e84385c691f921415420c5ef7f6
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - Can I take IS490?
+  observed_intent: policy
+  observed_tools:
+  - name: check_eligibility
+    ok: false
+    error: INJECTED_ERROR
+  - name: change_task
+    ok: true
+    error: null
+  observed_answer: "I cannot check eligibility for IS490 at this time because the eligibility tool is unavailable.\
+    \ I will now search university policy to see if there's any rule about IS490 or related courses. \n\nPlease\
+    \ wait while I look that up."
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-012
+  trace_id: c08dca12f85459eaa5a52b718471fe5c
+  why:
+  - low confidence
+  turns:
+  - What can I take next term?
+  observed_intent: plan
+  observed_tools:
+  - name: get_student_record
+    ok: true
+    error: null
+  - name: check_eligibility
+    ok: true
+    error: null
+  - name: check_eligibility
+    ok: true
+    error: null
+  observed_answer: 'CS230: not eligible: CS230 requires CS102 passed with grade C or better. [PRE-1.1]
+
+    BUS301: not eligible: BUS301 is not in the catalog. [REG-2.1]
+
+    IS301: eligible
+
+    MATH202: not eligible: MATH202 requires MATH201 passed with grade C or better. [PRE-1.1]
+
+    Courses you can take: ENG102 Technical Communication (required), IS301 Systems Analysis and Design (required),
+    IS320 IT Project Management (required), COM201 Public Speaking, DS101 Introduction to Data Science, ECO101 Principles
+    of Economics, ETH201 Ethics in Computing, HUM101 World Cultures, MATH111 Precalculus, MATH205 Discrete Mathematics,
+    PHY101 Physics I, PHY101L Physics I Laboratory.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'

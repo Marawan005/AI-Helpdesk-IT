@@ -38,7 +38,7 @@ def eval_section() -> list[str]:
              "|" + "---|" * (len(COLUMNS) + 5)]
     notes = []
     for directory in sorted(p for p in RESULTS.iterdir() if (p / "raw.jsonl").exists()
-                            and not p.name.startswith(("_", "ci-", "probe"))):
+                            and not p.name.startswith(("_", "ci-", "probe", "regression"))):
         summary = report(str(directory))
         if summary.get("simulated"):
             continue
@@ -67,6 +67,7 @@ COMPARISONS = [
      ("heldout",)),
     ("Practice cases: fixes on vs before (cases that informed the fixes)", "probe-final", "probe-before", ("probe",)),
     ("Practice cases: prompt v3 vs v2 on the same code", "probe-fixed-v3", "probe-fixed-v2", ("probe",)),
+    ("Cases from failing traces: after vs before the fix", "regression-after", "regression-before", ("regression",)),
 ]
 
 
@@ -94,7 +95,7 @@ def paired_interval(differences: list[float], samples: int = 5000) -> tuple[floa
 
 
 def comparison_section() -> list[str]:
-    cases = {c["id"]: c for c in case_files.load("all") + case_files.load("probe")}
+    cases = {c["id"]: c for c in case_files.load("all") + case_files.load("probe") + case_files.load("regression")}
     lines = ["## Comparisons", "",
              "Task success, A minus B, paired by case with a 95% bootstrap interval. An interval that includes 0 "
              "means these cases do not show a difference.", "",

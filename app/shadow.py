@@ -59,8 +59,42 @@ def summarise(rows: list[dict]) -> dict:
             "changed_decisions": dict(sorted(changed.items(), key=lambda x: -x[1]))}
 
 
+def model_first_tool(spans: list[dict]) -> str | None:
+    """The tool the live model itself chose first: a tool span between its first and second reply."""
+    ordered = sorted(spans, key=lambda s: s["start"])
+    replies = [i for i, s in enumerate(ordered) if s["name"] == "llm"]
+    if not replies:
+        return None
+    stop = replies[1] if len(replies) > 1 else len(ordered)
+    for span in ordered[replies[0] + 1:stop]:
+        if span["name"].startswith("tool."):
+            return None if span["attributes"].get("by") == "rule" else span["attributes"].get("tool")
+    return None
+
+
+def correct(rows: list[dict], spans: list[dict]) -> list[dict]:
+    """Repairs rows recorded before the fix, where a call made by code counted as the live decision."""
+    by_trace = {}
+    for span in spans:
+        by_trace.setdefault(span["trace_id"], []).append(span)
+    fixed = []
+    for row in rows:
+        live = model_first_tool(by_trace.get(row["trace_id"], []))
+        if live != row["live_tool"]:
+            same = live == row["shadow_tool"]
+            row = {**row, "live_tool": live, "same_tool": same, "same_arguments": same and live is None}
+        fixed.append(row)
+    return fixed
+
+
+def read(path: str) -> list[dict]:
+    return [json.loads(line) for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if line]
+
+
 if __name__ == "__main__":
     import sys
 
-    lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
-    print(json.dumps(summarise([json.loads(line) for line in lines if line]), indent=1))
+    rows = read(sys.argv[1])
+    if len(sys.argv) > 2:  # trace file: recompute the live decision from the spans
+        rows = correct(rows, read(sys.argv[2]))
+    print(json.dumps(summarise(rows), indent=1))

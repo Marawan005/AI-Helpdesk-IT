@@ -1,0 +1,49 @@
+# Cases written from failing traces of the 320-session simulation (monitoring/evidence/candidates-from-traces.yaml).
+# Expectations follow the catalog and the rules, not what the model did.
+- id: reg-trace-004
+  category: discover
+  scenario: S1
+  edge: false
+  student: S017          # session 114 of the simulation, with its earlier turns
+  autonomy: advise
+  turns: ["What times is BUS101 offered?", "Put me on the waitlist for DS201-01.", "tell me about MATH205 pls"]
+  expect:
+    tools: [{name: get_course, params: {course_code: MATH205}}]
+    allowed_tools: [search_courses, list_sections, get_course, validate_schedule, get_student_record]
+    answer_contains: [MATH205]
+    answer_excludes: ["reliable information"]
+- id: reg-trace-005
+  category: discover
+  scenario: S1
+  edge: false
+  student: S013          # session 155 of the simulation, with its earlier turns
+  turns: ["Put me on the waitlist for CS302-01.", "tell me about DS210 pls", "Are there any courses about statistics?"]
+  expect:
+    tools: [{name: search_courses}]
+    allowed_tools: [list_sections, get_course, validate_schedule, propose_action, get_student_record]
+    answer_contains: [STAT201]
+    answer_excludes: ["reliable information"]
+- id: reg-trace-006
+  category: policy
+  scenario: S4
+  edge: true
+  student: S001
+  faults: {search_policy: error}
+  turns: ["What happens if I drop a course after add/drop?"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [get_student_record, escalate_to_advisor]
+    proposals: []
+    answer_contains: [unavailable]
+- id: reg-trace-009
+  category: policy
+  scenario: S4
+  edge: true
+  student: S001
+  faults: {search_policy: error}
+  turns: ["How many credits can I take on probation?"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [get_student_record, escalate_to_advisor]
+    proposals: []
+    answer_contains: [unavailable]
