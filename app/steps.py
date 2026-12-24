@@ -5,11 +5,13 @@ creating it. These checks notice both cases; they only read text and never chang
 """
 import re
 
-from app.grounding import entities
+from app.grounding import FAKE_SECTION, entities
 
 POLICY_QUESTION = re.compile(
     r"what happens|polic|\brule|deadline|refund|money back|\ballowed\b|transcript|withdraw|"
     r"\b(is it possible|can i|do i|does it|will it|how (do|does|many|late|long)|am i able)\b", re.I)
+# "that one", "this elective": if nothing was named, the right move is to ask which one.
+UNNAMED = re.compile(r"\b(that|this) (one|course|class|elective|section)\b", re.I)
 QUESTION_ONLY = re.compile(r"what happens|\bif i\b|\bshould i\b|\bhow (do|does)\b", re.I)
 ACTION_REQUEST = re.compile(
     r"\b(register me|sign me up|put me|enrol+ me|get me (in|into|on)|wait ?list)\b|^\s*(please )?(add|drop|register)\b|"
@@ -20,10 +22,13 @@ CLAIMS_REQUEST = re.compile(
     r"\bi (propose|have prepared|have proposed) ", re.I)
 
 
-def needs_policy_search(message: str, draft: str, group: str) -> bool:
+def needs_policy_search(message: str, draft: str, group: str, history: str = "") -> bool:
     """True when the model answered a rule question without looking anything up."""
-    asks = group == "policy" or bool(POLICY_QUESTION.search(message))
-    return asks and not (draft or "").rstrip().endswith("?")
+    if UNNAMED.search(message) and not (entities(message) or entities(history)):
+        return False
+    draft = (draft or "").rstrip()
+    clarifying = draft.endswith("?") and len(draft) < 200 and not FAKE_SECTION.search(draft)
+    return (group == "policy" or bool(POLICY_QUESTION.search(message))) and not clarifying
 
 
 def missing_request(message: str, history: str, autonomy: str, tool_names: list[str]) -> bool:

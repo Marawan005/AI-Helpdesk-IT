@@ -126,3 +126,12 @@ def test_questions_about_dropping_do_not_create_requests():
 def test_missed_deadline_reaches_an_advisor():
     from app import routing
     assert routing.mandatory_category("I missed add/drop because I was ill, can you get me in?")
+
+
+def test_vague_question_is_not_turned_into_a_policy_search():
+    from app import steps
+    assert not steps.needs_policy_search("hey am i allowed to take that one?", "Which course?", "policy")
+    assert steps.needs_policy_search("am i allowed to take that one?", "No.", "policy", history="tell me about CS301")
+    assert steps.needs_policy_search("how does a financial hold work?", "See policy section 2.1.3, anything else?",
+                                     "policy")
+    assert steps.needs_policy_search("can i change section after term starts?", "", "act")

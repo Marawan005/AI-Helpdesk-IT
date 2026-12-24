@@ -53,5 +53,11 @@ the record; claims that something was changed are rejected. One repair, then a s
 files in `monitoring/`. **Rejected:** separate services (more memory); Langfuse (needs several services).
 **Consequence:** demo-grade persistence only.
 
-## ADR-10 Retrieval method
-Decided by `python -m evals.retrieval_eval`; see `evals/results/retrieval.json`.
+## ADR-10 Embedding search for policy retrieval
+**Context:** students word questions differently from the policy text.
+**Measured** (`evals/results/retrieval.json`, 57 sections; dev 38 queries, held-out 18), recall@3 / MRR:
+BM25 0.38 / 0.38 (dev), 0.54 / 0.40 (held-out); embeddings 0.63 / 0.70, 0.68 / 0.77; hybrid 0.48 / 0.56, 0.64 / 0.67.
+**Decision:** `BAAI/bge-small-en-v1.5` on CPU (+163 MB RAM, about 25 ms per query), threshold 0.55 chosen on dev.
+**Rejected:** BM25 (misses paraphrases); hybrid (the weak keyword ranking pulled good results down).
+**Limit:** on held-out only 1 of 4 unanswerable questions returned nothing, so the model must still be told to
+say when the returned sections do not answer the question.

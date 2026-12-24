@@ -199,9 +199,7 @@ class Agent:
         """At most one extra step when the model skipped a lookup or a request (see app/steps.py)."""
         called = [c["name"] for c in out["tool_calls"]]
         history = " ".join(t["user"] for t in session["turns"][-3:])
-        if not draft:
-            return draft
-        if steps.missing_request(message, history, autonomy, called):
+        if draft and steps.missing_request(message, history, autonomy, called):
             out["flags"].append("nudged_request")
             retry = messages + [{"role": "assistant", "content": draft}, {"role": "user", "content": steps.NUDGE}]
             reply = self._model(out, retry, [schema("propose_action")], seed)
@@ -213,7 +211,7 @@ class Agent:
                                "content": json.dumps(result.get("data") or result.get("error"))[:MAX_RESULT_CHARS]}]
                     return self._model(out, retry, None, seed).content
             return reply.content or draft
-        if not called and steps.needs_policy_search(message, draft, out["group"]):
+        if not called and steps.needs_policy_search(message, draft, out["group"], history):
             out["flags"].append("forced_retrieval")
             result = self._call(out, context, "search_policy", {"query": message[:300]}, results,
                                 ["search_policy"], by="rule")

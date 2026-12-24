@@ -1,0 +1,83 @@
+{
+ "case": "dev-s1-05",
+ "run_dir": "dev-v2",
+ "failed_runs": "5/5",
+ "messages": [
+  "hey am i allowed to take that one?"
+ ],
+ "answer": "I found no policy that addresses whether a student is allowed to take a course based on the given information.\nPolicy sources: [INT-1.1] Acceptable use; [PRE-3.1] Prerequisite waivers",
+ "failed_checks": [
+  "asks_question"
+ ],
+ "spans": [
+  {
+   "name": "route",
+   "ms": 0.0,
+   "attributes": {
+    "intent": "policy"
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 1271.76,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v2",
+    "llm.prompt_tokens": 716,
+    "llm.output_tokens": 30,
+    "llm.latency_s": 1.271,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "tool.search_policy",
+   "ms": 95.18,
+   "attributes": {
+    "tool": "search_policy",
+    "arguments": "{\"query\": \"hey am i allowed to take that one?\"}",
+    "by": "rule",
+    "ok": true,
+    "attempts": 1
+   }
+  },
+  {
+   "name": "llm",
+   "ms": 926.32,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt.version": "v2",
+    "llm.prompt_tokens": 646,
+    "llm.output_tokens": 22,
+    "llm.latency_s": 0.926,
+    "llm.queue_s": 0.0,
+    "llm.truncated": false
+   }
+  },
+  {
+   "name": "verify",
+   "ms": 0.52,
+   "attributes": {
+    "unsupported": "",
+    "fallback": false
+   }
+  },
+  {
+   "name": "turn",
+   "ms": 2316.07,
+   "attributes": {
+    "llm.model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm.provider": "ollama",
+    "prompt.version": "v2",
+    "autonomy": "propose",
+    "student": "[student]",
+    "message": "hey am i allowed to take that one?",
+    "intent": "policy",
+    "confidence": "High",
+    "tools": "search_policy",
+    "answer": "I found no policy that addresses whether a student is allowed to take a course based on the given information.\nPolicy sources: [INT-1.1] Acceptable use; [PRE-3.1] Prerequisite waivers",
+    "flags": "forced_retrieval"
+   }
+  }
+ ]
+}
