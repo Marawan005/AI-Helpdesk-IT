@@ -144,3 +144,18 @@ def test_clear_request_is_prepared_by_code_and_still_needs_approval(make_agent):
     assert out["flags"] == ["rule_request"] and len(out["proposals"]) == 1
     assert [(c["name"], c["by"]) for c in out["tool_calls"]] == [("propose_action", "rule")]
     assert sorted(agent.store.student("S001")["enrolled"]) == ["CS301-01", "MATH210-01"]
+
+
+def test_full_section_answer_offers_the_open_one(make_agent):
+    agent = make_agent("I cannot do that.", "That section is full.")
+    out = agent.chat("S014", "stick me in ENG102-02 please")
+    assert not out["proposals"] and "ENG102-01" in out["answer"]
+
+
+def test_open_eligibility_question_lists_from_the_records(make_agent):
+    agent = make_agent("You can take CS400.", "Here is the list.")
+    out = agent.chat("S001", "what can i actually take next sem?")
+    assert [(c["name"], c["arguments"], c["by"]) for c in out["tool_calls"]] == [
+        ("check_eligibility", {"course_codes": []}, "rule")]
+    from app import steps
+    assert not steps.needs_policy_search("im way too overloaded, need to drop something", "Which one?", "policy")

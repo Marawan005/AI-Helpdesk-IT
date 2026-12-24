@@ -11,7 +11,8 @@ POLICY_QUESTION = re.compile(
     r"what happens|polic|\brule|deadline|refund|money back|\ballowed\b|transcript|withdraw|"
     r"\b(is it possible|can i|do i|does it|will it|how (do|does|many|late|long)|am i able)\b", re.I)
 # "that one", "this elective": if nothing was named, the right move is to ask which one.
-UNNAMED = re.compile(r"\b(that|this) (one|course|class|elective|section)\b", re.I)
+UNNAMED = re.compile(r"\b(that|this) (one|course|class|elective|section)\b|"
+                     r"\b(need|want|have|got) to (drop|add|take) something\b", re.I)
 QUESTION_ONLY = re.compile(r"what happens|\bif i\b|\bshould i\b|\bhow (do|does)\b", re.I)
 ACTION_REQUEST = re.compile(
     r"\b(register me|sign me up|put me|enrol+ me|get me (in|into|on)|wait ?list)\b|^\s*(please )?(add|drop|register)\b|"
@@ -33,6 +34,8 @@ ASKS_ONLY = re.compile(r"what happens|\bif i\b|\bshould i\b|\bhow (do|does|would
                        r"^\s*(can|could|may|am|is|will|would|do|does) (i\b|it\b|there\b)", re.I)
 ELIGIBILITY = re.compile(r"\b(can i|could i|am i|may i)\b.{0,30}\b(take|do|join|get into|get in|eligible|allowed)\b|"
                          r"\beligible\b|\ballowed to (take|do)\b", re.I)
+OPEN_ELIGIBILITY = re.compile(r"\bwhat (can|could|am i (able|allowed) to) (i )?(actually |even )?(take|do next)\b|"
+                              r"\bwhich (courses|classes) (can|am|could) i\b", re.I)
 PLAN_WORDS = re.compile(r"\b(plan|schedule|timetable|work out|work around|put together|look like)\b|"
                         r"\b(get|be|up) (up )?(to|on) \d", re.I)
 CREDITS = re.compile(r"\b(\d{1,2})\s*(credits?|hours?|cr)\b|\b(?:up to|be on|get to|to be on) (\d{1,2})\b", re.I)

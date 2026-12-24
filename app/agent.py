@@ -4,6 +4,7 @@ guard -> choose tools -> model/tool loop -> verify -> respond (approval or escal
 The model interprets and proposes. Code validates, limits, and decides who must approve.
 """
 import json
+import re
 import time
 import uuid
 from datetime import date
@@ -218,6 +219,14 @@ class Agent:
             out["flags"].append("rule_plan")
             return self._code_step(out, context, messages, results, "build_plan", plan, steps.USE_RESULT, seed)
         codes = mentions.course_codes(message, catalog, student)
+        if re.search(r"\blab\b", message, re.I):  # "the lab that goes with it"
+            codes += [c for code in codes for c in catalog["courses"][code]["corequisites"] if c not in codes]
+        listed = any(c["name"] == "check_eligibility" and not c["arguments"].get("course_codes")
+                     for c in out["tool_calls"])
+        if not codes and not listed and steps.OPEN_ELIGIBILITY.search(message):
+            out["flags"].append("rule_eligibility")
+            return self._code_step(out, context, messages, results, "check_eligibility", {"course_codes": []},
+                                   steps.USE_RESULT, seed)
         if (codes and not action and steps.ELIGIBILITY.search(message)
                 and not {"check_eligibility", "validate_schedule"} & set(called)):
             out["flags"].append("rule_eligibility")
@@ -378,6 +387,14 @@ class Agent:
                 if rules_broken and not any(p in answer for p in rules_broken):
                     reasons = " ".join(f"{i['message']} [{i['policy']}]" for i in data["issues"])
                     answer += f"\nWhy not: {reasons}"
+                others = data.get("valid_alternative_sections") or []
+                if others and not any(s in answer for s in others):
+                    answer += f"\nAn open alternative that fits: {', '.join(others)}."
+            if r["name"] == "check_eligibility":
+                for course in data.get("courses", []):
+                    lab = [c for c in course.get("take_together_with", []) if c not in answer]
+                    if course["eligible"] and lab:
+                        answer += f"\n{course['course']} is taken together with {', '.join(lab)} [PRE-2.1]."
         if not out["proposals"] and steps.claims_request(answer):
             answer += "\nNote: no request has been created yet."
         return answer
@@ -387,9 +404,9 @@ class Agent:
         data_of = {r["name"]: r["result"]["data"] for r in results if r["result"]["ok"]}
         if autonomy == "prepare" and data_of.get("build_plan", {}).get("add"):
             ids = [a["section_id"] for a in data_of["build_plan"]["add"]]
-            outcome = self.gateway.execute("propose_action", {"action": "register", "section_ids": ids}, context)
+            outcome = self._call(out, context, "propose_action", {"action": "register", "section_ids": ids},
+                                 results, ["propose_action"], by="rule")
             if outcome["ok"]:
-                results.append({"name": "propose_action", "result": outcome})
                 data_of["propose_action"] = outcome["data"]
                 out["flags"].append("plan_prepared")
         for r in results:
