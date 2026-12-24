@@ -56,3 +56,19 @@ def test_there_are_at_least_three_alerts_and_every_metric_they_use_exists():
         base = name.replace("_seconds_bucket", "").replace("_total", "")
         assert f'"{base}"' in source or f"se_{base}" in source, rule["title"]
     assert Settings().trace_file
+
+
+def test_telemetry_starts_with_a_collector_address(tmp_path):
+    """Regression: the exporter code path once failed only inside the container, where a collector is set."""
+    from app.telemetry import Telemetry
+
+    telemetry = Telemetry(str(tmp_path / "t.jsonl"), "http://127.0.0.1:9", ("Alex Arden",))
+    with telemetry.span("turn", message="hi"):
+        telemetry.count("requests")
+        telemetry.info("input blocked", message="Alex Arden S001")
+    telemetry.provider.shutdown()
+    telemetry.meters.shutdown()
+    telemetry.log_provider.shutdown()
+    logger = __import__("logging").getLogger("smartenroll")
+    for handler in list(logger.handlers):
+        logger.removeHandler(handler)

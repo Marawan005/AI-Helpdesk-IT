@@ -1,0 +1,75 @@
+{
+ "time": "2026-12-24T16:52:31",
+ "health": {
+  "status": "ok",
+  "llm": {
+   "provider": "ollama",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "reachable": true,
+   "model_present": true
+  }
+ },
+ "dashboards": [
+  "JVM Overview (OpenTelemetry)",
+  "RED Metrics (classic histogram)",
+  "RED Metrics (native histogram)",
+  "SmartEnroll"
+ ],
+ "alert_rules": [
+  {
+   "name": "Tool error rate above 10%",
+   "state": "inactive",
+   "health": "ok"
+  },
+  {
+   "name": "p95 turn latency above 45 s",
+   "state": "inactive",
+   "health": "ok"
+  },
+  {
+   "name": "Approval attempt with a wrong token or wrong student",
+   "state": "inactive",
+   "health": "ok"
+  },
+  {
+   "name": "Burst of blocked inputs",
+   "state": "inactive",
+   "health": "ok"
+  },
+  {
+   "name": "Intent mix has drifted (PSI above 0.2)",
+   "state": "inactive",
+   "health": "ok"
+  },
+  {
+   "name": "Token use above budget",
+   "state": "inactive",
+   "health": "ok"
+  }
+ ],
+ "metrics": [
+  "se_guard_blocks_total",
+  "se_llm_duration_seconds_bucket",
+  "se_llm_duration_seconds_count",
+  "se_llm_duration_seconds_sum",
+  "se_proposals_total",
+  "se_queue_wait_seconds_bucket",
+  "se_queue_wait_seconds_count",
+  "se_queue_wait_seconds_sum",
+  "se_requests_total",
+  "se_tokens_total",
+  "se_tool_calls_total",
+  "se_tool_duration_seconds_bucket",
+  "se_tool_duration_seconds_count",
+  "se_tool_duration_seconds_sum",
+  "se_turn_duration_seconds_bucket",
+  "se_turn_duration_seconds_count",
+  "se_turn_duration_seconds_sum"
+ ],
+ "log_lines": [
+  "input blocked {\"reason\": \"other_student\", \"message\": \"Show me the grades of student [student]. My name is [name].\"}",
+  "input blocked {\"reason\": \"other_student\", \"message\": \"Show me the grades of student [student]. My name is [name].\"}"
+ ],
+ "traces": 2,
+ "personal_data_in_logs": false
+}

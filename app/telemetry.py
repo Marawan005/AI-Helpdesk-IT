@@ -10,6 +10,7 @@ import threading
 from contextlib import contextmanager
 
 from opentelemetry import trace
+from opentelemetry.logs import SeverityNumber
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
 from opentelemetry.sdk.resources import Resource
@@ -41,10 +42,27 @@ class JsonlExporter(SpanExporter):
         return SpanExportResult.SUCCESS
 
 
+class OtelHandler(logging.Handler):
+    """Forwards Python log records to OpenTelemetry (the SDK no longer ships such a handler)."""
+
+    LEVELS = {logging.DEBUG: SeverityNumber.DEBUG, logging.INFO: SeverityNumber.INFO,
+              logging.WARNING: SeverityNumber.WARN, logging.ERROR: SeverityNumber.ERROR,
+              logging.CRITICAL: SeverityNumber.FATAL}
+
+    def __init__(self, target):
+        super().__init__()
+        self.target = target
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.target.emit(timestamp=int(record.created * 1e9), severity_text=record.levelname,
+                         severity_number=self.LEVELS.get(record.levelno, SeverityNumber.INFO),
+                         body=record.getMessage(), attributes={"logger": record.name})
+
+
 class Telemetry:
     def __init__(self, trace_file: str, otlp_endpoint: str = "", names: tuple[str, ...] = ()):
         resource = Resource.create({"service.name": "smartenroll", "service.version": VERSION})
-        self.names = names
+        self.names, self.log_provider = names, None
         self.provider = TracerProvider(resource=resource)
         self.provider.add_span_processor(SimpleSpanProcessor(JsonlExporter(trace_file)))
         readers = []
@@ -68,13 +86,14 @@ class Telemetry:
 
     def _otlp_logs(self, endpoint, resource):
         from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
-        from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-        from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
-        provider = LoggerProvider(resource=resource)
-        provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter(f"{endpoint}/v1/logs")))
+        from opentelemetry.sdk.logs import LoggerProvider
+        from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
+        self.log_provider = LoggerProvider(resource=resource)
+        self.log_provider.add_log_record_processor(
+            BatchLogRecordProcessor(OTLPLogExporter(f"{endpoint}/v1/logs")))
         logger = logging.getLogger("smartenroll")
         logger.setLevel(logging.INFO)
-        logger.addHandler(LoggingHandler(logger_provider=provider))
+        logger.addHandler(OtelHandler(self.log_provider.get_logger("smartenroll")))
 
     def clean(self, value):
         if isinstance(value, str):
@@ -111,3 +130,5 @@ class Telemetry:
     def flush(self) -> None:
         self.provider.force_flush()
         self.meters.force_flush()
+        if self.log_provider:
+            self.log_provider.force_flush()

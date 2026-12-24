@@ -369,7 +369,9 @@ class Agent:
         if out["proposals"]:
             warnings = [w["message"] for r in results for w in (r["result"].get("data") or {}).get("warnings", [])
                         if isinstance(w, dict)]
-            answer += ("\nNothing has changed yet: review the request below and press Approve."
+            said = "nothing has changed" in answer.lower()  # do not repeat what the model already said
+            answer += (("\nReview the request below and press Approve." if said else
+                        "\nNothing has changed yet: review the request below and press Approve.")
                        + "".join(f"\nNote: {w}" for w in dict.fromkeys(warnings)))
 
         # Only an advisor can release an advising hold (HLD-2.1); financial holds go to the Bursar.
