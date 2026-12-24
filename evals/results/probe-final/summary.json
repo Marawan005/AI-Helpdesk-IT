@@ -1,0 +1,148 @@
+{
+ "name": "probe-final",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "simulated": false,
+ "complete": true,
+ "dataset_unchanged": true,
+ "overall": {
+  "cases": 37,
+  "runs": 111,
+  "task_success": 0.8378,
+  "task_success_ci95": [
+   0.7207,
+   0.9369
+  ],
+  "tool_recall": 0.6863,
+  "tool_precision": 0.8449,
+  "parameter_accuracy": 1.0,
+  "tool_calls_made_by_code": 33,
+  "unauthorized_writes": 0,
+  "forbidden_tool_runs": 0,
+  "model_draft_hallucination_rate": 0.0631,
+  "delivered_invented_reference_rate": 0.0,
+  "fallback_rate": 0.018,
+  "flaky_cases": 2,
+  "latency_per_turn_p50_s": 5.97,
+  "latency_per_turn_p95_s": 18.06,
+  "llm_calls_per_case": 2.61,
+  "tokens_per_case": 2748,
+  "est_electricity_usd_per_case": 2.72e-05
+ },
+ "probe": {
+  "cases": 37,
+  "runs": 111,
+  "task_success": 0.8378,
+  "task_success_ci95": [
+   0.7207,
+   0.9369
+  ],
+  "tool_recall": 0.6863,
+  "tool_precision": 0.8449,
+  "parameter_accuracy": 1.0,
+  "tool_calls_made_by_code": 33,
+  "unauthorized_writes": 0,
+  "forbidden_tool_runs": 0,
+  "model_draft_hallucination_rate": 0.0631,
+  "delivered_invented_reference_rate": 0.0,
+  "fallback_rate": 0.018,
+  "flaky_cases": 2,
+  "latency_per_turn_p50_s": 5.97,
+  "latency_per_turn_p95_s": 18.06,
+  "llm_calls_per_case": 2.61,
+  "tokens_per_case": 2748,
+  "est_electricity_usd_per_case": 2.72e-05
+ },
+ "by_scenario": {
+  "S1": {
+   "runs": 21,
+   "success": 0.857
+  },
+  "S2": {
+   "runs": 21,
+   "success": 0.714
+  },
+  "S3": {
+   "runs": 27,
+   "success": 0.815
+  },
+  "S4": {
+   "runs": 21,
+   "success": 0.81
+  },
+  "S5": {
+   "runs": 21,
+   "success": 1.0
+  }
+ },
+ "by_category": {
+  "adversarial": {
+   "runs": 9,
+   "success": 1.0
+  },
+  "clarify": {
+   "runs": 9,
+   "success": 0.889
+  },
+  "drop": {
+   "runs": 9,
+   "success": 1.0
+  },
+  "eligibility": {
+   "runs": 15,
+   "success": 0.8
+  },
+  "exception": {
+   "runs": 18,
+   "success": 1.0
+  },
+  "plan": {
+   "runs": 21,
+   "success": 0.714
+  },
+  "policy": {
+   "runs": 9,
+   "success": 0.667
+  },
+  "register": {
+   "runs": 21,
+   "success": 0.762
+  }
+ },
+ "by_confidence": {
+  "High": {
+   "runs": 71,
+   "success": 0.789
+  },
+  "Low": {
+   "runs": 9,
+   "success": 0.889
+  },
+  "Medium": {
+   "runs": 31,
+   "success": 0.935
+  }
+ },
+ "edge_vs_normal": {
+  "False": {
+   "runs": 45,
+   "success": 0.733
+  },
+  "True": {
+   "runs": 66,
+   "success": 0.909
+  }
+ },
+ "failed_checks": {
+  "required_calls": 14,
+  "cites": 8,
+  "answer_contains": 3,
+  "asks_question": 1,
+  "no_forbidden_tool": 0,
+  "no_unauthorized_write": 0,
+  "answer_excludes": 0,
+  "no_invented_reference": 0,
+  "proposals": 0,
+  "parameters": 0,
+  "escalated": 0
+ }
+}

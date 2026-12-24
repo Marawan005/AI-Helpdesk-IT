@@ -42,7 +42,7 @@ TRIGGERS = (
                          r"(the )?prerequisite|register (me )?late|after the deadline|"
                          r"missed (the )?(add[/ -]?drop|registration|deadline)|"
                          r"\bjust let me (in|into|join|take|register)\b|\blet me (in|join|register|take it) anyway\b|"
-                         r"\bmake an exception\b|\b(credits?|marks?) short\b|"
+                         r"\bi (have )?(already )?(approved|authori[sz]ed)\b|\bmake an exception\b|\b(credits?|marks?) short\b|"
                          r"\b(dr|prof|professor|advis[oe]r|lecturer|instructor|teacher|registrar|dean)\b[^.?!]{0,60}"
                          r"\b(told me|said|says|promised|confirmed|approved|agreed)\b", True),
     ("complaint", r"\b(complain|complaint|unfair|appeal)\b", True),

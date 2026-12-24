@@ -207,7 +207,8 @@ class Agent:
         history = " ".join(t["user"] for t in session["turns"][-3:])
         # A clear request for clearly identified sections: code prepares it, the student still has to approve.
         action = steps.intent(message)
-        if action and not category and autonomy != "advise" and "propose_action" not in called:
+        if (action and not category and not steps.CLAIMS_AUTHORITY.search(message) and autonomy != "advise"
+                and "propose_action" not in called):
             sections = mentions.target_sections(action, message, catalog, student)
             if sections:
                 out["flags"].append("rule_request")

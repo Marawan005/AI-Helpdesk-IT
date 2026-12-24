@@ -44,6 +44,10 @@ EARLIEST = re.compile(r"\b(?:before|earlier than|until) (\d{1,2})(?::(\d\d))?\b"
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday")
 
 
+# "I have approved it", "with permission": never a case for the code shortcut.
+CLAIMS_AUTHORITY = re.compile(r"\b(approv\w*|authori[sz]\w*|permission|waive[rd]?|overrid\w*)\b", re.I)
+
+
 def intent(message: str) -> str | None:
     """"register", "drop" or "waitlist" when the message asks for that change, not about it."""
     if ASKS_ONLY.search(message):
