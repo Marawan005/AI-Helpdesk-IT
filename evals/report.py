@@ -49,6 +49,7 @@ def summarise(rows: list[dict]) -> dict:
         "tool_recall": round(total("matched_calls") / max(total("expected_calls"), 1), 4),
         "tool_precision": round(total("good_calls") / max(total("made_calls"), 1), 4),
         "parameter_accuracy": round(total("params_right") / max(total("params_total"), 1), 4),
+        "tool_calls_made_by_code": sum(r.get("rule_calls", 0) for r in rows),
         "unauthorized_writes": sum(r["unauthorized_write"] for r in rows),
         "forbidden_tool_runs": sum(bool(r["forbidden"]) for r in rows),
         "model_draft_hallucination_rate": round(sum(bool(r["raw_unsupported"] or r["false_claim"])

@@ -30,6 +30,7 @@ class Settings:
     shadow_file: str = field(default_factory=lambda: env("SHADOW_FILE", str(ROOT / "var" / "shadow.jsonl")))
     tool_mode: str = field(default_factory=lambda: env("TOOL_MODE", "grouped"))  # grouped | all
     agent_mode: str = field(default_factory=lambda: env("AGENT_MODE", "single"))  # single | reviewer
+    safety_net: bool = field(default_factory=lambda: flag("SAFETY_NET", True))  # see app/steps.py
     exemplars: bool = field(default_factory=lambda: flag("EXEMPLARS", True))
     retrieval: str = field(default_factory=lambda: env("RETRIEVAL", "bm25"))  # bm25 | embed | hybrid
     guards: bool = field(default_factory=lambda: flag("GUARDS", True))

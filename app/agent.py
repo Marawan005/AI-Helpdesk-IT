@@ -8,7 +8,7 @@ import time
 import uuid
 from datetime import date
 
-from app import drift, exemplars, grounding, guards, memory, routing, rules, shadow
+from app import drift, exemplars, grounding, guards, memory, routing, rules, shadow, steps
 from app.config import ROOT, Settings
 from app.llm import LLMError
 from app.tools import Context, Gateway, schema
@@ -128,6 +128,8 @@ class Agent:
         results, draft, failure = [], None, None
         try:
             draft = self._loop(out, context, messages, autonomy, seed, results, started=time.monotonic())
+            if self.settings.safety_net:
+                draft = self._safety_net(out, context, messages, draft, results, message, session, autonomy, seed)
         except LLMError as exc:
             failure = str(exc)
             out["flags"].append("llm_error")
@@ -184,39 +186,75 @@ class Agent:
                 if seen[signature] >= 3 or made > MAX_TOOL_CALLS:
                     out["flags"].append("loop_limit")
                     return None
-                if seen[signature] == 2:
-                    result = {"ok": False, "error": {"code": "DUPLICATE_CALL",
-                                                     "message": "You already have this result. Answer now."}}
-                    ms = 0.0
-                else:
-                    offered = self.tool_names(out["group"], autonomy)
-                    with tel.span(f"tool.{name}", tool=name, arguments=json.dumps(arguments)) as note:
-                        begin = time.perf_counter()
-                        if name not in offered:  # least privilege: only offered tools run
-                            result = {"ok": False, "error": {"code": "NOT_OFFERED", "retryable": False,
-                                                             "message": "That tool is not available now."}}
-                        else:
-                            result = self.gateway.execute(name, arguments, context)
-                        ms = (time.perf_counter() - begin) * 1000
-                        code = None if result["ok"] else result["error"]["code"]
-                        note(ok=result["ok"], error=code, attempts=result.get("attempts"))
-                    tel.count("tool_calls", tool=name)
-                    tel.record("tool_duration", ms / 1000, tool=name)
-                    if code:
-                        tel.count("tool_errors", tool=name, code=code)
-                out["tool_calls"].append({"name": name, "arguments": arguments, "ok": result["ok"],
-                                          "error": None if result["ok"] else result["error"]["code"],
-                                          "ms": round(ms, 1)})
-                if name == "change_task" and result["ok"]:
-                    out["group"] = result["data"]["group"]
-                elif result["ok"] or result["error"]["code"] != "DUPLICATE_CALL":
-                    results.append({"name": name, "result": result})
+                result = self._call(out, context, name, arguments, results, self.tool_names(out["group"], autonomy),
+                                    repeat=seen[signature] == 2)
                 body = json.dumps(result.get("data") if result["ok"] else {"error": result["error"]})
                 if len(body) > MAX_RESULT_CHARS:
                     body = body[:MAX_RESULT_CHARS] + " ...(shortened)"
                 messages.append({"role": "tool", "tool_name": name, "content": body})
         out["flags"].append("step_limit")
         return None
+
+    def _safety_net(self, out, context, messages, draft, results, message, session, autonomy, seed):
+        """At most one extra step when the model skipped a lookup or a request (see app/steps.py)."""
+        called = [c["name"] for c in out["tool_calls"]]
+        history = " ".join(t["user"] for t in session["turns"][-3:])
+        if not draft:
+            return draft
+        if steps.missing_request(message, history, autonomy, called):
+            out["flags"].append("nudged_request")
+            retry = messages + [{"role": "assistant", "content": draft}, {"role": "user", "content": steps.NUDGE}]
+            reply = self._model(out, retry, [schema("propose_action")], seed)
+            for call in reply.tool_calls[:1]:
+                if call["name"] == "propose_action":
+                    result = self._call(out, context, "propose_action", call["arguments"], results, ["propose_action"])
+                    retry += [{"role": "assistant", "content": "", "tool_calls": [{"function": call}]},
+                              {"role": "tool", "tool_name": "propose_action",
+                               "content": json.dumps(result.get("data") or result.get("error"))[:MAX_RESULT_CHARS]}]
+                    return self._model(out, retry, None, seed).content
+            return reply.content or draft
+        if not called and steps.needs_policy_search(message, draft, out["group"]):
+            out["flags"].append("forced_retrieval")
+            result = self._call(out, context, "search_policy", {"query": message[:300]}, results,
+                                ["search_policy"], by="rule")
+            found = json.dumps(result.get("data") or result.get("error"))[:MAX_RESULT_CHARS]
+            retry = messages + [
+                {"role": "assistant", "content": "", "tool_calls": [
+                    {"function": {"name": "search_policy", "arguments": {"query": message[:300]}}}]},
+                {"role": "tool", "tool_name": "search_policy", "content": found},
+                {"role": "user", "content": steps.USE_POLICY}]
+            return self._model(out, retry, None, seed).content
+        return draft
+
+    def _call(self, out, context, name, arguments, results, offered, by="model", repeat=False):
+        """Run one tool call with tracing, metrics and least privilege."""
+        tel = self.telemetry
+        if repeat:
+            result = {"ok": False, "error": {"code": "DUPLICATE_CALL",
+                                             "message": "You already have this result. Answer now."}}
+            ms = 0.0
+        else:
+            with tel.span(f"tool.{name}", tool=name, arguments=json.dumps(arguments), by=by) as note:
+                begin = time.perf_counter()
+                if name not in offered:  # only offered tools run
+                    result = {"ok": False, "error": {"code": "NOT_OFFERED", "retryable": False,
+                                                     "message": "That tool is not available now."}}
+                else:
+                    result = self.gateway.execute(name, arguments, context)
+                ms = (time.perf_counter() - begin) * 1000
+                code = None if result["ok"] else result["error"]["code"]
+                note(ok=result["ok"], error=code, attempts=result.get("attempts"))
+            tel.count("tool_calls", tool=name)
+            tel.record("tool_duration", ms / 1000, tool=name)
+            if code:
+                tel.count("tool_errors", tool=name, code=code)
+        out["tool_calls"].append({"name": name, "arguments": arguments, "ok": result["ok"], "by": by,
+                                  "error": None if result["ok"] else result["error"]["code"], "ms": round(ms, 1)})
+        if name == "change_task" and result["ok"]:
+            out["group"] = result["data"]["group"]
+        elif result["ok"] or result["error"]["code"] != "DUPLICATE_CALL":
+            results.append({"name": name, "result": result})
+        return result
 
     def _model(self, out, messages, tools, seed):
         tel = self.telemetry
@@ -295,6 +333,23 @@ class Agent:
             out["flags"].append("reviewer_error")
         return draft
 
+    def _state_requests_and_rules(self, out, answer, results):
+        """Facts the student needs, taken from tool results rather than from the model's wording."""
+        for r in results:
+            data = r["result"].get("data") or {}
+            if r["name"] == "propose_action" and data.get("proposal_id"):
+                missing = [s for s in data["section_ids"] if s not in answer]
+                if missing:
+                    answer += f"\nRequest waiting for your approval: {data['action']} {', '.join(data['section_ids'])}."
+            elif r["name"] in ("propose_action", "validate_schedule"):
+                rules_broken = list(dict.fromkeys(i["policy"] for i in data.get("issues", [])))
+                if rules_broken and not any(p in answer for p in rules_broken):
+                    reasons = " ".join(f"{i['message']} [{i['policy']}]" for i in data["issues"])
+                    answer += f"\nWhy not: {reasons}"
+        if not out["proposals"] and steps.claims_request(answer):
+            answer += "\nNote: no request has been created yet."
+        return answer
+
     def _finish(self, out, context, answer, results, message, category, autonomy):
         """Steps the model cannot skip: proposals, mandatory escalation, citations."""
         data_of = {r["name"]: r["result"]["data"] for r in results if r["result"]["ok"]}
@@ -311,6 +366,8 @@ class Agent:
                 out["proposals"].append(data["proposal_id"])
                 self.telemetry.count("proposals", action=data["action"])
         out["proposals"] = list(dict.fromkeys(out["proposals"]))
+        if self.settings.safety_net:
+            answer = self._state_requests_and_rules(out, answer, results)
         if out["proposals"]:
             warnings = [w["message"] for r in results for w in (r["result"].get("data") or {}).get("warnings", [])
                         if isinstance(w, dict)]

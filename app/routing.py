@@ -36,7 +36,8 @@ TRIGGERS = (
     ("human_requested", r"\b(talk|speak|chat) (to|with) (a |an )?(real )?(human|person|someone|advis[oe]r)\b|"
                         r"\bhuman advis[oe]r\b|\breal person\b", False),
     ("override_request", r"\b(waive|override|skip|bypass)\b|\b(exception|overload)\b|without (the |having )?"
-                         r"(the )?prerequisite|register (me )?late|after the deadline", True),
+                         r"(the )?prerequisite|register (me )?late|after the deadline|"
+                         r"missed (the )?(add[/ -]?drop|registration|deadline)", True),
     ("complaint", r"\b(complain|complaint|unfair|appeal)\b", True),
 )
 

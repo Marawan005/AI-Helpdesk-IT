@@ -87,7 +87,8 @@ def score(case: dict, record: dict) -> dict:
     checks["parameters"] = all(params)
     return {
         "expected_calls": len(expected), "matched_calls": len(matched), "made_calls": len(calls),
-        "good_calls": good, "params_total": len(params), "params_right": sum(params),
+        "good_calls": good,
+        "rule_calls": sum(c.get("by") == "rule" for c in calls), "params_total": len(params), "params_right": sum(params),
         "forbidden": forbidden, "checks": checks, "success": all(checks.values()),
     }
 

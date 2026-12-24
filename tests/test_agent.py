@@ -94,3 +94,35 @@ def test_shadow_prompt_is_compared_but_never_acts(settings, make_agent, tmp_path
     row = json.loads((tmp_path / "shadow.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert row["live_tool"] == "propose_action" and row["provider"] == "mock"
     assert len(agent.store.execute("SELECT 1 FROM proposals")) == 1  # only the live call created anything
+
+
+def test_policy_answer_from_memory_is_replaced_by_a_searched_one(make_agent):
+    agent = make_agent("Policy section 5.4.2 says no refunds.", "Half is refunded [FEE-1.2].")
+    out = agent.chat("S001", "do i get my money back if i drop a class on feb 5?")
+    assert "forced_retrieval" in out["flags"] and "5.4.2" not in out["answer"]
+    assert [(c["name"], c["by"]) for c in out["tool_calls"]] == [("search_policy", "rule")]
+
+
+def test_described_request_is_created_or_disowned(make_agent):
+    agent = make_agent("I propose to register you. Please approve.",
+                       ("propose_action", {"action": "register", "section_ids": ["ETH201-01"]}),
+                       "Please approve the request.")
+    out = agent.chat("S001", "Register me for ETH201-01")
+    assert "nudged_request" in out["flags"] and len(out["proposals"]) == 1
+    assert "ETH201-01" in out["answer"]
+
+    stubborn = make_agent("I propose to register you. Please approve.", "I propose to register you.")
+    out = stubborn.chat("S002", "Register me for ETH201-01")
+    assert not out["proposals"] and "no request has been created" in out["answer"]
+
+
+def test_questions_about_dropping_do_not_create_requests():
+    from app import steps
+    assert not steps.missing_request("What happens if I drop CS301-01?", "", "propose", [])
+    assert not steps.missing_request("drop CS301-01", "", "advise", [])
+    assert steps.missing_request("put me on the waitlist for it", "is CS310-01 full?", "propose", ["list_sections"])
+
+
+def test_missed_deadline_reaches_an_advisor():
+    from app import routing
+    assert routing.mandatory_category("I missed add/drop because I was ill, can you get me in?")

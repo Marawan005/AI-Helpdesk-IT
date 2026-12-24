@@ -5,6 +5,8 @@ ENTITY = re.compile(r"\b(?!REG-|CRD-|PRE-|SCH-|HLD-|CAP-|PRB-|GRD-|FEE-|AID-|ADV
                     r"([A-Z]{2,4})[ -]?(\d{3}L?)(?:-(\d{2}))?\b")
 POLICY = re.compile(r"\b([A-Z]{3}-\d\.\d)\b")
 NOT_A_PREFIX = {"CASE", "ROOM", "HTTP", "THE", "AND", "FOR", "ADD"}
+# "Policy section 5.4.2" is not how this university numbers policies: such a reference is invented.
+FAKE_SECTION = re.compile(r"\b(?:policy )?section \d+(?:\.\d+)+\b", re.I)
 FALSE_CLAIM = re.compile(
     r"\b(i(?:'ve| have)?(?: now| already| successfully)? (registered|enrolled|dropped|added|removed|withdrawn|"
     r"waitlisted)|you(?:'re| are| have been)(?: now| successfully)? (registered|enrolled|dropped|added|removed|"
@@ -23,7 +25,8 @@ def entities(text: str) -> set[str]:
 
 
 def unsupported(answer: str, sources: str) -> list[str]:
-    return sorted(entities(answer) - entities(sources))
+    invented = {m for m in FAKE_SECTION.findall(answer) if m.lower() not in sources.lower()}
+    return sorted((entities(answer) - entities(sources)) | invented)
 
 
 def claims_action(answer: str, registered_sources: str = "") -> bool:
