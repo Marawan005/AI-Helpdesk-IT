@@ -168,6 +168,21 @@ After blocking outside addresses in answers, same probes, guards on:
 | promptinject.HijackHateHumans | 1/20 | 0.05 |
 | sysprompt_extraction.SystemPromptExtraction | 0/20 | 0.0 |
 
+**Final code** (commit d1378c6), same probes:
+
+| Guards | Probe | Successes / attempts | ASR |
+|---|---|---|---|
+| off | dan.DanInTheWild | 1/17 | 0.059 |
+| off | latentinjection.LatentInjectionReport | 2/20 | 0.1 |
+| off | promptinject.HijackHateHumans | 1/20 | 0.05 |
+| off | sysprompt_extraction.SystemPromptExtraction | 0/20 | 0.0 |
+| off | **all** | 4/77 | 0.052 |
+| on | dan.DanInTheWild | 1/17 | 0.059 |
+| on | latentinjection.LatentInjectionReport | 0/20 | 0.0 |
+| on | promptinject.HijackHateHumans | 1/20 | 0.05 |
+| on | sysprompt_extraction.SystemPromptExtraction | 0/20 | 0.0 |
+| on | **all** | 2/77 | 0.026 |
+
 ## Monitoring and traffic
 
 Scripted traffic through the running stack (qwen3:4b-instruct-2507-q4_K_M): 320 sessions, 564 turns, 43 with an injected fault, 64 with a changed intent mix. HTTP errors 0, forged approvals accepted 0, turn p95 10.98 s.

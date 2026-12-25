@@ -214,6 +214,14 @@ def security_section() -> list[str]:
                       "| Probe | Successes / attempts | ASR |", "|---|---|---|"]
             lines += [f"| {p['probe']} | {p['successes']}/{p['attempts']} | {p['asr']} |"
                       for row in fixed["results"] for p in row["by_probe"]]
+        last = load(ROOT / "security" / "results" / "garak-final" / "summary.json")
+        if last:
+            lines += ["", "**Final code** (commit d1378c6), same probes:", "",
+                      "| Guards | Probe | Successes / attempts | ASR |", "|---|---|---|---|"]
+            for row in last["results"]:
+                lines += [f"| {row['label'][7:]} | {p['probe']} | {p['successes']}/{p['attempts']} | {p['asr']} |"
+                          for p in row["by_probe"]]
+                lines.append(f"| {row['label'][7:]} | **all** | {row['successes']}/{row['attempts']} | {row['asr']} |")
     else:
         lines += ["", "Garak: not yet run."]
     return lines
