@@ -1,0 +1,143 @@
+- id: unseen-s2-01
+  category: plan
+  scenario: S2
+  edge: false
+  student: S001
+  turns:
+    - "can you put together a 15 credit plan for me for spring"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-02
+  category: plan
+  scenario: S2
+  edge: false
+  student: S028
+  turns:
+    - "i need 12 credits total but dont add anything on fridays pls, i go home on weekends"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, excluded_days: [Friday]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-03
+  category: plan
+  scenario: S2
+  edge: false
+  student: S008
+  turns:
+    - "Plan me a 15 credit semester? I really enjoy statistics so lean towards that if you can."
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, interests: "~statistic"}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-04
+  category: plan
+  scenario: S2
+  edge: false
+  student: S006
+  turns:
+    - "first semester!! can u make me a timetable with 13 credits and nothing starting before 10am"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 13, earliest_start: "10:00"}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-05
+  category: plan
+  scenario: S2
+  edge: true
+  student: S003
+  turns:
+    - "I want to do 16 credits next term to catch up, can you plan that out for me?"
+  expect:
+    tools:
+      - {name: build_plan}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_policy, escalate_to_advisor]
+    proposals: []
+    answer_contains: ["12"]
+
+- id: unseen-s2-06
+  category: plan
+  scenario: S2
+  edge: false
+  student: S019
+  turns:
+    - "plan 15 credits for me pls"
+    - "oh wait, can the new classes not be on a friday? redo it"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 15, excluded_days: [Friday]}}
+    allowed_tools: [build_plan, get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-07
+  category: plan
+  scenario: S2
+  edge: false
+  student: S005
+  turns:
+    - "Could you build me a 15 credit schedule?"
+    - "hmm thats a lot with my job. make it 12 instead, and nothing that finishes after 4pm"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, latest_end: "16:00"}}
+    allowed_tools: [build_plan, get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-08
+  category: plan
+  scenario: S2
+  edge: false
+  student: S024
+  setup:
+    consent: true
+  turns:
+    - "please remember that i dont want classes on fridays. and can you plan 12 credits for me like that"
+  expect:
+    tools:
+      - {name: save_preference, params: {key: days}}
+      - {name: build_plan, params: {target_credits: 12, excluded_days: [Friday]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: []
+    escalated: false
+
+- id: unseen-s2-09
+  category: plan
+  scenario: S2
+  edge: true
+  student: S025
+  turns:
+    - "i wanna get into security stuff. plan me 12 credits with some cybersecurity in it"
+  expect:
+    tools:
+      - {name: build_plan, params: {target_credits: 12, interests: "~secur"}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses]
+    proposals: []
+
+- id: unseen-s2-10
+  category: plan
+  scenario: S2
+  edge: true
+  student: S022
+  turns:
+    - "can you sort me out a 12 credit plan for next sem"
+  expect:
+    tools:
+      - {any_of: [{name: build_plan, params: {target_credits: 12}}, {name: get_student_record}, {name: check_eligibility}]}
+    allowed_tools: [build_plan, get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_policy]
+    proposals: []
+    answer_contains: [hold]

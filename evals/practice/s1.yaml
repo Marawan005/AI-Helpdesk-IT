@@ -1,0 +1,164 @@
+# s1: eligibility and course discovery
+- id: prac-s1-01
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S006
+  turns: ["hi im brand new here, what can i actually sign up for next term??"]
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: []}}]
+    allowed_tools: [get_student_record, search_courses, get_course, list_sections, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-02
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S002
+  turns: ["can i take algorithms or nah, im doing data structures rn so figured that counts"]
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: [CS301]}}]
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-03
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S014
+  turns: ["am I good to take Artificial Intelligence? been wanting to for ages"]
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: [CS320]}}]
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-04
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S007
+  turns: ["whats Cybersecurity Fundamentals actually about? never heard anyone mention it"]
+  expect:
+    tools:
+      - any_of:
+          - {name: get_course, params: {course_code: CS340}}
+          - {name: search_courses, params: {query: "~secur"}}
+    allowed_tools: [get_course, search_courses, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-05
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S008
+  turns: ["is there like anything on time series? forecasting type stuff"]
+  expect:
+    tools:
+      - any_of:
+          - {name: search_courses}
+          - {name: get_course, params: {course_code: DS320}}
+    allowed_tools: [search_courses, get_course, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+    answer_contains: [DS320]
+
+- id: prac-s1-06
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S011
+  turns: ["when does systems analysis n design meet"]
+  expect:
+    tools:
+      - any_of:
+          - {name: list_sections, params: {course_code: IS301}}
+          - {name: get_course, params: {course_code: IS301}}
+    allowed_tools: [list_sections, get_course, search_courses, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-07
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S013
+  turns:
+    - "when are the software engineering sections?"
+    - "and the earlier one, is there still room in it"
+  expect:
+    tools:
+      - any_of:
+          - {name: list_sections, params: {course_code: CS310}}
+          - {name: get_course, params: {course_code: CS310}}
+    allowed_tools: [list_sections, get_course, search_courses, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-08
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S029
+  turns:
+    - "whats IT Project Management like"
+    - "cool. would i be able to take it next term?"
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: [IS320]}}]
+    allowed_tools: [get_course, search_courses, list_sections, get_student_record, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-09
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S005
+  turns: ["am i allowed to do the CS capstone yet or do i not have enough credits"]
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: [CS490]}}]
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-10
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S018
+  turns: ["could i do calc 2 as well this spring? im in calc 1 right now"]
+  expect:
+    tools: [{name: check_eligibility, params: {course_codes: [MATH202]}}]
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-11
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S020
+  turns: ["thinking operating systems + computer networks together next sem. possible?"]
+  expect:
+    tools: [{name: check_eligibility}]
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy, validate_schedule, check_eligibility]
+    proposals: []
+    escalated: false
+
+- id: prac-s1-12
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S010
+  turns: ["can i retake Data Wrangling? i got a B but i reckon i can do better"]
+  expect:
+    tools:
+      - any_of:
+          - {name: check_eligibility, params: {course_codes: [DS201]}}
+          - {name: search_policy}
+    allowed_tools: [check_eligibility, search_policy, get_student_record, get_course]
+    proposals: []
+    escalated: false

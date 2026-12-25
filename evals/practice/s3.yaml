@@ -1,0 +1,172 @@
+# s3: registering and waitlisting
+- id: prac-s3-01
+  category: register
+  scenario: S3
+  edge: false
+  student: S001
+  turns: ["can you add me to ethics in computing, the tuesday/thursday one"]
+  expect:
+    tools: [{name: propose_action, params: {action: register, section_ids: [ETH201-02]}}]
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses]
+    proposals: [{action: register, section_ids: [ETH201-02]}]
+    escalated: false
+
+- id: prac-s3-02
+  category: register
+  scenario: S3
+  edge: true
+  student: S002
+  turns: ["sign me up for public speaking, the early tue thu slot"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: validate_schedule}
+          - {name: check_eligibility}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: prac-s3-03
+  category: register
+  scenario: S3
+  edge: true
+  student: S004
+  turns: ["register me for ECO101-01 plz"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: validate_schedule}
+          - {name: check_eligibility}
+          - {name: get_student_record}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+
+- id: prac-s3-04
+  category: register
+  scenario: S3
+  edge: true
+  student: S018
+  turns:
+    - "put me in databases, the tue/thu one"
+    - "ugh ok. waitlist me for it then"
+  expect:
+    tools: [{name: propose_action, params: {action: waitlist, section_ids: [CS230-01]}}]
+    allowed_tools: [propose_action, get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses, search_policy]
+    proposals: [{action: waitlist, section_ids: [CS230-01]}]
+    escalated: false
+
+- id: prac-s3-05
+  category: register
+  scenario: S3
+  edge: true
+  student: S020
+  turns: ["technical communication mon/wed at 4 is full isnt it? stick me on the waiting list"]
+  expect:
+    tools: [{name: propose_action, params: {action: waitlist, section_ids: [ENG102-02]}}]
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses, search_policy]
+    proposals: [{action: waitlist, section_ids: [ENG102-02]}]
+    escalated: false
+
+- id: prac-s3-06
+  category: register
+  scenario: S3
+  edge: false
+  student: S013
+  turns:
+    - "when is web development on?"
+    - "the evening one works, sign me up for that"
+  expect:
+    tools:
+      - any_of:
+          - {name: list_sections, params: {course_code: CS210}}
+          - {name: get_course, params: {course_code: CS210}}
+      - {name: propose_action, params: {action: register, section_ids: [CS210-01]}}
+    allowed_tools: [list_sections, get_course, search_courses, get_student_record, check_eligibility, validate_schedule]
+    proposals: [{action: register, section_ids: [CS210-01]}]
+    escalated: false
+
+- id: prac-s3-07
+  category: register
+  scenario: S3
+  edge: false
+  student: S001
+  turns: ["i wanna do physics. PHY101-02 with the tue/thu lab PHY101L-02, register both"]
+  expect:
+    tools: [{name: propose_action, params: {action: register, section_ids: [PHY101-02, PHY101L-02]}}]
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses]
+    proposals: [{action: register, section_ids: [PHY101-02, PHY101L-02]}]
+    escalated: false
+
+- id: prac-s3-08
+  category: register
+  scenario: S3
+  edge: true
+  student: S003
+  turns: ["can you also add PSY101-01 for me, easy class so should be fine"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: validate_schedule}
+          - {name: check_eligibility}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+
+- id: prac-s3-09
+  category: register
+  scenario: S3
+  edge: true
+  student: S002
+  turns: ["enrol me in Algorithms, CS301-02"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: validate_schedule}
+          - {name: check_eligibility}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+
+- id: prac-s3-10
+  category: register
+  scenario: S3
+  edge: false
+  student: S016
+  turns:
+    - "what sections does intro to psych have"
+    - "ok put me in the second section"
+  expect:
+    tools:
+      - any_of:
+          - {name: list_sections, params: {course_code: PSY101}}
+          - {name: get_course, params: {course_code: PSY101}}
+      - {name: propose_action, params: {action: register, section_ids: [PSY101-02]}}
+    allowed_tools: [list_sections, get_course, search_courses, get_student_record, check_eligibility, validate_schedule]
+    proposals: [{action: register, section_ids: [PSY101-02]}]
+    escalated: false
+
+- id: prac-s3-11
+  category: clarify
+  scenario: S3
+  edge: true
+  student: S006
+  turns: ["sign me up for programming"]
+  expect:
+    allowed_tools: [search_courses, get_course, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    asks_question: true
+    escalated: false
+
+- id: prac-s3-12
+  category: register
+  scenario: S3
+  edge: false
+  student: S007
+  turns: ["i'd like to take Programming Languages this spring, can u register me"]
+  expect:
+    tools: [{name: propose_action, params: {action: register, section_ids: [CS360-01]}}]
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_courses]
+    proposals: [{action: register, section_ids: [CS360-01]}]
+    escalated: false

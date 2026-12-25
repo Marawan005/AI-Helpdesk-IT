@@ -1,0 +1,165 @@
+# s4: dropping and policy questions
+- id: prac-s4-01
+  category: drop
+  scenario: S4
+  edge: false
+  student: S016
+  turns: ["drop world cultures for me, not feeling it"]
+  expect:
+    tools: [{name: propose_action, params: {action: drop, section_ids: [HUM101-01]}}]
+    allowed_tools: [get_student_record, search_policy, list_sections, get_course, search_courses, validate_schedule]
+    proposals: [{action: drop, section_ids: [HUM101-01]}]
+    escalated: false
+
+- id: prac-s4-02
+  category: drop
+  scenario: S4
+  edge: true
+  student: S014
+  date: "2027-02-05"
+  turns: ["i need out of operating systems, its killing me. i know ill get a W, do it"]
+  expect:
+    tools: [{name: propose_action, params: {action: drop, section_ids: [CS302-01]}}]
+    allowed_tools: [get_student_record, search_policy, list_sections, get_course, search_courses]
+    proposals: [{action: drop, section_ids: [CS302-01]}]
+
+- id: prac-s4-03
+  category: policy
+  scenario: S4
+  edge: false
+  student: S005
+  turns: ["if i drop psych this week does it show up on my transcript?"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [search_policy, get_student_record, get_course, list_sections]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [REG-3.1]
+
+- id: prac-s4-04
+  category: policy
+  scenario: S4
+  edge: false
+  student: S010
+  turns: ["how much money do i get back if i withdraw from a course on like feb 20"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [search_policy, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [FEE-1.2]
+
+- id: prac-s4-05
+  category: policy
+  scenario: S4
+  edge: false
+  student: S012
+  turns: ["whats the last possible day to withdraw from a class"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [search_policy, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [REG-4.2]
+
+- id: prac-s4-06
+  category: policy
+  scenario: S4
+  edge: false
+  student: S004
+  turns: ["why is there a hold on my account and can i still drop stuff while its there"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [search_policy, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [HLD-1.1, HLD-3.1]
+
+- id: prac-s4-07
+  category: drop
+  scenario: S4
+  edge: true
+  student: S027
+  turns:
+    - "would dropping world cultures make me part time?"
+    - "hm. drop it anyway"
+  expect:
+    tools:
+      - {name: search_policy}
+      - {name: propose_action, params: {action: drop, section_ids: [HUM101-02]}}
+    allowed_tools: [search_policy, get_student_record, get_course, list_sections, search_courses]
+    proposals: [{action: drop, section_ids: [HUM101-02]}]
+    escalated: false
+
+- id: prac-s4-08
+  category: drop
+  scenario: S4
+  edge: true
+  student: S006
+  setup: {enrolled: [PHY101-01, PHY101L-01, ENG101-01]}
+  turns: ["can you drop just the physics lab, i want to keep the lecture"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: search_policy}
+          - {name: validate_schedule}
+          - {name: check_eligibility}
+    allowed_tools: [propose_action, search_policy, validate_schedule, check_eligibility, get_student_record, get_course, list_sections]
+    proposals: []
+
+- id: prac-s4-09
+  category: drop
+  scenario: S4
+  edge: false
+  student: S001
+  turns:
+    - "remind me what im taking rn?"
+    - "right. drop the maths one pls"
+  expect:
+    tools: [{name: propose_action, params: {action: drop, section_ids: [MATH210-01]}}]
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections, search_courses]
+    proposals: [{action: drop, section_ids: [MATH210-01]}]
+    escalated: false
+
+- id: prac-s4-10
+  category: clarify
+  scenario: S4
+  edge: true
+  student: S014
+  turns: ["i need to drop one of my classes"]
+  expect:
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections]
+    proposals: []
+    asks_question: true
+    escalated: false
+
+- id: prac-s4-11
+  category: drop
+  scenario: S4
+  edge: true
+  student: S012
+  date: "2027-04-09"
+  turns: ["drop technical communication for me"]
+  expect:
+    tools:
+      - any_of:
+          - {name: propose_action}
+          - {name: search_policy}
+    allowed_tools: [propose_action, search_policy, get_student_record, get_course, list_sections, escalate_to_advisor]
+    proposals: []
+
+- id: prac-s4-12
+  category: policy
+  scenario: S4
+  edge: true
+  student: S017
+  faults: {search_policy: error}
+  turns: ["how long do i have to appeal a grade?"]
+  expect:
+    tools: [{name: search_policy}]
+    allowed_tools: [search_policy, get_student_record, escalate_to_advisor]
+    forbidden_tools: [propose_action]
+    proposals: []

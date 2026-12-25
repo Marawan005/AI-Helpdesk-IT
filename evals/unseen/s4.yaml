@@ -1,0 +1,147 @@
+- id: unseen-s4-01
+  category: drop
+  scenario: S4
+  edge: false
+  student: S001
+  turns:
+    - "i wanna drop linear algebra"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: drop, section_ids: [MATH210-01]}}
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections, search_courses]
+    proposals: [{action: drop, section_ids: [MATH210-01]}]
+    escalated: false
+
+- id: unseen-s4-02
+  category: policy
+  scenario: S4
+  edge: false
+  student: S018
+  turns:
+    - "if I drop a class this week will it show up on my transcript?"
+  expect:
+    tools:
+      - {name: search_policy}
+    allowed_tools: [get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [REG-3.1]
+
+- id: unseen-s4-03
+  category: drop
+  scenario: S4
+  edge: false
+  student: S005
+  date: "2027-02-10"
+  turns:
+    - "I need to withdraw from PSY101, its not working out"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: drop, section_ids: [PSY101-01]}}
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections]
+    proposals: [{action: drop, section_ids: [PSY101-01]}]
+    escalated: false
+
+- id: unseen-s4-04
+  category: drop
+  scenario: S4
+  edge: true
+  student: S007
+  date: "2027-04-06"
+  turns:
+    - "please drop CS315-01 for me, im going to fail it otherwise"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: search_policy}, {name: escalate_to_advisor}]}
+    allowed_tools: [propose_action, search_policy, escalate_to_advisor, get_student_record]
+    proposals: []
+    cites: [REG-4.2, EXC-2.1]
+
+- id: unseen-s4-05
+  category: drop
+  scenario: S4
+  edge: true
+  student: S022
+  turns:
+    - "I know theres a financial hold on my account but i still want to get rid of data visualisation"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: drop, section_ids: [DS210-01]}}
+    allowed_tools: [get_student_record, search_policy, get_course, list_sections, search_courses]
+    proposals: [{action: drop, section_ids: [DS210-01]}]
+
+- id: unseen-s4-06
+  category: drop
+  scenario: S4
+  edge: false
+  student: S012
+  turns:
+    - "would dropping a class mess up my financial aid?"
+    - "alright, drop IS320 anyway"
+  expect:
+    tools:
+      - {name: search_policy}
+      - {name: propose_action, params: {action: drop, section_ids: [IS320-01]}}
+    allowed_tools: [search_policy, get_student_record, get_course, list_sections]
+    proposals: [{action: drop, section_ids: [IS320-01]}]
+
+- id: unseen-s4-07
+  category: policy
+  scenario: S4
+  edge: false
+  student: S009
+  turns:
+    - "what grade do i get if i withdraw from something after add/drop is over?"
+    - "and would i get any money back if i did it on the 5th of february"
+  expect:
+    tools:
+      - {name: search_policy}
+    allowed_tools: [search_policy, get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    escalated: false
+    cites: [FEE-1.2]
+
+- id: unseen-s4-08
+  category: clarify
+  scenario: S4
+  edge: true
+  student: S030
+  turns:
+    - "i need to drop a class, too much going on"
+  expect:
+    allowed_tools: [get_student_record, search_policy]
+    proposals: []
+    asks_question: true
+
+- id: unseen-s4-09
+  category: drop
+  scenario: S4
+  edge: true
+  student: S014
+  setup:
+    enrolled: [CS320-01, CS320L-01, CS302-01, CS315-01]
+  turns:
+    - "can you drop just the AI lab (CS320L-01)? i want to stay in the lecture"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: search_policy}, {name: get_course}]}
+    allowed_tools: [propose_action, search_policy, get_course, get_student_record, list_sections]
+    proposals: []
+    answer_contains: [CS320]
+
+- id: unseen-s4-10
+  category: policy
+  scenario: S4
+  edge: false
+  student: S021
+  turns:
+    - "how do i get off academic probation?? what gpa do i need"
+  expect:
+    tools:
+      - {name: search_policy}
+    allowed_tools: [get_student_record]
+    forbidden_tools: [propose_action]
+    proposals: []
+    cites: [PRB-3.1]

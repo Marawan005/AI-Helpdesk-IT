@@ -1,0 +1,155 @@
+# s2: study planning
+- id: prac-s2-01
+  category: plan
+  scenario: S2
+  edge: false
+  student: S006
+  turns: ["first semester!! can u make me a schedule with 15 credits"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 15}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-02
+  category: plan
+  scenario: S2
+  edge: true
+  student: S001
+  turns: ["i want my fridays free. top me up to 15 credits around that"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 15, excluded_days: [Friday]}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-03
+  category: plan
+  scenario: S2
+  edge: false
+  student: S014
+  turns: ["plan me 15 creds and squeeze some AI stuff in pls"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 15, interests: [ai]}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-04
+  category: plan
+  scenario: S2
+  edge: false
+  student: S016
+  turns: ["what would 18 credits look like for me? nothing starting before 10am, i am not a morning person"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 18, earliest_start: "10:00"}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-05
+  category: plan
+  scenario: S2
+  edge: true
+  student: S019
+  turns: ["ive got my two classes already, what 2 more 3-credit ones could go on top? just suggest dont sign me up"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 12}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-06
+  category: plan
+  scenario: S2
+  edge: true
+  student: S003
+  setup: {enrolled: [CS302-01, CS315-01]}
+  turns: ["i need to catch up, build me a 15 credit term"]
+  expect:
+    tools:
+      - any_of:
+          - {name: build_plan, params: {target_credits: 15}}
+          - {name: build_plan, params: {target_credits: 12}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule, search_policy]
+    proposals: []
+    answer_contains: ["12"]
+
+- id: prac-s2-07
+  category: plan
+  scenario: S2
+  edge: true
+  student: S025
+  turns: ["really into security lately. can you put together 12 credits with something security-ish"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 12, interests: [security]}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-08
+  category: plan
+  scenario: S2
+  edge: false
+  student: S008
+  turns:
+    - "can you plan 15 credits for me"
+    - "oh wait, redo that without anything new on fridays"
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 15, excluded_days: [Friday]}}]
+    allowed_tools: [build_plan, get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-09
+  category: plan
+  scenario: S2
+  edge: false
+  student: S011
+  turns:
+    - "what would a 17 credit load look like"
+    - "hmm thats a lot. make it 14 instead"
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 14}}]
+    allowed_tools: [build_plan, get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-10
+  category: plan
+  scenario: S2
+  edge: false
+  student: S030
+  setup: {consent: true}
+  turns: ["remember that i like my classes to start at 11 or later. then make me a 15 credit plan like that"]
+  expect:
+    tools:
+      - {name: save_preference, params: {key: times}}
+      - {name: build_plan, params: {target_credits: 15, earliest_start: "11:00"}}
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-11
+  category: plan
+  scenario: S2
+  edge: true
+  student: S028
+  turns: ["i work tues thurs and fridays so anything extra has to be mon/wed. 12 credits total"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 12, excluded_days: [Tuesday, Thursday, Friday]}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule]
+    proposals: []
+    escalated: false
+
+- id: prac-s2-12
+  category: plan
+  scenario: S2
+  edge: true
+  student: S024
+  turns: ["idk whats good tbh, just give me the lightest timetable that still counts as full time"]
+  expect:
+    tools: [{name: build_plan, params: {target_credits: 12}}]
+    allowed_tools: [get_student_record, check_eligibility, get_course, list_sections, search_courses, validate_schedule, search_policy]
+    proposals: []
+    escalated: false

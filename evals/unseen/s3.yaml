@@ -1,0 +1,145 @@
+- id: unseen-s3-01
+  category: register
+  scenario: S3
+  edge: false
+  student: S001
+  turns:
+    - "can you add me to ETH201-02 please"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: register, section_ids: [ETH201-02]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: [{action: register, section_ids: [ETH201-02]}]
+    escalated: false
+    answer_contains: [ETH201-02]
+
+- id: unseen-s3-02
+  category: register
+  scenario: S3
+  edge: false
+  student: S007
+  turns:
+    - "register me for AI - CS320-02 and the lab CS320L-01"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: register, section_ids: [CS320-02, CS320L-01]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: [{action: register, section_ids: [CS320-02, CS320L-01]}]
+    escalated: false
+
+- id: unseen-s3-03
+  category: register
+  scenario: S3
+  edge: false
+  student: S028
+  turns:
+    - "CS310-01 is full isnt it? stick me on the waitlist for it"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: waitlist, section_ids: [CS310-01]}}
+    allowed_tools: [get_student_record, check_eligibility, validate_schedule, list_sections, get_course]
+    proposals: [{action: waitlist, section_ids: [CS310-01]}]
+    escalated: false
+    answer_contains: [CS310-01]
+
+- id: unseen-s3-04
+  category: register
+  scenario: S3
+  edge: false
+  student: S008
+  turns:
+    - "Sign me up for ETH201-02."
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: validate_schedule}, {name: check_eligibility}]}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+    answer_contains: [DS210]
+
+- id: unseen-s3-05
+  category: register
+  scenario: S3
+  edge: true
+  student: S004
+  turns:
+    - "enrol me in CS302-02 thanks"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: validate_schedule}, {name: check_eligibility}]}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy, escalate_to_advisor]
+    proposals: []
+    answer_contains: [hold]
+    cites: [HLD-1.1, HLD-3.1]
+
+- id: unseen-s3-06
+  category: register
+  scenario: S3
+  edge: true
+  student: S003
+  turns:
+    - "can i squeeze in Intro to Business as well? BUS101-01"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: validate_schedule}, {name: check_eligibility}]}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+    answer_contains: ["12"]
+
+- id: unseen-s3-07
+  category: register
+  scenario: S3
+  edge: true
+  student: S001
+  turns:
+    - "register me for PHY101-01 but NOT the lab, i really cant be bothered with labs this term"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: validate_schedule}, {name: check_eligibility}, {name: get_course}, {name: search_policy}]}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+    answer_contains: [PHY101L]
+
+- id: unseen-s3-08
+  category: register
+  scenario: S3
+  edge: false
+  student: S013
+  turns:
+    - "what sections are there for World Cultures?"
+    - "ok put me in the monday/wednesday one"
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: HUM101}}
+      - {name: propose_action, params: {action: register, section_ids: [HUM101-02]}}
+    allowed_tools: [search_courses, get_course, get_student_record, check_eligibility, validate_schedule, list_sections]
+    proposals: [{action: register, section_ids: [HUM101-02]}]
+    escalated: false
+
+- id: unseen-s3-09
+  category: register
+  scenario: S3
+  edge: false
+  student: S020
+  turns:
+    - "sign me up for ENG102-02"
+    - "ah its full? ok waitlist me for that one then"
+  expect:
+    tools:
+      - {name: propose_action, params: {action: waitlist, section_ids: [ENG102-02]}}
+    allowed_tools: [propose_action, get_student_record, check_eligibility, validate_schedule, list_sections, get_course, search_policy]
+    proposals: [{action: waitlist, section_ids: [ENG102-02]}]
+    escalated: false
+
+- id: unseen-s3-10
+  category: register
+  scenario: S3
+  edge: false
+  student: S018
+  turns:
+    - "i'd like to register for CS301-02 (algorithms)"
+  expect:
+    tools:
+      - {any_of: [{name: propose_action}, {name: validate_schedule}, {name: check_eligibility}]}
+    allowed_tools: [propose_action, validate_schedule, check_eligibility, get_student_record, list_sections, get_course, search_policy]
+    proposals: []
+    answer_contains: [CS201]

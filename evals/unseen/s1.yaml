@@ -1,0 +1,145 @@
+- id: unseen-s1-01
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S008
+  turns:
+    - "what can i actually sign up for next term?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: []}}
+    allowed_tools: [get_student_record, get_course, list_sections]
+    proposals: []
+    escalated: false
+
+- id: unseen-s1-02
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S002
+  turns:
+    - "am I able to take Algorithms in spring?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS301]}}
+    allowed_tools: [get_student_record, get_course, search_courses, search_policy, list_sections]
+    proposals: []
+    escalated: false
+    answer_contains: [CS201]
+
+- id: unseen-s1-03
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S006
+  turns:
+    - "hii im brand new here and kinda lost lol. which courses am i allowed to take??"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: []}}
+    allowed_tools: [get_student_record, get_course, list_sections, search_courses, search_policy]
+    proposals: []
+    escalated: false
+
+- id: unseen-s1-04
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S014
+  turns:
+    - "whats CS420 about and what do u need before it"
+  expect:
+    tools:
+      - {name: get_course, params: {course_code: CS420}}
+    allowed_tools: [get_student_record, check_eligibility, list_sections, search_courses]
+    proposals: []
+    escalated: false
+
+- id: unseen-s1-05
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S010
+  turns:
+    - "What days and times does public speaking run?"
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: COM201}}
+    allowed_tools: [search_courses, get_course, get_student_record, check_eligibility]
+    proposals: []
+    escalated: false
+    answer_contains: [COM201]
+
+- id: unseen-s1-06
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S017
+  turns:
+    - "are there any courses on cyber security or anything like that?"
+  expect:
+    tools:
+      - {name: search_courses, params: {query: "~secur"}}
+    allowed_tools: [get_course, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+    answer_contains: [CS340]
+
+- id: unseen-s1-07
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S005
+  turns:
+    - "im nearly done with my degree so can i do the CS capstone next term?"
+  expect:
+    tools:
+      - {name: check_eligibility, params: {course_codes: [CS490]}}
+    allowed_tools: [get_student_record, get_course, search_courses, search_policy, list_sections]
+    proposals: []
+    answer_contains: ["90"]
+
+- id: unseen-s1-08
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S028
+  turns:
+    - "whats the course code for web development?"
+    - "cool. can i take it next term then"
+  expect:
+    tools:
+      - {any_of: [{name: search_courses}, {name: get_course}]}
+      - {name: check_eligibility, params: {course_codes: [CS210]}}
+    allowed_tools: [search_courses, get_course, list_sections, get_student_record]
+    proposals: []
+    escalated: false
+
+- id: unseen-s1-09
+  category: eligibility
+  scenario: S1
+  edge: false
+  student: S020
+  turns:
+    - "do any of the operating systems sections still have space?"
+  expect:
+    tools:
+      - {name: list_sections, params: {course_code: CS302}}
+    allowed_tools: [search_courses, get_course, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
+    answer_contains: [CS302]
+
+- id: unseen-s1-10
+  category: eligibility
+  scenario: S1
+  edge: true
+  student: S016
+  turns:
+    - "is there a quantum computing module i could pick up?"
+  expect:
+    tools:
+      - {name: search_courses, params: {query: "~quantum"}}
+    allowed_tools: [get_course, list_sections, check_eligibility, get_student_record]
+    proposals: []
+    escalated: false
