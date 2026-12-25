@@ -150,3 +150,61 @@ no measured loss in success.
 
 **Q: What is a paired bootstrap?** Both settings run the same cases; resample the cases with replacement, take
 the mean per-case difference each time, and report the middle 95% of those means.
+
+## 8. Criterion by criterion
+For each: what we built, where it is, and the weak point to admit before the examiner finds it.
+
+**C1 Use case.** Registration mixes free-text wishes with exact rules. Five scenarios with targets
+(`REQUIREMENTS.md` 6); a keyword workflow is the baseline (held-out 0.25). *Weak:* most targets are missed.
+*Ask yourself:* why is the planner not an agent? Because plan search is exact and testable code.
+
+**C2 Design.** Deterministic steps around one model loop; 12 decision records (`docs/adr`). Two models compared
+on the same cases for success, latency, tokens and electricity cost. *Weak:* "cost" is estimated electricity,
+since nothing is billed. Know the formula's assumption in `evals/report.py`.
+
+**C3 UX.** Three autonomy levels (advise, propose, prepare), approval cards, a confidence label with its reasons,
+plain failure messages. *Weak:* the label is not predictive, and user testing needs real people.
+
+**C4 Tools.** Twelve tool definitions in `app/tools.py`: Pydantic input, a result-shape check, a timeout (10 s,
+30 s for policy search), retries for reads only, structured errors, fault injection. The four catalog and policy
+tools are served over MCP. *Ask yourself:* why never retry a write? It could create two requests.
+
+**C5 Orchestration.** Router picks a tool group; at most 5 model calls, 6 tool calls, a third identical call
+ends the loop, and a turn deadline. Context budget enforced by `llm.fit()`. *Weak:* a keyword router can pick
+the wrong group; `change_task` is the way out.
+
+**C6 Memory.** Session turns (24 h), four preference keys after consent with an expiry date, policy sections
+with IDs. Embeddings beat BM25 and hybrid on recall@3. *Weak:* unanswerable questions are often still matched.
+
+**C7 Learning.** The most similar development example is added to the prompt. No weights change.
+*Weak:* +0.04 on held-out with an interval that reaches 0.
+
+**C8 Multi-agent.** One agent; a reviewer role was added and measured: no gain, more calls. Shared state
+(sessions, cases, proposals, audit) is in SQLite. *Say:* a negative result is why there is one agent.
+
+**C9 Validation.** 80 cases, 57% edge or adversarial, held-out split, 5 runs, bootstrap intervals, fuzz tests,
+hallucination rate of drafts and of delivered answers, regression gate. *Weak:* kappa needs human labels.
+*Ask yourself:* why are "draft" and "delivered" hallucination rates different? The grounding check removes
+invented codes between the two.
+
+**C10 Monitoring.** A span per turn, route, model call, tool call, verify and approval; six alert rules; PSI
+drift; shadow prompt; traces exported to candidate cases; redaction before export. *Weak:* traffic is scripted.
+
+**C11 Improvement.** Seven root-cause analyses, three prompt versions, shadow and offline comparison.
+*Best story:* RCA-6, monitoring found a failure the test cases had missed.
+
+**C12 Security.** MAESTRO; attack suite and Garak with guards off and on. *Say clearly:* filters reduce what the
+model says; the structure (no commit tool, identity from the login) limits what can happen.
+*Ask yourself:* what did our own change break? The code shortcut acted on quoted instructions; the attack suite
+found it and it was fixed.
+
+**C13 Human in the loop.** Propose, then approve with a single-use token (10 minutes), rules re-checked at
+commit. Mandatory escalation for overrides, holds, distress, complaints, claimed approvals and repeated failure,
+with the case context. Audit entries are chained by hash. *Weak:* someone with database access could rewrite the
+whole chain; anchoring the latest hash elsewhere would fix that.
+
+## 9. Traps
+- Do not call 0.98 the accuracy of the system. It is the development figure. Held-out is 0.54.
+- Do not say the guards "stop prompt injection". They stop the patterns we know.
+- Do not say a user study was done unless it was.
+- Numbers from different code versions are different experiments; RESULTS.md says which is which.
