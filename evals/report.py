@@ -85,7 +85,8 @@ def failed_checks(rows: list[dict]) -> dict:
 def report(directory: str) -> dict:
     path = pathlib.Path(directory)
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
-    cases = {c["id"]: c for c in case_files.load("all") + case_files.load("probe") + case_files.load("regression")}
+    extra = ("probe", "regression", "practice", "unseen")
+    cases = {c["id"]: c for c in case_files.load("all") + [c for split in extra for c in case_files.load(split)]}
     rows = load(path, cases)
     used = [cases[i] for i in {r["case_id"] for r in rows}]
     out = {"name": path.name, "model": manifest["config"]["llm_model"],
@@ -93,7 +94,7 @@ def report(directory: str) -> dict:
            "complete": len(rows) == manifest["cases"] * manifest["runs"],
            "dataset_unchanged": case_files.dataset_hash(used) == manifest["dataset_hash"],
            "overall": summarise(rows)}
-    for split in ("dev", "heldout", "probe", "regression"):
+    for split in ("dev", "heldout", "probe", "regression", "practice", "unseen"):
         part = [r for r in rows if r["split"] == split]
         if part:
             out[split] = summarise(part)
