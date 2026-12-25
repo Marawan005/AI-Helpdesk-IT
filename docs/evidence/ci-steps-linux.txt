@@ -1,0 +1,5 @@
+Run of the CI test job in a clean python:3.12.10-slim Linux container, commit d1378c6, 2026-12-25.
+This is not the GitHub Actions result; check the Actions tab for that.
+
+128 passed in 29.27s
+80 cases: 48 dev, 32 held-out, 46 edge/adversarial (57%)

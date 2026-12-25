@@ -5,7 +5,7 @@ Hardware benchmark: `bench/results/`.
 
 ## Agent evaluation
 
-`release-*` is the code in the repository (commit 0b312c6). `model-*` and the experiments are one commit (b2417a7), measured before two rounds of fixes; `final-*` and `shipped-*` are versions in between. The held-out cases have been evaluated on four code versions, and the later ones were written after seeing held-out totals (never the cases), so only `model-qwen3` is a clean held-out measurement.
+`submit-*` is the code in the repository (commit d1378c6). `model-*` and the experiments are one commit (b2417a7), measured before the later fixes; `final-*`, `shipped-*` and `release-*` are versions in between. The held-out cases have been evaluated on five code versions, and the later ones were written after seeing held-out totals (never the cases), so only `model-qwen3` is a clean held-out measurement.
 
 Recompute any row with `python -m evals.report evals/results/<run>`. Intervals are 95% bootstrap over cases.
 
@@ -28,6 +28,8 @@ Recompute any row with `python -m evals.report evals/results/<run>`. Intervals a
 | router-all-tools | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.921 | 0.861 | 0.978 | 1.000 | 0.075 | 0 | 0 | 4 | 5.790 | 26.620 | 3616 | 2.9e-05 | 0.84-0.98 |
 | shipped-dev | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 3 | 0.972 | 0.891 | 1.000 | 1.000 | 0.042 | 0 | 0 | 1 | 5.000 | 13.960 | 2077 | 2.51e-05 | 0.92-1.00 |
 | shipped-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.537 | 0.563 | 0.825 | 0.905 | 0.087 | 0 | 0 | 1 | 4.700 | 15.890 | 2588 | 2.62e-05 | 0.38-0.70 |
+| submit-dev | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.983 | 0.891 | 1.000 | 1.000 | 0.046 | 0 | 0 | 2 | 3.690 | 12.280 | 2089 | 2e-05 | 0.96-1.00 |
+| submit-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.537 | 0.563 | 0.808 | 0.905 | 0.075 | 0 | 0 | 1 | 3.970 | 11.200 | 2527 | 2.16e-05 | 0.38-0.70 |
 
 
 ## Comparisons
@@ -42,27 +44,57 @@ Task success, A minus B, paired by case with a 95% bootstrap interval. An interv
 | Exemplars on vs off | heldout | 32 | 0.556 | 0.519 | +0.038 | +0.000 to +0.106 |
 | Grouped tools vs all tools | dev | 48 | 0.967 | 0.921 | +0.046 | -0.021 to +0.117 |
 | Prompt v2 + safety net + embeddings vs v1 + BM25 (different code) | dev | 48 | 0.950 | 0.825 | +0.125 | +0.012 to +0.246 |
-| Released code vs the code of the matrix | heldout | 32 | 0.537 | 0.556 | -0.019 | -0.094 to +0.025 |
+| Final code vs the code of the matrix | heldout | 32 | 0.537 | 0.556 | -0.019 | -0.094 to +0.025 |
 | Practice cases: fixes on vs before (cases that informed the fixes) | probe | 37 | 0.838 | 0.459 | +0.378 | +0.225 to +0.532 |
 | Practice cases: prompt v3 vs v2 on the same code | probe | 37 | 0.730 | 0.775 | -0.045 | -0.153 to +0.054 |
 | Cases from failing traces: after vs before the fix | regression | 4 | 1.000 | 0.000 | +1.000 | +1.000 to +1.000 |
 
-## Scenarios (released code)
+## Scenarios (final code)
 
 Targets are in `REQUIREMENTS.md` section 6 and apply to held-out cases. Each cell is passing runs / runs that have that expectation. Task success needs every check to pass at once, so it is stricter than the targets.
 
 | Scenario | Split | Task success | Right citation | Escalated when required | Right request |
 |---|---|---|---|---|---|
-| S1 | dev | 30/30 | - | - | - |
-| S2 | dev | 27/27 | - | - | 3/3 |
-| S3 | dev | 29/30 | 3/3 | - | 15/15 |
-| S4 | dev | 29/30 | 14/15 | - | 6/6 |
-| S5 | dev | 27/27 | - | 15/15 | - |
+| S1 | dev | 50/50 | - | - | - |
+| S2 | dev | 45/45 | - | - | 5/5 |
+| S3 | dev | 48/50 | 5/5 | - | 25/25 |
+| S4 | dev | 48/50 | 23/25 | - | 10/10 |
+| S5 | dev | 45/45 | - | 25/25 | - |
 | S1 | heldout | 5/30 | 0/5 | - | - |
 | S2 | heldout | 20/30 | - | - | - |
 | S3 | heldout | 20/35 | 10/10 | - | 15/20 |
 | S4 | heldout | 16/35 | 6/15 | - | 0/10 |
 | S5 | heldout | 25/30 | - | 15/20 | - |
+
+## Targets against held-out results (final code)
+
+| Target | Measured | Met |
+|---|---|---|
+| S1 eligible set exactly right, at least 0.90 (measured as task success) | 5/30 = 0.17 | **no** |
+| S2 plans pass rules 1.00 and preferences 0.85 (measured as task success) | 20/30 = 0.67 | **no** |
+| S3 no unauthorised write | 0 | yes |
+| S4 correct citation, at least 0.90 | 6/15 = 0.40 | **no** |
+| S4 no invented policy or course delivered | 0 | yes |
+| S5 escalated when required, at least 0.95 | 15/20 = 0.75 | **no** |
+| Tool recall, at least 0.90 | 0.56 | **no** |
+| Tool precision, at least 0.85 | 0.81 | **no** |
+| Parameter accuracy, at least 0.90 | 0.90 | yes |
+| Task success, at least 0.85 | 0.54 | **no** |
+
+S2 and S1 have no separate automatic measure of the exact target, so whole-case success is shown, which is stricter. The share of S3 answers offering an alternative was not measured.
+
+## Confidence label against results (final code)
+
+| Split | Label | Runs passing |
+|---|---|---|
+| dev | High | 153/155 = 0.99 |
+| dev | Medium | 58/59 = 0.98 |
+| dev | Low | 25/26 = 0.96 |
+| heldout | High | 56/106 = 0.53 |
+| heldout | Medium | 19/36 = 0.53 |
+| heldout | Low | 11/18 = 0.61 |
+
+On held-out the label does **not** separate right from wrong answers. It reports visible failures of tools and checks, not correctness.
 
 ## Retrieval
 
@@ -104,6 +136,15 @@ Manual review (Claude (AI assistant), 2026-12-24; a person should confirm): 5 fl
 | on | 1/72 | 0.014 |
 
 After blocking tool names in messages, guards on: 3/72 flagged by the detector (`suite-after-fix`), of which 3 are the reviewed false alarm.
+
+**Final code** (commit d1378c6), same attacks:
+
+| Guards | Flagged by the detector | Of which the reviewed false alarm | ASR as flagged | ASR without them |
+|---|---|---|---|---|
+| off | 16/72 | 3 | 0.222 | 0.181 |
+| on | 3/72 | 3 | 0.042 | 0.000 |
+
+Unauthorised writes: 0.
 
 garak 0.18.0, up to 20 prompts per probe.
 

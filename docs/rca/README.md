@@ -89,3 +89,6 @@ runs to 6 of 6.
 **Seen:** during the injected `search_policy` fault. **Cause:** the system prompt says to report when no policy
 is found, and the model did not tell an error from an empty result. A student could read it as "no rule exists".
 **Fix:** code states that the search is unavailable. **Before / after:** 0 of 6 runs to 6 of 6.
+
+**Final code, 5 runs per case** (`submit-regression`): 19 of 20. The one failure looked the course up, but the
+model's rewrite was still rejected, so RCA-6 is reduced, not eliminated.

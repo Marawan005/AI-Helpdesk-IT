@@ -305,7 +305,8 @@ function answerCard(question, reply) {
     el("p", "You: " + question, "pre muted"),
     el("p", reply.answer, "pre"),
     box(colour, el("span", `Confidence: ${reply.confidence.level}`, "badge")),
-    el("div", "Why: " + reply.confidence.reasons.join("; "), "muted"));
+    el("div", "Why: " + reply.confidence.reasons.join("; "), "muted"),
+    el("div", "This shows whether tools and checks worked, not whether the answer is correct.", "muted"));
   if (reply.citations.length) {
     card.append(el("div", "Policy sections: " + reply.citations.map((c) => `[${c.id}] ${c.title}`).join("; "), "muted"));
   }

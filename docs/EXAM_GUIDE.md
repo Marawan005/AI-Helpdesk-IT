@@ -89,14 +89,15 @@ error, confidence becomes Low, and after two Low turns in a session an advisor c
 indexed. Approval is a deliberate step: `python -m app.retrieval approve`.
 
 **Q: Is the confidence the model's opinion?** No. It comes from observable signals: tool failures, fallback,
-repairs, no evidence.
+repairs, no evidence. **It does not predict correctness:** on held-out, High answers passed 53% and Low 61%.
+It tells the student whether something visibly went wrong. A calibrated score would need labelled real traffic.
 
 **Q: What are the system's weaknesses?** Small local model; wrong sentences using real identifiers are not
 detected; keyword router; synthetic data and few test users; single instance; regex guards are bypassable.
 
 **Q: What did monitoring actually find?** Two defects the evaluation cases had missed: course questions answered
 "I don't have reliable information", and a failed policy search reported as "no policy". Four cases rebuilt from
-the failing sessions went from 0 of 12 runs to 12 of 12 (RCA-6, RCA-7).
+the failing sessions went from 0 of 12 runs to 12 of 12 (19 of 20 with 5 runs on the final code; RCA-6, RCA-7).
 
 **Q: Which alerts fired?** Tool errors, blocked inputs and intent drift during the scripted traffic; forged
 approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/README.md`).
@@ -116,7 +117,7 @@ only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its 
 ## 7. What we measured, and what to say about it
 Numbers: [RESULTS.md](RESULTS.md). Run settings: the `manifest.json` in each folder of `evals/results/`.
 
-**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 released; intervals about 0.38 to 0.72) against 0.25 for
+**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 final code; intervals about 0.38 to 0.72) against 0.25 for
 a keyword workflow. On development cases it is 0.97, but those cases informed the fixes, so that figure shows
 what was fixed, not what generalises. Task success needs every check of a case to pass at once.
 
@@ -126,7 +127,7 @@ the keyword workflow drops from 0.56 to 0.25 on it.
 
 **Q: Did you try to close the gap?** Yes. A separate agent wrote 37 practice cases without seeing the held-out
 set; we fixed the failure classes they showed (course names to codes, skipped steps, missed escalations).
-Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the released code). Lesson:
+Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the final code). Lesson:
 fixing by patterns improves the phrasing you looked at. A larger model or an intent classifier is the next thing
 to try. We report both numbers instead of only the better one.
 

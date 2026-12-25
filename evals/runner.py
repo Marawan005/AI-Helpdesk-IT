@@ -113,6 +113,9 @@ def run(name: str, cases: list[dict], runs: int, settings: Settings, limit_minut
     if manifest_path.exists():
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
         changed = [k for k, v in identity.items() if previous.get(k) != v]
+        if changed == ["runs"] and runs > previous["runs"]:  # more runs of the same thing; the run number is the seed
+            manifest_path.write_text(json.dumps({**previous, "runs": runs}, indent=1), encoding="utf-8")
+            changed = []
         if changed and raw_path.exists():
             sys.exit(f"{name} was started with different {changed}. Use a new --name (results are never mixed).")
     manifest = {**identity, "name": name, "cases": len(cases), "platform": platform.platform(),
