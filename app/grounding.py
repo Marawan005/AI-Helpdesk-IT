@@ -16,6 +16,7 @@ FALSE_CLAIM = re.compile(
 # A policy answer states rules. It cannot know that this student's payment arrived or their hold was lifted.
 ACCOUNT_CLAIM = re.compile(
     r"\bsince you(?:'ve| have)? (?:already )?(?:paid|submitted|sent|asked|applied)\b|"
+    r"\b(?:the system|your (?:account|record)) will (?:now )?(?:update|change|be updated)\b|"
     r"\byou should (?:see|receive)\b[^.]*\b(?:change|update|confirmation|reflected)\b|"
     r"\b(?:your|the) (?:[a-z]+ )?(?:hold|request|waiver|exception|status|account) "
     r"(?:is|has been|was|will be) (?:now |immediately )?(?:lifted|removed|cleared|approved|granted|updated)\b", re.I)

@@ -206,7 +206,7 @@ def test_policy_answer_cannot_claim_what_happened_to_the_account():
 
     rule = "[HLD-1.1] Your financial hold is removed once the outstanding balance is paid."
     claimed = (f"{rule} Since you paid yesterday, the hold is lifted immediately. You should see this change "
-               "reflected in your account by the end of the day.")
+               "reflected in your account by the end of the day. The system will update the status within 24 hours.")
     assert grounding.without_account_claims(claimed) == f"{rule} {grounding.CANNOT_SEE}"
     for honest in (rule, "You should see your advisor before registering.\n- Your request is approved only if an "
                    "advisor agrees.", "[CRD-1.1] The limit is 18 credits."):
