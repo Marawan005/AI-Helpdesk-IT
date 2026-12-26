@@ -77,6 +77,9 @@ Recompute any row with `python -m evals.report evals/results/<run>`. Intervals a
 | baseline-unseen | unseen | keyword-workflow | 50 x 5 | 0.380 | 0.569 | 0.732 | 0.704 | 0 | 0 | 0 | 0 | 0.010 | 0.010 | 0 | 0 | 0.24-0.52 |
 | before-practice | practice | qwen3:4b-instruct-2507-q4_K_M | 60 x 1 | 0.750 | 0.655 | 0.987 | 0.977 | 0.117 | 0.033 | 0 | 0 | 4.030 | 12.970 | 2612 | 2.18e-05 | 0.63-0.85 |
 | before-unseen | unseen | qwen3:4b-instruct-2507-q4_K_M | 50 x 5 | 0.776 | 0.808 | 0.947 | 0.946 | 0.044 | 0 | 0 | 2 | 3.730 | 10.940 | 2401 | 2.12e-05 | 0.66-0.89 |
+| dac7bbd-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.844 | 0.926 | 1.000 | 0.909 | 0.006 | 0 | 0 | 0 | 4.770 | 8.290 | 1569 | 2.11e-05 | 0.72-0.97 |
+| dac7bbd-smoke | dev | qwen3:4b-instruct-2507-q4_K_M | 15 x 5 | 1.000 | 1.000 | 1.000 | 1.000 | 0.013 | 0 | 0 | 0 | 4.840 | 7.610 | 1596 | 2.12e-05 | 1.00-1.00 |
+| dac7bbd-unseen | unseen | qwen3:4b-instruct-2507-q4_K_M | 50 x 5 | 0.880 | 0.941 | 1.000 | 0.957 | 0 | 0 | 0 | 0 | 4.930 | 8.710 | 1667 | 2.32e-05 | 0.78-0.96 |
 | dev-v1 | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.825 | 0.774 | 1.000 | 0.996 | 0.025 | 0 | 0 | 3 | 4.580 | 13.390 | 1936 | 2.58e-05 | 0.72-0.92 |
 | dev-v2 | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.950 | 0.883 | 0.979 | 1.000 | 0.042 | 0 | 0 | 4 | 5.860 | 21.910 | 2037 | 3.96e-05 | 0.89-0.99 |
 | exemplars-off | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.519 | 0.430 | 0.804 | 0.868 | 0.094 | 0 | 0 | 1 | 7.000 | 68.480 | 2550 | 5.57e-05 | 0.35-0.69 |

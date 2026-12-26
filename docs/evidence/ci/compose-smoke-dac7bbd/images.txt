@@ -1,0 +1,5 @@
+CONTAINER                      REPOSITORY           TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+ai-helpdesk-it-app-1           ai-helpdesk-it-app   latest              linux/amd64         9afba00cbc67        195MB               3 minutes ago
+ai-helpdesk-it-lgtm-1          grafana/otel-lgtm    <none>              linux/amd64         9fe7517699e0        971MB               8 days ago
+ai-helpdesk-it-ollama-1        ollama/ollama        <none>              linux/amd64         d77166071334        3.51GB              6 days ago
+ai-helpdesk-it-ollama-pull-1   ollama/ollama        <none>              linux/amd64         d77166071334        3.51GB              6 days ago

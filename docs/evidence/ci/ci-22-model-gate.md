@@ -2,7 +2,8 @@
 
 GitHub Actions, workflow `ci`, job `model-gate`, run by hand with `inject_regression` (output limit cut to 24
 tokens), 2026-12-26. Real model on a GitHub-hosted runner. These figures were read from the run page by a team
-member and typed in here; this is not the log file, and the commit of the run was not recorded.
+member and typed in here. The downloaded artifact (`ci-22-model-gate-injected/`) confirms them; code hash
+`c8a8457aa5c20eea`.
 
 | Metric | CI #22 | Lowest allowed | Same injection on the laptop (`../gate/`) |
 |---|---|---|---|

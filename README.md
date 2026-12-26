@@ -31,6 +31,10 @@ The model reads the message once into a fixed structure (intent, courses, sectio
 reading, runs the matching tool and states the facts; the model writes only answers about rules. Nothing changes
 a record except the student pressing Approve. Details: [ARCHITECTURE.md](ARCHITECTURE.md), ADR-13.
 
+**Submitting or grading:** see `docs/SUBMISSION.md` (checklist, evidence, limitations) and `docs/DEMO.md`. On a
+machine where Docker has less than about 5 GB, use
+`docker compose -f docker-compose.yml -f compose.host-ollama.yml up` with Ollama installed on the host.
+
 ## Quick start (Docker)
 ```powershell
 docker compose up --build

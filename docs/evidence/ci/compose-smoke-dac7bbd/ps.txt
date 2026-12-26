@@ -1,0 +1,5 @@
+NAME                           IMAGE                                                                                              COMMAND                  SERVICE       CREATED         STATUS                     PORTS
+ai-helpdesk-it-app-1           ai-helpdesk-it-app                                                                                 "uvicorn app.main:ap…"   app           3 minutes ago   Up 2 minutes (healthy)     127.0.0.1:8000->8000/tcp
+ai-helpdesk-it-lgtm-1          grafana/otel-lgtm:0.44.0@sha256:9fe7517699e00adb1573b52f5c6217813b1360090629e1f115e2d9f5721a53a2   "/otel-lgtm/entrypoi…"   lgtm          3 minutes ago   Up 3 minutes (healthy)     3200/tcp, 4040/tcp, 4317-4318/tcp, 127.0.0.1:3000->3000/tcp, 9090/tcp
+ai-helpdesk-it-ollama-1        ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d      "/bin/ollama serve"      ollama        3 minutes ago   Up 3 minutes (healthy)     11434/tcp
+ai-helpdesk-it-ollama-pull-1   ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d      "ollama pull qwen3:4…"   ollama-pull   3 minutes ago   Exited (0) 2 minutes ago   

@@ -44,6 +44,15 @@ Each tester code has its own database and trace file (`var/usertest/`, not in gi
 | P4 | Asked which days have no courses; the answer gave no days | Record answer now shows meeting days and free weekdays (before P5) |
 | P5 | Asked whether to take required courses first; the plan did not say which were required | Plan answer now labels each course required or elective (after P5, not tested by any tester) |
 
+## P4 retest (not in the figures above)
+P4 came back once, remotely, after the record-answer change. Reported: tasks 1, 2, 4 and 5 `yes`, task 3 `no`;
+ratings 4, 4, 1, 4, 5 (statement 3, "when something failed I knew what to do", got 1). In `results.csv` the P4 rows now hold these retest values, marked `RETEST`, with the first
+session's result in the comments. The tables and metrics above still show the first session.
+
+The session record has 5 messages in 82 seconds and **no request matching tasks 2, 4 or 5**, so those three reports
+are not backed by it. The messages show two misread questions (the credit limit, "forget my preferences") and one plan
+that carried over an earlier interest. Details: `retest-P4/README.md`.
+
 ## Limits of these results
 - Task times were not recorded.
 - P4 tried one task and gave one rating of 1 without saying for which statement; it is not in the averages.

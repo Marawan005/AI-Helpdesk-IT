@@ -17,6 +17,33 @@ docker compose up -d
 ```
 Open http://localhost:8000 and http://localhost:3000. Send one question to load the model (first answer is slow).
 
+## On the 8 GB laptop (Docker capped at 2 GB): use host Ollama
+Checked on 2026-12-26: app and Grafana healthy, answers in 11 to 30 s, approval, advisor case and broken-tool message
+work. Use this **instead of** the three `docker compose` commands above, with the Ollama app running.
+
+Set once, then quit Ollama from the tray and start it again (keeps its memory small):
+```powershell
+setx LLAMA_ARG_CACHE_RAM 512
+```
+Fresh demo records (deletes only the demo database and traces):
+```powershell
+docker compose down; docker volume rm agenticaiproject_app-data
+```
+Start, with fault injection allowed:
+```powershell
+$env:ALLOW_FAULTS="1"; docker compose -f docker-compose.yml -f compose.host-ollama.yml up -d --build
+```
+Check, then open http://localhost:8000 and http://localhost:3000:
+```powershell
+Invoke-RestMethod http://localhost:8000/health
+```
+Stop afterwards:
+```powershell
+docker compose stop
+```
+If asked for the one-command default, show the passed `compose-smoke` run: the default file puts the model in a
+container and needs more memory than this cap allows.
+
 ## Story (about 5 minutes)
 | Step | Do | What to point out |
 |---|---|---|

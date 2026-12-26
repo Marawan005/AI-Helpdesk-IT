@@ -1,0 +1,592 @@
+ollama-1  | llama_model_loader: - kv  19:                       qwen3.context_length u32              = 262144
+ollama-1  | llama_model_loader: - kv  20:                     qwen3.embedding_length u32              = 2560
+ollama-1  | llama_model_loader: - kv  21:                  qwen3.feed_forward_length u32              = 9728
+ollama-1  | llama_model_loader: - kv  22:                       qwen3.rope.freq_base f32              = 5000000.000000
+ollama-1  | llama_model_loader: - kv  23:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+ollama-1  | llama_model_loader: - kv  24:               tokenizer.ggml.add_bos_token bool             = false
+ollama-1  | llama_model_loader: - kv  25:                tokenizer.ggml.bos_token_id u32              = 151643
+ollama-1  | llama_model_loader: - kv  26:                tokenizer.ggml.eos_token_id u32              = 151645
+ollama-1  | llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+ollama-1  | llama_model_loader: - kv  28:                       tokenizer.ggml.model str              = gpt2
+ollama-1  | llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+ollama-1  | llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = qwen2
+ollama-1  | llama_model_loader: - kv  31:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+ollama-1  | llama_model_loader: - kv  32:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+ollama-1  | llama_model_loader: - type  f32:  145 tensors
+ollama-1  | llama_model_loader: - type q4_K:  216 tensors
+ollama-1  | llama_model_loader: - type q6_K:   37 tensors
+ollama-1  | print_info: file format = GGUF V3 (latest)
+ollama-1  | print_info: file type   = Q4_K - Medium
+ollama-1  | print_info: file size   = 2.32 GiB (4.95 BPW) 
+ollama-1  | load: 0 unused tokens
+ollama-1  | load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+ollama-1  | load: printing all EOG tokens:
+ollama-1  | load:   - 128247 ('</s>')
+ollama-1  | load:   - 151643 ('<|endoftext|>')
+ollama-1  | load:   - 151645 ('<|im_end|>')
+ollama-1  | load:   - 151662 ('<|fim_pad|>')
+ollama-1  | load:   - 151663 ('<|repo_name|>')
+ollama-1  | load:   - 151664 ('<|file_sep|>')
+ollama-1  | load: special tokens cache size = 27
+ollama-1  | load: token to piece cache size = 0.9311 MB
+ollama-1  | print_info: arch                  = qwen3
+ollama-1  | print_info: vocab_only            = 0
+ollama-1  | print_info: no_alloc              = 0
+ollama-1  | print_info: n_ctx_train           = 262144
+ollama-1  | print_info: n_embd_inp            = 2560
+ollama-1  | print_info: n_embd                = 2560
+ollama-1  | print_info: n_embd_out            = 2560
+ollama-1  | print_info: n_layer               = 36
+ollama-1  | print_info: n_layer_all           = 36
+ollama-1  | print_info: n_head                = 32
+ollama-1  | print_info: n_head_kv             = 8
+ollama-1  | print_info: n_rot                 = 128
+ollama-1  | print_info: n_swa                 = 0
+ollama-1  | print_info: is_swa_any            = 0
+ollama-1  | print_info: non_causal_type       = 0
+ollama-1  | print_info: n_embd_head_k         = 128
+ollama-1  | print_info: n_embd_head_v         = 128
+ollama-1  | print_info: n_gqa                 = 4
+ollama-1  | print_info: n_embd_k_gqa          = 1024
+ollama-1  | print_info: n_embd_v_gqa          = 1024
+ollama-1  | print_info: f_norm_eps            = 0.0e+00
+ollama-1  | print_info: f_norm_rms_eps        = 1.0e-06
+ollama-1  | print_info: f_clamp_kqv           = 0.0e+00
+ollama-1  | print_info: f_max_alibi_bias      = 0.0e+00
+ollama-1  | print_info: f_logit_scale         = 0.0e+00
+ollama-1  | print_info: f_attn_scale          = 0.0e+00
+ollama-1  | print_info: f_attn_value_scale    = 0.0000
+ollama-1  | print_info: n_ff                  = 9728
+ollama-1  | print_info: n_expert              = 0
+ollama-1  | print_info: n_expert_used         = 0
+ollama-1  | print_info: n_expert_groups       = 0
+ollama-1  | print_info: n_group_used          = 0
+ollama-1  | print_info: causal attn           = 1
+ollama-pull-1  | [?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:   1% ▕                  ▏  30 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:   3% ▕                  ▏  65 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-1       | print_info: pooling type          = -1
+ollama-1       | print_info: rope type             = 2
+ollama-1       | print_info: rope scaling          = linear
+ollama-1       | print_info: freq_base_train       = 5000000.0
+ollama-1       | print_info: freq_scale_train      = 1
+ollama-1       | print_info: n_ctx_orig_yarn       = 262144
+ollama-1       | print_info: rope_yarn_log_mul     = 0.0000
+ollama-1       | print_info: rope_finetuned        = unknown
+ollama-1       | print_info: model type            = 4B
+ollama-1       | print_info: model params          = 4.02 B
+ollama-1       | print_info: general.name          = Qwen3 4B Instruct 2507
+ollama-1       | print_info: vocab type            = BPE
+ollama-1       | print_info: n_vocab               = 151936
+ollama-1       | print_info: n_merges              = 151387
+ollama-1       | print_info: BOS token             = 151643 '<|endoftext|>'
+ollama-1       | print_info: EOS token             = 151645 '<|im_end|>'
+ollama-1       | print_info: EOT token             = 151645 '<|im_end|>'
+ollama-1       | print_info: PAD token             = 151643 '<|endoftext|>'
+ollama-1       | print_info: LF token              = 198 'Ċ'
+ollama-1       | print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+ollama-1       | print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+ollama-1       | print_info: FIM MID token         = 151660 '<|fim_middle|>'
+ollama-1       | print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+ollama-1       | print_info: FIM REP token         = 151663 '<|repo_name|>'
+ollama-1       | print_info: FIM SEP token         = 151664 '<|file_sep|>'
+ollama-1       | print_info: EOG token             = 128247 '</s>'
+ollama-1       | print_info: EOG token             = 151643 '<|endoftext|>'
+ollama-1       | print_info: EOG token             = 151645 '<|im_end|>'
+ollama-1       | print_info: EOG token             = 151662 '<|fim_pad|>'
+ollama-1       | print_info: EOG token             = 151663 '<|repo_name|>'
+ollama-1       | print_info: EOG token             = 151664 '<|file_sep|>'
+ollama-1       | print_info: max token length      = 256
+ollama-1       | load_tensors: loading model tensors, this can take a while... (load_mode = none)
+ollama-1       | load_tensors:          CPU model buffer size =   692.63 MiB
+ollama-1       | load_tensors:   CPU_REPACK model buffer size =  1683.28 MiB
+ollama-1       | cmn  common_init_: added </s> logit bias = -inf
+ollama-1       | cmn  common_init_: added <|endoftext|> logit bias = -inf
+ollama-1       | cmn  common_init_: added <|im_end|> logit bias = -inf
+ollama-1       | cmn  common_init_: added <|fim_pad|> logit bias = -inf
+ollama-1       | cmn  common_init_: added <|repo_name|> logit bias = -inf
+ollama-1       | cmn  common_init_: added <|file_sep|> logit bias = -inf
+ollama-1       | llama_context: constructing llama_context
+ollama-1       | llama_context: n_seq_max             = 1
+ollama-1       | llama_context: n_ctx                 = 4096
+ollama-1       | llama_context: n_ctx_seq             = 4096
+ollama-1       | llama_context: n_batch               = 512
+ollama-1       | llama_context: n_ubatch              = 512
+ollama-1       | llama_context: causal_attn           = 1
+ollama-1       | llama_context: flash_attn            = auto
+ollama-1       | llama_context: kv_unified            = false
+ollama-1       | llama_context: freq_base             = 5000000.0
+ollama-1       | llama_context: freq_scale            = 1
+ollama-1       | llama_context: n_rs_seq              = 0
+ollama-1       | llama_context: rs_replay             = false
+ollama-1       | llama_context: n_outputs_max         = 1
+ollama-1       | llama_context: n_outputs_max_per_seq = 1
+ollama-1       | llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+ollama-1       | llama_context:        CPU  output buffer size =     0.58 MiB
+ollama-1       | llama_kv_cache:        CPU KV buffer size =   576.00 MiB
+ollama-1       | llama_kv_cache: size =  576.00 MiB (  4096 cells,  36 layers,  1/1 seqs), K (f16):  288.00 MiB, V (f16):  288.00 MiB
+ollama-1       | llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+ollama-1       | llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+ollama-1       | sched_reserve: reserving ...
+ollama-1       | resolve_fused_ops: Flash Attention enabled
+ollama-1       | resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+ollama-1       | resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+ollama-1       | resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+ollama-1       | resolve_fused_ops: fused DeepSeek V4 HC post enabled
+ollama-1       | sched_reserve:        CPU compute buffer size =    86.02 MiB
+ollama-1       | sched_reserve: graph: nodes = 1269, splits = 1, input objects = 4, input tensors = 9
+ollama-1       | sched_reserve: reserve took 6.18 ms, sched copies = 1
+ollama-1       | cmn          init: llama threadpool init, n_threads = 1
+ollama-1       | cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+ollama-1       | srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+ollama-1       | spec common_specu: no implementations specified for speculative decoding
+app-1          | INFO:     Started server process [1]
+app-1          | INFO:     Waiting for application startup.
+app-1          | INFO:     Application startup complete.
+app-1          | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1          | INFO:     172.18.0.1:40544 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     172.18.0.1:40552 - "POST /api/login HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:38918 - "GET /health HTTP/1.1" 200 OK
+ollama-1       | srv    load_model: prompt sharing between slots is disabled: single slot
+ollama-1       | slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+ollama-1       | srv    load_model: prompt cache is enabled, size limit: 512 MiB
+ollama-1       | srv    load_model: use `--cache-ram 0` to disable the prompt cache
+ollama-1       | srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+ollama-1       | srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+ollama-1       | srv          init: idle slots will be saved to prompt cache upon starting a new task
+ollama-1       | srv          init: init: chat template, example_format: '<|im_start|>system
+ollama-1       | You are a helpful assistant<|im_end|>
+ollama-1       | <|im_start|>user
+ollama-1       | Hello<|im_end|>
+ollama-1       | <|im_start|>assistant
+ollama-1       | Hi there<|im_end|>
+ollama-1       | <|im_start|>user
+ollama-1       | How are you?<|im_end|>
+ollama-1       | <|im_start|>assistant
+ollama-1       | '
+app-1          | INFO:     127.0.0.1:34804 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:60606 - "GET /health HTTP/1.1" 200 OK
+ollama-1       | srv          init: init: chat template, thinking = 1
+ollama-1       | srv          init: preserve_reasoning kwarg: not supported by template
+ollama-1       | srv  server_run_i: model loaded
+lgtm-1         | Starting grafana/otel-lgtm v0.44.0
+lgtm-1         | Running OpenTelemetry Collector v0.167.0 logging=false
+lgtm-1         | Running Prometheus v3.17.0 logging=false
+lgtm-1         | Waiting for the OpenTelemetry collector and the Grafana LGTM stack to start up...
+lgtm-1         | Running Tempo v3.1.2 logging=false
+lgtm-1         | Running Loki v3.7.11 logging=false
+lgtm-1         | Running Pyroscope v2.5.1 logging=false
+lgtm-1         | Running Grafana v13.4.0 logging=false
+lgtm-1         | Prometheus is up and running. Startup time: 3 seconds
+lgtm-1         | Tempo is up and running. Startup time: 4 seconds
+lgtm-1         | Otelcol is up and running. Startup time: 5 seconds
+lgtm-1         | Loki is up and running. Startup time: 5 seconds
+lgtm-1         | Pyroscope is up and running. Startup time: 6 seconds
+lgtm-1         | Grafana is up and running. Startup time: 12 seconds
+lgtm-1         | Total startup time: 12 seconds
+lgtm-1         | 
+lgtm-1         | Startup Time Summary:
+lgtm-1         | ---------------------
+lgtm-1         | Grafana: 12 seconds
+lgtm-1         | Loki: 5 seconds
+lgtm-1         | Prometheus: 3 seconds
+lgtm-1         | Tempo: 4 seconds
+lgtm-1         | Pyroscope: 6 seconds
+lgtm-1         | OpenTelemetry collector: 5 seconds
+lgtm-1         | Total: 12 seconds
+lgtm-1         | The OpenTelemetry collector and the Grafana LGTM stack are up and running. (created /tmp/ready)
+lgtm-1         | 
+lgtm-1         | Query and troubleshoot telemetry with gcx:
+lgtm-1         |   https://github.com/grafana/docker-otel-lgtm/blob/v0.44.0/docs/gcx-integration.md
+lgtm-1         | 
+lgtm-1         | Open ports:
+lgtm-1         |  - 4317: OpenTelemetry GRPC endpoint
+lgtm-1         |  - 4318: OpenTelemetry HTTP endpoint
+lgtm-1         |  - 3000: Grafana (http://localhost:3000). User: admin, password: admin
+lgtm-1         |  - 3200: Tempo endpoint
+lgtm-1         |  - 4040: Pyroscope endpoint
+lgtm-1         |  - 9090: Prometheus endpoint
+ollama-pull-1  | pulling 85e4a5b7b8ef:   6% ▕█                 ▏ 142 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+app-1          | INFO:     127.0.0.1:56748 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:34196 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:37868 - "GET /health HTTP/1.1" 200 OK
+app-1          | [0;93m2026-12-26 19:29:12.246244578 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+app-1          | Ignoring corrupted tree cache file /srv/models/models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json: [Errno 13] Permission denied: '/srv/models/models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json'
+app-1          | WARNING:huggingface_hub._tree_cache:Ignoring corrupted tree cache file /srv/models/models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json: [Errno 13] Permission denied: '/srv/models/models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json'
+app-1          | INFO:     127.0.0.1:49254 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:47394 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     172.18.0.1:40560 - "POST /api/chat HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:49072 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     127.0.0.1:33762 - "GET /health HTTP/1.1" 200 OK
+app-1          | INFO:     172.18.0.1:39222 - "POST /api/chat HTTP/1.1" 200 OK
+app-1          | INFO:     172.18.0.1:51742 - "GET /health HTTP/1.1" 200 OK
+ollama-1       | srv  server_on_li: listening on http://localhost:38775
+ollama-1       | srv  update_slots: all slots are idle
+ollama-1       | time=2026-12-26T19:27:40.004Z level=INFO source=llama_server.go:1557 msg="llama-server started in 4.54 seconds"
+ollama-1       | time=2026-12-26T19:27:40.004Z level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/qwen3:4b-instruct-2507-q4_K_M selected=gguf_chat_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools thinking completion]" harmony=null renderer_parser=null
+ollama-1       | time=2026-12-26T19:27:40.004Z level=INFO source=sched.go:803 msg="loaded runners" count=1
+ollama-1       | time=2026-12-26T19:27:40.004Z level=INFO source=llama_server.go:1490 msg="waiting for llama-server to start responding"
+ollama-1       | time=2026-12-26T19:27:40.005Z level=INFO source=llama_server.go:1557 msg="llama-server started in 4.54 seconds"
+ollama-1       | srv  server_strea: conv_id= (empty=1)
+ollama-1       | slot       select: id  0 | task -1 |  - skipping, slot is empty
+ollama-1       | slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+ollama-1       | srv  update_promp: updating prompt cache
+ollama-1       | srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+ollama-1       | srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 512.000 MiB, 4096 tokens, 536870912 est)
+ollama-1       | srv  update_promp: prompt cache update took 0.02 ms
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler params: 
+ollama-1       | 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+ollama-1       | 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+ollama-1       | 	top_k = 20, top_p = 0.800, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.200
+ollama-1       | 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+ollama-1       | slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+ollama-1       | slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1243
+ollama-1       | slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ollama-1       | [GIN] 2026/12/26 - 19:27:40 | 200 |   1.56ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:27:41 | 200 | 34.051µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:27:41 | 200 |   1.46ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:27:51 | 200 | 35.203µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:27:51 | 200 |   1.15ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:27:56 | 200 |   1.46ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:01 | 200 |  40.27µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:01 | 200 |   1.66ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    512, progress = 0.41, t =  25.79 s / 19.85 tokens per second
+ollama-1       | slot   operator(): id  0 | task 0 | cached n_tokens = 512, memory_seq_rm [512, end)
+ollama-1       | [GIN] 2026/12/26 - 19:28:11 | 200 |   3.62ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:11 | 200 |  33.21µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:11 | 200 |   1.67ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:21 | 200 | 38.457µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:21 | 200 |   1.34ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:27 | 200 |   4.65ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:32 | 200 | 29.103µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:32 | 200 |   1.66ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1024, progress = 0.82, t =  54.11 s / 18.92 tokens per second
+ollama-1       | slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+ollama-1       | slot init_sampler: id  0 | task 0 | init sampler, took 0.18 ms, tokens: text = 1243, total = 1243
+ollama-1       | [GIN] 2026/12/26 - 19:28:42 | 200 |  33.27µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:42 | 200 |   6.86ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:42 | 200 |   1.42ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:52 | 200 | 35.093µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:28:52 | 200 |   1.64ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:28:58 | 200 |   1.84ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:02 | 200 | 62.203µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:02 | 200 |   1.29ms |       127.0.0.1 | GET      "/api/tags"
+ollama-pull-1  | pulling 85e4a5b7b8ef:   9% ▕█                 ▏ 222 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-1       | slot print_timing: id  0 | task 0 | n_gen =    100, tg =   4.88 t/s, tg_3s =   4.93 t/s
+ollama-1       | slot print_timing: id  0 | task 0 | prompt eval time =   67444.33 ms /  1243 tokens (   54.26 ms per token,    18.43 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 0 |        eval time =   23158.50 ms /   114 tokens (  204.94 ms per token,     4.88 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 0 |       total time =   90602.84 ms /  1357 tokens
+ollama-1       | slot print_timing: id  0 | task 0 |    graphs reused =        112
+ollama-1       | slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+ollama-1       | slot      release: id  0 | task 0 | stop processing: n_tokens = 1356, truncated = 0
+ollama-1       | srv  update_slots: all slots are idle
+ollama-1       | [GIN] 2026/12/26 - 19:29:10 | 200 |    1m30s |      172.18.0.4 | POST     "/api/chat"
+ollama-1       | [GIN] 2026/12/26 - 19:29:12 | 200 | 34.641µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:12 | 200 |   1.59ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:13 | 200 |   1.68ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | srv  server_strea: conv_id= (empty=1)
+ollama-1       | slot       select: id  0 | task -1 |  - checking sim = 0.012 (4/346) > 0.100
+ollama-1       | slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1356, t_last = 495430960
+ollama-1       | srv  update_promp: updating prompt cache
+ollama-1       | srv   prompt_save:  - saving prompt with length 1356, total state size = 190.704 MiB (draft: 0.000 MiB)
+ollama-1       | slot  prompt_save: id  0 | task -1 | prompt cache save took 100.02 ms
+ollama-1       | srv   find_better:  - looking for better prompt, base f_keep = 0.003, f_sim = 0.012
+ollama-1       | srv   find_better:    - prompt with length    1356, lcp =       4, f_keep = 0.003, f_sim = 0.012
+ollama-1       | srv        update:  - cache state: 1 prompts, 190.704 MiB (limits: 512.000 MiB, 4096 tokens, 4096 est)
+ollama-1       | srv        update:    - prompt 0x3e29ef20:    1356 tokens, checkpoints:  0,   190.704 MiB
+ollama-1       | srv  update_promp: prompt cache update took 100.06 ms
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler params: 
+ollama-1       | 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+ollama-1       | 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+ollama-1       | 	top_k = 20, top_p = 0.800, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.200
+ollama-1       | 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+ollama-1       | slot launch_slot_: id  0 | task 117 | processing task, is_child = 0
+ollama-1       | slot   operator(): id  0 | task 117 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 346
+ollama-1       | slot   operator(): id  0 | task 117 | cached n_tokens = 4, memory_seq_rm [4, end)
+ollama-1       | slot init_sampler: id  0 | task 117 | init sampler, took 0.05 ms, tokens: text = 346, total = 346
+ollama-1       | [GIN] 2026/12/26 - 19:29:23 | 200 | 51.386µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:23 | 200 |   1.33ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:28 | 200 |   1.39ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:33 | 200 | 32.929µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:33 | 200 |   1.37ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:42 | 200 |      28s |      172.18.0.4 | POST     "/api/chat"
+ollama-1       | slot print_timing: id  0 | task 117 | prompt eval time =   17316.74 ms /   342 tokens (   50.63 ms per token,    19.75 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 117 |        eval time =   10583.11 ms /    75 tokens (  143.02 ms per token,     6.99 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 117 |       total time =   27899.85 ms /   417 tokens
+ollama-1       | slot print_timing: id  0 | task 117 |    graphs reused =        185
+ollama-1       | slot print_timing: id  0 | task 117 |   graph reallocs =          0    /     0        (same size) / (changed size)
+ollama-1       | slot      release: id  0 | task 117 | stop processing: n_tokens = 420, truncated = 0
+ollama-1       | srv  update_slots: all slots are idle
+ollama-1       | srv  server_strea: conv_id= (empty=1)
+ollama-1       | slot       select: id  0 | task -1 |  - checking sim = 0.003 (4/1242) > 0.100
+ollama-1       | slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 420, t_last = 527227793
+ollama-1       | srv  update_promp: updating prompt cache
+ollama-1       | srv   prompt_save:  - saving prompt with length 420, total state size = 59.068 MiB (draft: 0.000 MiB)
+ollama-1       | slot  prompt_save: id  0 | task -1 | prompt cache save took 31.84 ms
+ollama-1       | srv   find_better:  - looking for better prompt, base f_keep = 0.010, f_sim = 0.003
+ollama-1       | srv   find_better:    - prompt with length    1356, lcp =    1226, f_keep = 0.904, f_sim = 0.987
+ollama-1       | srv   find_better:    - prompt with length     420, lcp =       4, f_keep = 0.010, f_sim = 0.003
+ollama-1       | srv   find_better:  - found better prompt with f_keep = 0.904, f_sim = 0.987
+ollama-1       | srv          load: slot 0: prompt cache restore took 30.97 ms
+ollama-1       | srv        update:  - cache state: 1 prompts, 59.068 MiB (limits: 512.000 MiB, 4096 tokens, 4096 est)
+ollama-1       | srv        update:    - prompt 0x3bd1e100:     420 tokens, checkpoints:  0,    59.068 MiB
+ollama-1       | srv  update_promp: prompt cache update took 62.87 ms
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+ollama-1       | slot launch_slot_: id  0 | task -1 | sampler params: 
+ollama-1       | 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+ollama-1       | 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+ollama-1       | 	top_k = 20, top_p = 0.800, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.200
+ollama-1       | 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+ollama-1       | slot launch_slot_: id  0 | task 193 | processing task, is_child = 0
+ollama-1       | slot   operator(): id  0 | task 193 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1242
+ollama-1       | slot   operator(): id  0 | task 193 | cached n_tokens = 1226, memory_seq_rm [1226, end)
+ollama-1       | slot init_sampler: id  0 | task 193 | init sampler, took 0.17 ms, tokens: text = 1242, total = 1242
+ollama-1       | [GIN] 2026/12/26 - 19:29:43 | 200 | 29.274µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:43 | 200 |   1.74ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:44 | 200 |   1.71ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:53 | 200 | 39.439µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:29:53 | 200 |   1.37ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:29:59 | 200 |   2.12ms |      172.18.0.4 | GET      "/api/tags"
+ollama-1       | [GIN] 2026/12/26 - 19:30:03 | 200 | 31.367µs |       127.0.0.1 | HEAD     "/"
+ollama-1       | [GIN] 2026/12/26 - 19:30:03 | 200 |    1.7ms |       127.0.0.1 | GET      "/api/tags"
+ollama-1       | slot print_timing: id  0 | task 193 | n_gen =    100, tg =   4.90 t/s, tg_3s =   4.95 t/s
+ollama-1       | slot print_timing: id  0 | task 193 | n_gen =    115, tg =   4.90 t/s, tg_3s =   4.94 t/s
+ollama-1       | slot print_timing: id  0 | task 193 | prompt eval time =    1817.30 ms /    16 tokens (  113.58 ms per token,     8.80 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 193 |        eval time =   24665.73 ms /   122 tokens (  203.85 ms per token,     4.91 tokens per second)
+ollama-1       | slot print_timing: id  0 | task 193 |       total time =   26483.03 ms /   138 tokens
+ollama-1       | slot print_timing: id  0 | task 193 |    graphs reused =        304
+ollama-1       | slot print_timing: id  0 | task 193 |   graph reallocs =          0    /     0        (same size) / (changed size)
+ollama-1       | slot      release: id  0 | task 193 | stop processing: n_tokens = 1363, truncated = 0
+ollama-1       | srv  update_slots: all slots are idle
+ollama-1       | [GIN] 2026/12/26 - 19:30:08 | 200 |   26.55s |      172.18.0.4 | POST     "/api/chat"
+ollama-1       | [GIN] 2026/12/26 - 19:30:09 | 200 |   1.46ms |      172.18.0.4 | GET      "/api/tags"
+ollama-pull-1  | pulling 85e4a5b7b8ef:  10% ▕█                 ▏ 255 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  13% ▕██                ▏ 324 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  16% ▕██                ▏ 411 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  18% ▕███               ▏ 447 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  21% ▕███               ▏ 515 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  24% ▕████              ▏ 591 MB/2.5 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  25% ▕████              ▏ 628 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  28% ▕█████             ▏ 707 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  31% ▕█████             ▏ 775 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  32% ▕█████             ▏ 787 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  34% ▕██████            ▏ 840 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  36% ▕██████            ▏ 910 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  38% ▕██████            ▏ 954 MB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  41% ▕███████           ▏ 1.0 GB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  44% ▕███████           ▏ 1.1 GB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  45% ▕████████          ▏ 1.1 GB/2.5 GB  627 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  48% ▕████████          ▏ 1.2 GB/2.5 GB  583 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  51% ▕█████████         ▏ 1.3 GB/2.5 GB  583 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  52% ▕█████████         ▏ 1.3 GB/2.5 GB  583 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  55% ▕█████████         ▏ 1.4 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  57% ▕██████████        ▏ 1.4 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  59% ▕██████████        ▏ 1.5 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  62% ▕███████████       ▏ 1.5 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  64% ▕███████████       ▏ 1.6 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  64% ▕███████████       ▏ 1.6 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  66% ▕███████████       ▏ 1.7 GB/2.5 GB  583 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  555 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  416 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  333 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  277 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  67% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  68% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  68% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  69% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  70% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  70% ▕████████████      ▏ 1.7 GB/2.5 GB  238 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  72% ▕████████████      ▏ 1.8 GB/2.5 GB  238 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  72% ▕█████████████     ▏ 1.8 GB/2.5 GB  238 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  74% ▕█████████████     ▏ 1.8 GB/2.5 GB  238 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  77% ▕█████████████     ▏ 1.9 GB/2.5 GB  239 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  77% ▕█████████████     ▏ 1.9 GB/2.5 GB  239 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  78% ▕██████████████    ▏ 2.0 GB/2.5 GB  239 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  82% ▕██████████████    ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  82% ▕██████████████    ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  83% ▕██████████████    ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  84% ▕███████████████   ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  84% ▕███████████████   ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  85% ▕███████████████   ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.1 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  239 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  238 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  169 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  86% ▕███████████████   ▏ 2.2 GB/2.5 GB  109 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  87% ▕███████████████   ▏ 2.2 GB/2.5 GB  109 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  89% ▕████████████████  ▏ 2.2 GB/2.5 GB  109 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  90% ▕████████████████  ▏ 2.3 GB/2.5 GB  109 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  93% ▕████████████████  ▏ 2.3 GB/2.5 GB  109 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  95% ▕█████████████████ ▏ 2.4 GB/2.5 GB  109 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  95% ▕█████████████████ ▏ 2.4 GB/2.5 GB  109 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  97% ▕█████████████████ ▏ 2.4 GB/2.5 GB  109 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  99% ▕█████████████████ ▏ 2.5 GB/2.5 GB  109 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  99% ▕█████████████████ ▏ 2.5 GB/2.5 GB  109 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef:  99% ▕█████████████████ ▏ 2.5 GB/2.5 GB   90 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕█████████████████ ▏ 2.5 GB/2.5 GB   90 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕█████████████████ ▏ 2.5 GB/2.5 GB   90 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[A[1Gpulling manifest [K
+ollama-pull-1  | pulling 85e4a5b7b8ef: 100% ▕██████████████████▏ 2.5 GB                         [K
+ollama-pull-1  | pulling d18a5cc71b84: 100% ▕██████████████████▏  11 KB                         [K
+ollama-pull-1  | pulling 0914c7781e00: 100% ▕██████████████████▏  119 B                         [K
+ollama-pull-1  | pulling b72accf9724e: 100% ▕██████████████████▏  487 B                         [K
+ollama-pull-1  | verifying sha256 digest [K
+ollama-pull-1  | writing manifest [K
+ollama-pull-1  | success [K[?25h[?2026l

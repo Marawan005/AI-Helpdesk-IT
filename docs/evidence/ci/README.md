@@ -14,3 +14,13 @@ written down here. The run pages are the source: https://github.com/Marawan005/A
 
 To make this evidence independent of the website, download the `compose-smoke` and `model-gate` artifacts from
 their run pages into this folder.
+
+## Saved artifacts (downloaded by the student, extracted 2026-12-26)
+| Folder | Run | What it shows |
+|---|---|---|
+| `compose-smoke-dac7bbd/` | compose-smoke #3, commit `dac7bbd` | app and Grafana healthy, model in a container, two chat requests answered |
+| `ci-21-model-gate/` | ci #21 `model-gate` | gate passed, 15 cases x 5, code hash `c8a8457aa5c20eea` (before the last answer change) |
+| `ci-22-model-gate-injected/` | ci #22 `model-gate` with `inject_regression` | gate **failed**: success 0.467, recall 0.429, precision 0.909, output limit 24 |
+
+The run numbers come from the downloaded file names; the files themselves give the code hash and times, not the
+commit. `model-gate` for `dac7bbd` (ci #23) was still running when this was written.

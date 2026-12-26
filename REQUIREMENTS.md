@@ -62,14 +62,14 @@ Held-out set, at least 5 runs per case, real models. About 6 held-out cases per 
 Overall: tool recall ≥ 0.90, precision ≥ 0.85, parameter accuracy ≥ 0.90, task success ≥ 85%. Small models may miss these; misses are reported and the targets are not lowered afterwards.
 
 ## 7. Baseline and why an agent
-**Baseline (M2):** a menu/keyword workflow over the same rules and data with no model, scored on the same cases. Optionally, testers also do S1 to S4 by hand, timed. No baseline numbers exist yet.
+**Baseline (M2):** a menu/keyword workflow over the same rules and data with no model, scored on the same cases (`python -m evals.baseline`). Measured task success: 0.38 on the sealed set and 0.25 on held-out, against 0.88 and 0.84 for the agent as evaluated on 2026-12-26 (`docs/RESULTS.md`). No timed manual baseline was taken.
 
-**Why not only a fixed workflow:** requests are vague and compound; the next step depends on what earlier checks returned; policy must be retrieved and applied to the student; exceptions need judgement about asking or escalating.
+**Why not only a fixed workflow:** requests are vague and compound and refer back to earlier turns; policy must be retrieved and applied to the student; exceptions need judgement about asking or escalating. A fixed keyword workflow was built and measured (above) and failed on these. The current design (ADR-13) keeps the model for reading the request and writing policy answers, and lets code choose and run the checks.
 
 **What stays deterministic:** eligibility, conflicts, credits, holds, planning search, authorization and commits. If the baseline matches the agent on a scenario, report it and keep that path deterministic.
 
 ## 8. Assumptions
 1. Windows laptop, 8 GB RAM, RTX 2050, Ollama installed; Docker Desktop can be installed.
-2. A private GitHub repository with a self-hosted runner for real-model CI.
+2. A private GitHub repository; real-model CI runs on a GitHub-hosted runner.
 3. At least 5 volunteer testers and team members for judge labels.
 4. One registration term; the current date is simulated and configurable.

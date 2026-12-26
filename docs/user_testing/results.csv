@@ -14,11 +14,11 @@ P3,2026-12-26,2,yes,,,,,,,,
 P3,2026-12-26,3,yes,,,,,,,,
 P3,2026-12-26,4,yes,,,,,,,,
 P3,2026-12-26,5,yes,,,,,,,,
-P4,2026-12-26,1,no,,"Asked which days have no courses; got a record summary without any days",,,,,,"reported a rating of 1, statement not specified"
-P4,2026-12-26,2,not tried,,,,,,,,
-P4,2026-12-26,3,not tried,,,,,,,,
-P4,2026-12-26,4,not tried,,,,,,,,
-P4,2026-12-26,5,not tried,,,,,,,,
+P4,2026-12-26,1,yes,,,4,4,1,4,5,"RETEST after a fix. First session: no (asked which days have no courses; got a record summary without any days); reported a rating of 1, statement not specified"
+P4,2026-12-26,2,yes,,,,,,,,RETEST. First session: not tried. No matching request in the retest session record
+P4,2026-12-26,3,no,,,,,,,,RETEST. First session: not tried
+P4,2026-12-26,4,yes,,,,,,,,RETEST. First session: not tried. No matching request in the retest session record
+P4,2026-12-26,5,yes,,,,,,,,RETEST. First session: not tried. No matching request in the retest session record
 P5,2026-12-26,1,yes,,,5,5,4,3,,"asked whether to take required courses first; got a schedule that did not say which courses were required. Tested after the record-answer fix"
 P5,2026-12-26,2,yes,,,,,,,,
 P5,2026-12-26,3,yes,,,,,,,,
