@@ -77,11 +77,11 @@ changes.
 
 ## 7. GitHub Actions artifacts
 Saved in `docs/evidence/ci/` (see its `README.md`): compose-smoke #3, ci #21 `model-gate` (passed) and ci #22
-`model-gate` (failed on purpose). When **ci #23** (commit `dac7bbd`) finishes, its `model-gate` artifact can be added
-the same way.
+`model-gate` (failed on purpose). **ci #23** on the final commit `dac7bbd` finished green (read from GitHub by the student); its
+`model-gate` artifact is not saved here.
 
 ## 8. Before you send
-- [ ] CI #23 is green (do not cancel it). If it is red, say so in the submission
+- [x] CI #23 green on `dac7bbd`
 - [x] Artifacts of compose-smoke #3, ci #21 and ci #22 saved
 - [ ] Instructor invited
 - [ ] Demo rehearsed once (`docs/DEMO.md`)

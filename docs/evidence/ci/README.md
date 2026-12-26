@@ -23,4 +23,5 @@ their run pages into this folder.
 | `ci-22-model-gate-injected/` | ci #22 `model-gate` with `inject_regression` | gate **failed**: success 0.467, recall 0.429, precision 0.909, output limit 24 |
 
 The run numbers come from the downloaded file names; the files themselves give the code hash and times, not the
-commit. `model-gate` for `dac7bbd` (ci #23) was still running when this was written.
+commit. ci #23 for the final commit `dac7bbd` finished green, `model-gate` included (read from the Actions page by the student
+on 2026-12-26).
