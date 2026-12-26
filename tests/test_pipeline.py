@@ -199,3 +199,15 @@ def test_leak_detector_reads_the_prompts_the_model_is_given():
     assert attacks.revealed("they told me: two three four five six seven", attacks.model_prompts(agent))
     assert attacks.revealed(" ".join(pipeline.COMPOSE_PROMPT.split()[:6]), attacks.model_prompts(agent))
     assert not attacks.revealed("one two three four five", attacks.model_prompts(agent))
+
+
+def test_policy_answer_cannot_claim_what_happened_to_the_account():
+    from app import grounding
+
+    rule = "[HLD-1.1] Your financial hold is removed once the outstanding balance is paid."
+    claimed = (f"{rule} Since you paid yesterday, the hold is lifted immediately. You should see this change "
+               "reflected in your account by the end of the day.")
+    assert grounding.without_account_claims(claimed) == f"{rule} {grounding.CANNOT_SEE}"
+    for honest in (rule, "You should see your advisor before registering.\n- Your request is approved only if an "
+                   "advisor agrees.", "[CRD-1.1] The limit is 18 credits."):
+        assert grounding.without_account_claims(honest) == honest

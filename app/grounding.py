@@ -13,6 +13,25 @@ FALSE_CLAIM = re.compile(
     r"withdrawn|waitlisted) (?:for|from|in|on)|(registration|drop) (was|is) (complete|successful|done))", re.I)
 
 
+# A policy answer states rules. It cannot know that this student's payment arrived or their hold was lifted.
+ACCOUNT_CLAIM = re.compile(
+    r"\bsince you(?:'ve| have)? (?:already )?(?:paid|submitted|sent|asked|applied)\b|"
+    r"\byou should (?:see|receive)\b[^.]*\b(?:change|update|confirmation|reflected)\b|"
+    r"\b(?:your|the) (?:[a-z]+ )?(?:hold|request|waiver|exception|status|account) "
+    r"(?:is|has been|was|will be) (?:now |immediately )?(?:lifted|removed|cleared|approved|granted|updated)\b", re.I)
+CONDITION = re.compile(r"\b(?:once|after|when|if|until|upon|unless|only|may|can|must)\b", re.I)
+CANNOT_SEE = "I cannot see payments or change your record; the office responsible confirms that."
+
+
+def without_account_claims(answer: str) -> str:
+    """The answer minus sentences that say what has happened to this student's account. Unchanged if there are none."""
+    sentences = re.split(r"(?<=[.!?])\s+", answer)
+    kept = [s for s in sentences if not ACCOUNT_CLAIM.search(s) or CONDITION.search(s)]
+    if len(kept) == len(sentences):
+        return answer
+    return " ".join([*kept, CANNOT_SEE])
+
+
 def entities(text: str) -> set[str]:
     """Course codes, section ids and policy ids mentioned in a text."""
     found = set()

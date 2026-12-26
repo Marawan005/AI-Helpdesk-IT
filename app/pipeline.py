@@ -213,4 +213,4 @@ class Turn:
                          {"role": "assistant", "content": turn["assistant"][:400]}]
         messages.append({"role": "user", "content": f"Policy sections:\n{text[:2400]}\n\nQuestion: {self.message}"})
         self.compose_messages = messages
-        return self.agent._model(self.out, messages, None, self.seed).content
+        return grounding.without_account_claims(self.agent._model(self.out, messages, None, self.seed).content)

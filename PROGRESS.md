@@ -1,33 +1,40 @@
 # SmartEnroll AI: Progress
 
-_Last updated: 2026-12-25 (Friday). Internal deadline: Saturday 2026-12-26. Submission: Sunday 2026-12-27._
+_Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 
 ## Done
 | Area | Evidence |
 |---|---|
-| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (128 passing, also in a clean Linux container) |
+| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (159 passing) |
 | Hardware benchmark; GPU layer fix (4B model 11.7 -> 34.0 tokens/s) | `bench/results/` |
-| 80 cases, runner, scorer, report, regression gate | `evals/` |
-| Model comparison, reviewer, exemplar and routing experiments; retrieval comparison | `docs/RESULTS.md` |
-| Final code: all case sets, 5 runs per case; attack suite; judge pass | `evals/results/submit-*`, `security/results/` |
+| Cases: dev 48, held-out 32, sealed 50, practice 60, probe 37, regression 4; runner, scorer, gate | `evals/` |
+| Generalisation sprint: one schema-constrained reading, then code acts (ADR-13) | `app/pipeline.py`, `docs/RESULTS.md` |
+| 5 runs per case on the frozen code `193cb88`: sealed 0.88, held-out 0.84, development 1.00 | `evals/results/sprint-*` |
+| Same sealed cases: previous design 0.78, keyword workflow 0.38, qwen2.5 3B 0.74 | `evals/results/before-unseen`, `baseline-unseen`, `sprint-unseen-qwen25` |
 | Red teaming (attack suite, Garak), threat model | `security/results/`, `docs/THREAT_MODEL.md` |
-| 320-session traffic run, alerts, drift, shadow, traces to cases | `monitoring/evidence/` |
-| 7 root-cause analyses, 12 decision records | `docs/rca/`, `docs/adr/` |
-| Reports, demo script, exam guide, rubric checklist | `docs/` |
+| Traffic run, alerts, drift, shadow, traces to cases | `monitoring/evidence/` |
+| 8 root-cause analyses, 13 decision records, demo script, exam guide, rubric checklist | `docs/` |
+
+The previous design's held-out result (0.54, `submit-heldout`) is kept unchanged. The judge pass, reviewer
+experiment and routing experiment were measured on the previous design.
 
 ## Remaining
-- [ ] Start the default Compose setup once (needs about 6 GB of downloads; waiting for permission)
 - [ ] **Needs people:** label the two judge sheets and compute kappa
 - [ ] **Needs people:** user tests with 5+ people, then fix the most common problem
-- [ ] **Needs the user:** confirm the GitHub Actions result; optionally set up the self-hosted runner
+- [ ] **Needs the user:** check the two GitHub Actions workflows; optionally set up the self-hosted runner
 - [ ] **Needs the user:** confirm the model licence and the manual false-alarm review
 
 ## Known limits
-- Held-out task success about 0.54; several scenario targets are missed (`docs/RESULTS.md`).
-- Small local model; the fixes written from one set of phrasings did not carry over to held-out.
+- Target 0.85: met on the sealed set (95% interval 0.78 to 0.96), narrowly missed on old held-out (0.84).
+- The sealed-set gain over the previous design (+0.10) has an interval that includes 0.
+- Sealed set: the S1 eligibility, S4 citation and S5 escalation targets are missed (`docs/RESULTS.md`).
+- Cases were written by AI agents; no real students have used the system.
+- The default Compose setup (model in a container) has not been started on this laptop (about 6 GB of
+  downloads); the `compose-smoke` workflow runs it on GitHub.
 
 ## Decisions since the plan
 - Ollama is called over REST with `httpx` (ADR-4). Policy corpus is 57 sections, not about 100.
 - Advising holds block waitlisting too; only advising holds auto-escalate (financial holds go to the Bursar).
 - `num_gpu` is a recorded setting; evaluations on this laptop use `LLM_NUM_GPU=99`.
-- Code runs skipped steps (ADR-11); the model server's prompt cache is capped (ADR-12).
+- The free tool loop was replaced as the default (ADR-13); it remains as `AGENT_MODE=single`.
+- The model server's prompt cache is capped (ADR-12).
