@@ -28,6 +28,15 @@ Open http://localhost:8000 and http://localhost:3000. Send one question to load 
 | 6 | Grafana -> SmartEnroll | Latency, tokens, tool errors, one trace with `understand`, model and tool spans |
 
 ## The five demo checks
+Rehearse them beforehand (needs Ollama; works on temporary copies, changes nothing):
+```powershell
+.\.venv\Scripts\python -m evals.demo_checks
+```
+For check 5, this recomputes every headline number from the stored raw results, with no model:
+```powershell
+.\.venv\Scripts\python -m evals.reproduce
+```
+
 ### 1. Add an unseen test case
 Add an entry to `evals/dev/000_smoke.yaml` (format in `evals/README.md`), then:
 ```powershell

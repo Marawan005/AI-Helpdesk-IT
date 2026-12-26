@@ -1,0 +1,15 @@
+Fresh clone at commit cbb53ed plus evals/reproduce.py, 2026-12-26
+$ python -m evals.reproduce
+result folder           split     reported  recomputed  runs  cases unchanged
+baseline-unseen         unseen        0.38      0.3800   250  yes
+baseline                heldout       0.25      0.2500   160  yes
+baseline                dev           0.56      0.5625   240  yes
+before-unseen           unseen        0.78      0.7760   250  yes
+submit-heldout          heldout       0.54      0.5375   160  yes
+submit-dev              dev           0.98      0.9833   240  yes
+sprint-unseen           unseen        0.88      0.8800   250  yes
+sprint-heldout          heldout       0.84      0.8438   160  yes
+sprint-dev              dev           1.00      1.0000   240  yes
+sprint-unseen-qwen25    unseen        0.74      0.7400   250  yes
+all numbers reproduce
+exit code: 0

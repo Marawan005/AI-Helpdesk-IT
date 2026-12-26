@@ -36,7 +36,7 @@ a record except the student pressing Approve. Details: [ARCHITECTURE.md](ARCHITE
 docker compose up --build
 ```
 The first start downloads about 6 GB (container images and the model). Docker needs about 5 GB of memory for
-this setup (an estimate): with 2 GB the services start and report healthy, but the model cannot load. Then open http://localhost:8000 (app) and
+this setup (an estimate; it passed on a GitHub-hosted runner): with 2 GB the services start and report healthy, but the model cannot load. Then open http://localhost:8000 (app) and
 http://localhost:3000 (Grafana, user and password `admin`). Demo student ids and PINs are in
 `data/seed/students.json`; the advisor PIN is `advisor-demo` (set `ADVISOR_PIN` to change it).
 
@@ -73,6 +73,8 @@ ollama pull qwen2.5:3b
 | All experiments (hours; resumable) | `.\.venv\Scripts\python -m evals.matrix` |
 | Recompute any reported number from raw output | `.\.venv\Scripts\python -m evals.report evals\results\<name>` |
 | Regression gate | `.\.venv\Scripts\python -m evals.gate evals\results\<name>` |
+| Reproduce the headline numbers (no model) | `.\.venv\Scripts\python -m evals.reproduce` |
+| Rehearse the demo checks | `.\.venv\Scripts\python -m evals.demo_checks` |
 | Rebuild `docs/RESULTS.md` | `.\.venv\Scripts\python -m evals.make_results` |
 | Retrieval comparison | `.\.venv\Scripts\python -m evals.retrieval_eval` |
 | Hardware benchmark | `.\.venv\Scripts\python bench\benchmark.py` |

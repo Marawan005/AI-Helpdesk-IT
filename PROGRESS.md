@@ -13,6 +13,7 @@ _Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 | Same sealed cases: previous design 0.78, keyword workflow 0.38, qwen2.5 3B 0.74 | `evals/results/before-unseen`, `baseline-unseen`, `sprint-unseen-qwen25` |
 | CI regression baseline re-measured on the current design (15 development cases x 5 runs: 1.00) | `evals/baseline.json` |
 | Container image rebuilt from the current code, healthy, answering with the real model | `docker-compose.yml` |
+| Demo checks rehearsed with the real model; headline numbers recomputed from a fresh clone | `docs/evidence/`, `evals/demo_checks.py`, `evals/reproduce.py` |
 | Red teaming (attack suite, Garak), threat model | `security/results/`, `docs/THREAT_MODEL.md` |
 | Traffic run, alerts, drift, shadow, traces to cases, on both designs | `monitoring/evidence/sprint/`, `monitoring/evidence/` |
 | After the freeze: account claims removed from policy answers (changes none of 1,565 recorded answers); traces name the live prompt | `app/grounding.py`, `app/agent.py` |
@@ -24,8 +25,9 @@ experiment and routing experiment were measured on the previous design.
 ## Remaining
 - [ ] **Needs people:** label the two judge sheets and compute kappa
 - [ ] **Needs people:** user tests with 5+ people, then fix the most common problem
-- [ ] **Needs the user:** confirm `model-gate` and `compose-smoke` results on GitHub, and run the gate once with
-  `inject_regression` to show it fails (`docs/YOUR_ACTIONS.md`)
+- [x] `compose-smoke` passed on GitHub for `8dc90df` (reported from the Actions page)
+- [ ] **Needs the user:** `model-gate` result for `8dc90df`; then run it once with `inject_regression` to show it
+  fails; save both artifacts in `docs/evidence/ci/`
 - [ ] **Needs the user:** confirm the model licence and the manual false-alarm review
 
 ## Known limits

@@ -12,8 +12,10 @@ The left-hand list has **two** workflows; check both for the latest commit.
 - **compose-smoke**: starts the default `docker compose up`, model in a container, on a clean machine and asks two
   real questions. It takes up to 45 minutes.
 
+`compose-smoke` has passed once, for `8dc90df`; the `model-gate` result was still open when this was written.
+
 Each job saves its evidence as an artifact (`model-gate`, `compose-smoke`) at the bottom of the run page. Download
-both before submitting; GitHub deletes artifacts after 90 days. If a job is red, send the job summary or error text.
+both into `docs/evidence/ci/` before submitting; GitHub deletes artifacts after 90 days. If a job is red, send the job summary or error text.
 
 **Show that the gate blocks a regression:** Actions -> **ci** -> **Run workflow** -> tick `inject_regression`.
 `model-gate` must end red with a `REGRESSION:` line. Save a screenshot.
