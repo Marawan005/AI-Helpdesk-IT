@@ -1,0 +1,6 @@
+$ python -m evals.gate docs/evidence/gate/injected-regression
+REGRESSION: task_success 0.480 is below 0.950 (baseline 1.000)
+REGRESSION: tool_recall 0.429 is below 0.950 (baseline 1.000)
+REGRESSION: tool_precision 0.909 is below 0.950 (baseline 1.000)
+gate failed
+exit code: 1

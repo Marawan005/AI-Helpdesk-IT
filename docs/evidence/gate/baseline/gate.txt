@@ -1,0 +1,3 @@
+$ python -m evals.gate docs/evidence/gate/baseline
+gate passed (baseline vs ci-baseline-sprint)
+exit code: 0

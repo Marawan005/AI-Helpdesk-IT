@@ -112,6 +112,11 @@ detected; one intent per message; synthetic data and few test users; single inst
 "I don't have reliable information", and a failed policy search reported as "no policy". Four cases rebuilt from
 the failing sessions went from 0 of 12 runs to 12 of 12 (19 of 20 with 5 runs on the final code; RCA-6, RCA-7).
 
+**Q: How does CI stop a regression?** `model-gate` runs 15 cases 5 times with the real model and compares with
+`evals/baseline.json`; a drop of more than 0.05 in task success, recall, precision or parameter accuracy, or any
+unauthorised write or invented reference, fails the workflow. Cutting the output limit to 24 tokens dropped task
+success to 0.48 and the gate failed. A red run marks the commit; blocking a merge also needs a branch rule.
+
 **Q: Which alerts fired?** Tool errors, blocked inputs and intent drift during the scripted traffic; forged
 approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/sprint/README.md`).
 

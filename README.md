@@ -35,7 +35,8 @@ a record except the student pressing Approve. Details: [ARCHITECTURE.md](ARCHITE
 ```powershell
 docker compose up --build
 ```
-The first start downloads the model (2.5 GB). Then open http://localhost:8000 (app) and
+The first start downloads about 6 GB (container images and the model). Docker needs about 5 GB of memory for
+this setup (an estimate): with 2 GB the services start and report healthy, but the model cannot load. Then open http://localhost:8000 (app) and
 http://localhost:3000 (Grafana, user and password `admin`). Demo student ids and PINs are in
 `data/seed/students.json`; the advisor PIN is `advisor-demo` (set `ADVISOR_PIN` to change it).
 

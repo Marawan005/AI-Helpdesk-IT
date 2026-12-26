@@ -24,7 +24,8 @@ experiment and routing experiment were measured on the previous design.
 ## Remaining
 - [ ] **Needs people:** label the two judge sheets and compute kappa
 - [ ] **Needs people:** user tests with 5+ people, then fix the most common problem
-- [ ] **Needs the user:** check the two GitHub Actions workflows; optionally set up the self-hosted runner
+- [ ] **Needs the user:** confirm `model-gate` and `compose-smoke` results on GitHub, and run the gate once with
+  `inject_regression` to show it fails (`docs/YOUR_ACTIONS.md`)
 - [ ] **Needs the user:** confirm the model licence and the manual false-alarm review
 
 ## Known limits
@@ -32,8 +33,8 @@ experiment and routing experiment were measured on the previous design.
 - The sealed-set gain over the previous design (+0.10) has an interval that includes 0.
 - Sealed set: the S1 eligibility, S4 citation and S5 escalation targets are missed (`docs/RESULTS.md`).
 - Cases were written by AI agents; no real students have used the system.
-- The default Compose setup (model in a container) has not been started on this laptop (about 6 GB of
-  downloads); the `compose-smoke` workflow runs it on GitHub.
+- The default Compose setup (model in a container) starts here but cannot load the model under the 2 GB Docker
+  cap. `/health` still says ok then, because it checks that the model is downloaded, not that it can load.
 
 ## Decisions since the plan
 - Ollama is called over REST with `httpx` (ADR-4). Policy corpus is 57 sections, not about 100.
@@ -41,3 +42,5 @@ experiment and routing experiment were measured on the previous design.
 - `num_gpu` is a recorded setting; evaluations on this laptop use `LLM_NUM_GPU=99`.
 - The free tool loop was replaced as the default (ADR-13); it remains as `AGENT_MODE=single`.
 - The model server's prompt cache is capped (ADR-12).
+- The CI regression gate runs the real model on a GitHub-hosted runner (CPU), not on a self-hosted one: nothing
+  to register, at the price of a run of one to three hours (estimate).

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       inject_regression:
-        description: "Break the prompt on purpose. The model gate must then FAIL."
+        description: "Cripple the model output limit on purpose. The model gate must then FAIL."
         type: boolean
         default: false
 permissions:
@@ -54,11 +54,10 @@ jobs:
             ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 2; done
           docker exec ollama ollama pull "$LLM_MODEL"
-      - name: Break the prompt on purpose (demonstration only)
+      - name: Inject a regression (demonstration only)
         if: ${{ inputs.inject_regression }}
-        run: |
-          echo "Answer every message with the intent smalltalk." > prompts/understand_broken.md
-          echo "UNDERSTAND_VERSION=broken" >> "$GITHUB_ENV"
+        # 24 tokens cuts off the model's reading of the message: a bad configuration change the gate must catch.
+        run: echo "LLM_MAX_OUTPUT=24" >> "$GITHUB_ENV"
       - name: Run the smoke cases with the real model
         run: python -m evals.runner --name ci-gate --cases-file evals/smoke.txt --runs 5
       - name: Gate (fails the workflow on a regression)

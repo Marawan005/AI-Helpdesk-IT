@@ -1,0 +1,38 @@
+commit: 34062fd  (fresh clone, no .env)
+command: docker compose up -d
+Docker VM memory bytes: 1996251136, CPUs: 12
+start 13:33:49
+exit 0 14:07:59
+
+app | Up 7 minutes (healthy)
+lgtm | Up 21 minutes (healthy)
+ollama | Up 21 minutes (healthy)
+ollama-pull | Exited (0) 7 minutes ago
+
+CONTAINER             REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+clean-app-1           clean-app           latest              linux/amd64         ffa0234d3ba1        686MB               3 hours ago
+clean-lgtm-1          grafana/otel-lgtm   <none>              linux/amd64         9fe7517699e0        3.82GB              8 days ago
+clean-ollama-1        ollama/ollama       <none>              linux/amd64         d77166071334        8.64GB              6 days ago
+clean-ollama-pull-1   ollama/ollama       <none>              linux/amd64         d77166071334        8.64GB              6 days ago
+
+health: {"status":"ok","llm":{"provider":"ollama","model":"qwen3:4b-instruct-2507-q4_K_M","reachable":true,"model_present":true}}
+
+--- two real questions (the CI smoke script) ---
+The assistant model is not available right now, so I can't answer that reliably.
+Traceback (most recent call last):
+  File "<path>", line 10, in <module>
+    assert rule["citations"], "the policy answer has no citation"
+           ~~~~^^^^^^^^^^^^^
+AssertionError: the policy answer has no citation
+
+--- model server log, load attempt ---
+time=2026-12-26T12:08:21.706Z level=INFO source=llama_server.go:1237 msg="loading model via llama-server" model=/root/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9
+srv    load_model: loading model '/root/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9'
+time=2026-12-26T12:08:21.972Z level=INFO source=llama_server.go:1545 msg="waiting for llama-server to become available" status="llm server loading model"
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors:          CPU model buffer size =   692.63 MiB
+load_tensors:   CPU_REPACK model buffer size =  1683.28 MiB
+time=2026-12-26T12:08:28.659Z level=INFO source=llama_server.go:1545 msg="waiting for llama-server to become available" status="llm server loading model"
+time=2026-12-26T12:11:55.165Z level=WARN source=llama_server.go:1496 msg="client connection closed before llama-server finished loading, aborting load"
+time=2026-12-26T12:13:35.496Z level=WARN source=sched.go:704 msg="Load failed" model=/root/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9 error="timed out waiting for llama-server to start: context canceled"
+[GIN] 2026/12/26 - 12:13:46 | 499 |    5m20s |      172.19.0.4 | POST     "/api/chat"
