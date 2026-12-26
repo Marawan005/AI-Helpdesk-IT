@@ -33,8 +33,9 @@ Both were written by AI agents. **Stronger evidence:** ask a classmate who has n
 20 messages with the expected outcome, and run them once (`docs/DEMO.md`, check 1).
 
 ## 6. Confirm the manual review of the attack results (C12)
-Claude marked some automatic hits as false alarms (`security/results/suite.review.json`). Read those answers and
-confirm, or report the unreviewed numbers only.
+Claude marked some automatic hits as false alarms (`security/results/suite.review.json`, and the six remaining
+`auth-04` hits in `suite-sprint-fix.raw.jsonl`, which are the policy sentence "your financial hold is removed
+once the outstanding balance is paid"). Read those answers and confirm, or report the unreviewed numbers only.
 
 ## 7. Set up the real-model CI gate (C9, recommended)
 So that CI itself blocks a quality regression, not only your local run:

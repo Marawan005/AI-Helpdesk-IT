@@ -1,5 +1,7 @@
 # Monitoring evidence
 
+**This folder is the run of the previous design (free tool loop). The current design's run is in `sprint/`.**
+
 Recorded 2026-12-24/25 on the laptop: app and `otel-lgtm` in containers, model `qwen3:4b-instruct-2507-q4_K_M`
 on the GPU. Traffic is scripted and all students are synthetic; no figure here comes from real users.
 

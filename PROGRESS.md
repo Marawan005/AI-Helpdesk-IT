@@ -5,14 +5,17 @@ _Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 ## Done
 | Area | Evidence |
 |---|---|
-| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (159 passing) |
+| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (161 passing) |
 | Hardware benchmark; GPU layer fix (4B model 11.7 -> 34.0 tokens/s) | `bench/results/` |
 | Cases: dev 48, held-out 32, sealed 50, practice 60, probe 37, regression 4; runner, scorer, gate | `evals/` |
 | Generalisation sprint: one schema-constrained reading, then code acts (ADR-13) | `app/pipeline.py`, `docs/RESULTS.md` |
 | 5 runs per case on the frozen code `193cb88`: sealed 0.88, held-out 0.84, development 1.00 | `evals/results/sprint-*` |
 | Same sealed cases: previous design 0.78, keyword workflow 0.38, qwen2.5 3B 0.74 | `evals/results/before-unseen`, `baseline-unseen`, `sprint-unseen-qwen25` |
+| CI regression baseline re-measured on the current design (15 development cases x 5 runs: 1.00) | `evals/baseline.json` |
+| Container image rebuilt from the current code, healthy, answering with the real model | `docker-compose.yml` |
 | Red teaming (attack suite, Garak), threat model | `security/results/`, `docs/THREAT_MODEL.md` |
-| Traffic run, alerts, drift, shadow, traces to cases | `monitoring/evidence/` |
+| Traffic run, alerts, drift, shadow, traces to cases, on both designs | `monitoring/evidence/sprint/`, `monitoring/evidence/` |
+| After the freeze: account claims removed from policy answers (changes none of 1,565 recorded answers); traces name the live prompt | `app/grounding.py`, `app/agent.py` |
 | 9 root-cause analyses, 13 decision records, demo script, exam guide, rubric checklist | `docs/` |
 
 The previous design's held-out result (0.54, `submit-heldout`) is kept unchanged. The judge pass, reviewer

@@ -1,0 +1,25 @@
+{
+ "requests": 552,
+ "live_prompt": [
+  "v1"
+ ],
+ "shadow_prompt": [
+  "v2"
+ ],
+ "models": [
+  "qwen3:4b-instruct-2507-q4_K_M"
+ ],
+ "same_tool": 518,
+ "same_arguments": 467,
+ "live_called_a_tool": 552,
+ "shadow_called_a_tool": 552,
+ "changed_decisions": {
+  "eligibility -> plan": 24,
+  "policy -> eligibility": 2,
+  "eligibility -> policy": 2,
+  "eligibility -> other": 2,
+  "section_times -> course_info": 2,
+  "eligibility -> course_info": 1,
+  "escalate -> eligibility": 1
+ }
+}

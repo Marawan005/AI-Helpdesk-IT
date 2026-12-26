@@ -113,11 +113,15 @@ detected; one intent per message; synthetic data and few test users; single inst
 the failing sessions went from 0 of 12 runs to 12 of 12 (19 of 20 with 5 runs on the final code; RCA-6, RCA-7).
 
 **Q: Which alerts fired?** Tool errors, blocked inputs and intent drift during the scripted traffic; forged
-approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/README.md`).
+approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/sprint/README.md`).
 
-**Q: What did the shadow run show?** 530 live requests: candidate prompt v3 chose the same first tool in 483.
-The first count was wrong (391) because calls made by code were counted as the model's; we recomputed it from
-the traces.
+**Q: What did the shadow run show?** Current design, 552 live requests: the candidate (the reading prompt without
+its intent examples) chose the same intent in 518, and the same intent, courses and sections in 467. Its main
+difference was one repeated, ambiguous message, so we did not adopt it. *Earlier design:* 530 requests, same
+first tool in 483; the first count was wrong (391) because calls made by code were counted as the model's.
+
+**Q: Why were there only 2 approvals in the last traffic run?** The database still held the 23 changes approved in
+the previous run and the simulator replays the same seeded sessions, so repeats were correctly refused.
 
 **Q: Why did the laptop run out of memory?** Two causes seen: a very large environment inside a synced folder, and
 the model server's prompt cache (8 GB by default). Both are now handled (ADR-12).
@@ -218,7 +222,7 @@ drift; shadow prompt; traces exported to candidate cases; redaction before expor
 **C11 Improvement.** Nine root-cause analyses, three prompt versions, shadow and offline comparison.
 *Best story:* RCA-6, monitoring found a failure the test cases had missed.
 
-**C12 Security.** MAESTRO; attack suite and Garak with guards off and on. *Say clearly:* filters reduce what the
+**C12 Security.** MAESTRO; attack suite (current design: 9/72 guards off, 6/72 on) and Garak (4/77 off, 1/77 on). *Say clearly:* filters reduce what the
 model says; the structure (no commit tool, identity from the login) limits what can happen.
 *Ask yourself:* what did our own changes break? The code shortcut acted on quoted instructions (previous design),
 and a policy answer told a student their hold was lifted (current design, RCA-9). The attack suite found both.

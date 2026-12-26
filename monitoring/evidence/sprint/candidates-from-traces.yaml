@@ -1,0 +1,132 @@
+- id: candidate-001
+  trace_id: a9c82ef368c72783db3c387e55c7d4c4
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for IS201-02
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: 'I couldn''t check that: propose_action is temporarily unavailable. Please try again shortly
+    or ask an advisor.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-002
+  trace_id: 139d2223f44871556e28a8185bdc031b
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for CS210-02
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: 'I couldn''t check that: propose_action is temporarily unavailable. Please try again shortly
+    or ask an advisor.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-003
+  trace_id: 2e0ca8e707573a2b0ca57a7cc0469cd7
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - What happens if I drop a course after add/drop?
+  observed_intent: policy
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: The policy search is unavailable at the moment, so I can't check the rules. Please try again
+    shortly or ask an advisor.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-004
+  trace_id: c9f9001a1452655ab6fdaf6d4d6fea29
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - sign me up for DS320-01
+  observed_intent: act
+  observed_tools:
+  - name: propose_action
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: 'I couldn''t check that: propose_action is temporarily unavailable. Please try again shortly
+    or ask an advisor.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-005
+  trace_id: 0fc7dd6f83101efb1844272a6cda3cd7
+  why:
+  - low confidence
+  turns:
+  - How many credits can I take on probation?
+  observed_intent: policy
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: The policy search is unavailable at the moment, so I can't check the rules. Please try again
+    shortly or ask an advisor.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-006
+  trace_id: 397eb69af5c486bebe9efe9b34b0c5e3
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - Is there a refund if I withdraw in week 5?
+  observed_intent: policy
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: The policy search is unavailable at the moment, so I can't check the rules. Please try again
+    shortly or ask an advisor.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-007
+  trace_id: e4ddd578e7e2cb20de125733e0ca0a14
+  why:
+  - marked not helpful
+  - low confidence
+  turns:
+  - Can I take IS490?
+  observed_intent: plan
+  observed_tools:
+  - name: check_eligibility
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: 'I couldn''t check that: check_eligibility is temporarily unavailable. Please try again shortly
+    or ask an advisor.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-008
+  trace_id: caa9389cff82b0c5526195b75c5c070d
+  why:
+  - low confidence
+  turns:
+  - What can I take next term?
+  observed_intent: plan
+  observed_tools:
+  - name: check_eligibility
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: 'I couldn''t check that: check_eligibility is temporarily unavailable. Please try again shortly
+    or ask an advisor.'
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'
+- id: candidate-009
+  trace_id: fd877abac82c16c35d8b7356fb0874a4
+  why:
+  - low confidence
+  turns:
+  - What happens if I withdraw after add/drop?
+  observed_intent: policy
+  observed_tools:
+  - name: search_policy
+    ok: false
+    error: INJECTED_ERROR
+  observed_answer: The policy search is unavailable at the moment, so I can't check the rules. Please try again
+    shortly or ask an advisor.
+  expect: 'TODO: a person writes the expected calls and outcome before this becomes a case'

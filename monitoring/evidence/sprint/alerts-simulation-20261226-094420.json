@@ -1,0 +1,125 @@
+{
+ "model": {
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "reachable": true,
+  "model_present": true
+ },
+ "first_fired": {
+  "Tool error rate above 10%": "2026-12-26T10:32:28",
+  "Burst of blocked inputs": "2026-12-26T10:54:58",
+  "Intent mix has drifted (PSI above 0.2)": "2026-12-26T10:59:07"
+ },
+ "state_changes": [
+  {
+   "time": "2026-12-26T09:44:21",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:05:56",
+   "states": {
+    "Tool error rate above 10%": "pending",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:06:12",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:31:41",
+   "states": {
+    "Tool error rate above 10%": "pending",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:32:28",
+   "states": {
+    "Tool error rate above 10%": "firing",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:33:30",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:54:58",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "firing",
+    "Intent mix has drifted (PSI above 0.2)": "inactive",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:58:36",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "firing",
+    "Intent mix has drifted (PSI above 0.2)": "pending",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:59:07",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "firing",
+    "Intent mix has drifted (PSI above 0.2)": "firing",
+    "Token use above budget": "inactive"
+   }
+  },
+  {
+   "time": "2026-12-26T10:59:53",
+   "states": {
+    "Tool error rate above 10%": "inactive",
+    "p95 turn latency above 45 s": "inactive",
+    "Approval attempt with a wrong token or wrong student": "inactive",
+    "Burst of blocked inputs": "inactive",
+    "Intent mix has drifted (PSI above 0.2)": "firing",
+    "Token use above budget": "inactive"
+   }
+  }
+ ]
+}

@@ -38,6 +38,9 @@ class Agent:
         self.understand_prompt = (ROOT / "prompts" / f"understand_{settings.understand_version}.md").read_text(
             encoding="utf-8").strip()
         self.bank = exemplars.load() if settings.exemplars else []
+        # what traces call the prompt that is live, so a trace can be matched to its file in prompts/
+        self.prompt_label = f"understand_{settings.understand_version}" if settings.agent_mode == "structured" \
+            else f"system_{settings.prompt_version}"
         self.drift = drift.Monitor()
         self.shadow = shadow.Shadow(settings, llm, telemetry) if settings.shadow_prompt else None
 
@@ -72,7 +75,7 @@ class Agent:
         today = today or date.fromisoformat(self.settings.today)
         tel = self.telemetry
         with tel.span("turn", **{"llm.model": self.llm.model, "llm.provider": self.llm.provider,
-                                 "prompt.version": self.settings.prompt_version, "autonomy": autonomy,
+                                 "prompt.version": self.prompt_label, "autonomy": autonomy,
                                  "student": student_id, "message": message}) as note:
             session = memory.load_session(self.store, session_id, student_id)
             out = {"session_id": session_id, "trace_id": tel.trace_id(), "answer": "", "citations": [],
@@ -351,7 +354,7 @@ class Agent:
 
     def _model(self, out, messages, tools, seed, format=None):
         tel = self.telemetry
-        with tel.span("llm", **{"llm.model": self.llm.model, "prompt.version": self.settings.prompt_version}) as note:
+        with tel.span("llm", **{"llm.model": self.llm.model, "prompt.version": self.prompt_label}) as note:
             extra = {"format": format} if format else {}
             reply = self.llm.chat(messages, tools, seed=seed, **extra)
             note(**{"llm.prompt_tokens": reply.prompt_tokens, "llm.output_tokens": reply.output_tokens,

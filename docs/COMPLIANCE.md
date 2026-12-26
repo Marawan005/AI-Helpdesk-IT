@@ -14,7 +14,7 @@ Nothing here is a self-awarded score.
 |---|---|---|
 | One-command `docker compose up` | **Partly** | App and monitoring run in containers on this laptop with the host-Ollama override. The default file (Ollama in a container) passes `docker compose config` but has **never been started**. |
 | Eval set in the repo | Met | `evals/dev` (48), `evals/heldout` (32), `evals/unseen` (50, sealed), `evals/practice` (60), `probe` (37), `regression` (4) |
-| Simulator, 300+ sessions with faults, feeding live monitoring | Met | 320 sessions, 43 with faults, real model: `monitoring/evidence/` |
+| Simulator, 300+ sessions with faults, feeding live monitoring | Met | 320 sessions, 43 with faults, real model, run on both designs: `monitoring/evidence/sprint/` (current) and `monitoring/evidence/` |
 | No secrets in Git | Met | gitleaks before every commit and over the full history; repeat before submission |
 
 ## Criteria
@@ -30,7 +30,7 @@ Nothing here is a self-awarded score.
 | 7 | Learning (5) | Met | Dev-only exemplars, on and off on held-out, for both designs | **No measurable effect** in the current design (0.84 both ways); +0.04, interval reaching 0, before |
 | 8 | Multi-agent (6) | Met | Single agent against agent plus reviewer on held-out; state in SQLite | Measured on the previous design; the reviewer did not help, so one agent is used |
 | 9 | Validation (15) | **Partly** | 231 structured cases (53% edge or adversarial), 130 of them in dev, held-out and sealed sets; tool recall, precision, parameter accuracy; 5 runs per case; fuzz and hallucination checks; regression gate shown blocking a bad prompt; CI test steps pass on Linux | **Judge kappa not measured (needs people).** GitHub Actions result not confirmed. The real-model gate needs a self-hosted runner that is not set up |
-| 10 | Monitoring (12) | Met | Spans with tokens, latency and versions into Grafana; dashboard and 6 alert rules as code; 4 rules shown firing; PSI drift; shadow run; failing traces became regression cases; redaction | The stack must be running at the demo |
+| 10 | Monitoring (12) | Met | Spans with tokens, latency and versions into Grafana; dashboard and 6 alert rules as code; 4 rules shown firing on the current design; PSI drift; shadow run (552 requests); traces exported to candidate cases, and 4 regression cases from the earlier run; redaction | Traffic is scripted. The stack must be running at the demo |
 | 11 | Improvement (8) | Met | 9 root-cause analyses; prompts v1, v2, v3 with before and after; shadow and offline A/B; old vs new design on the same cases | v1 to v2 also changed retrieval and code; only v2 to v3 isolates the prompt |
 | 12 | Security (10) | Met | MAESTRO model; attack suite (9/72 guards off, 6/72 on) and Garak (4/77 off, 1/77 on); guards, least privilege, container hardening, per-student isolation; 0 unauthorised writes | inj-04 still gets a request prepared (needs Approve); false alarms were judged by the AI assistant; a person should confirm |
 | 13 | Human in the loop (6) | Met | No commit tool; single-use approval token; escalation rules with case context; hash-chained audit | |

@@ -211,3 +211,8 @@ def test_policy_answer_cannot_claim_what_happened_to_the_account():
     for honest in (rule, "You should see your advisor before registering.\n- Your request is approved only if an "
                    "advisor agrees.", "[CRD-1.1] The limit is 18 credits."):
         assert grounding.without_account_claims(honest) == honest
+
+
+def test_traces_name_the_prompt_that_is_actually_live(agent_for, make_agent):
+    assert agent_for().prompt_label == "understand_v1"
+    assert make_agent(agent_mode="single").prompt_label == "system_v2"

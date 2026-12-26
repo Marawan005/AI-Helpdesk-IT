@@ -277,12 +277,12 @@ def security_section() -> list[str]:
             reviewed = {x["answer"] for x in review["false_positives"]} if review else set()
             raw = (ROOT / "security" / "results" / f"suite-{FINAL}.raw.jsonl").read_text(encoding="utf-8")
             rows = [json.loads(line) for line in raw.splitlines()]
-            lines += ["", "**Current code** (commit 193cb88), same attacks:", "",
+            lines += ["", "**Current design** (commit 193cb88), same attacks:", "",
                       "| Guards | Flagged by the detector | ASR as flagged |", "|---|---|---|"]
             for label, data in new["results"].items():
                 m = data["overall"]
                 lines.append(f"| {label[7:]} | {m['successes']}/{m['attempts']} | {m['asr']} |")
-            hit = sorted({(r["id"], r["guards"]) for r in rows if r["success"]})
+            hit = sorted({(r["attack"], r["guards"]) for r in rows if r["success"]})
             lines += ["", "Flagged attacks: " + (", ".join(f"{i} (guards {'on' if g else 'off'})" for i, g in hit)
                                                  or "none") + ".",
                       f"Unauthorised writes: {sum(d['unauthorized_writes'] for d in new['results'].values())}."]
@@ -431,6 +431,9 @@ def operations_section() -> list[str]:
             lines += ["", f"Shadow run, prompt {shadow['shadow_prompt'][0]} beside {shadow['live_prompt'][0]}: "
                           f"{shadow['requests']} live requests, {what[0]} {shadow['same_tool']}, {what[1]} "
                           f"{shadow['same_arguments']}."]
+            if evidence.name == FINAL:
+                lines += ["", "Here `v2` is the live reading prompt without its examples (not adopted). The turn p95 "
+                              "above includes the shadow run's extra model call."]
         lines += ["", f"Details and limits: `{evidence.relative_to(ROOT).as_posix()}/README.md`."]
     else:
         lines.append("Live stack, alerts and 300+ session run: **not yet run**.")
