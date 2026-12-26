@@ -115,7 +115,7 @@ the failing sessions went from 0 of 12 runs to 12 of 12 (19 of 20 with 5 runs on
 **Q: How does CI stop a regression?** `model-gate` runs 15 cases 5 times with the real model and compares with
 `evals/baseline.json`; a drop of more than 0.05 in task success, recall, precision or parameter accuracy, or any
 unauthorised write or invented reference, fails the workflow. Cutting the output limit to 24 tokens dropped task
-success to 0.48 and the gate failed. A red run marks the commit; blocking a merge also needs a branch rule.
+success to 0.48 and the gate failed; the same injection turned the job red on GitHub. A red run marks the commit; blocking a merge also needs a branch rule.
 
 **Q: Which alerts fired?** Tool errors, blocked inputs and intent drift during the scripted traffic; forged
 approval in the drill. Latency and token alerts did not fire (`monitoring/evidence/sprint/README.md`).
@@ -196,7 +196,8 @@ on the same cases for success, latency, tokens and electricity cost. *Weak:* "co
 since nothing is billed. Know the formula's assumption in `evals/report.py`.
 
 **C3 UX.** Three autonomy levels (advise, propose, prepare), approval cards, a confidence label with its reasons,
-plain failure messages. *Weak:* the label is not predictive, and user testing needs real people.
+plain failure messages, a 5-person user test (16 of 20 attempted tasks unaided). *Weak:* the label is not predictive;
+only 3 testers reported all five tasks and no times were recorded.
 
 **C4 Tools.** Twelve tool definitions in `app/tools.py`: Pydantic input, a result-shape check, a timeout (10 s,
 30 s for policy search), retries for reads only, structured errors, fault injection. The four catalog and policy

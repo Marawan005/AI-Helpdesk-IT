@@ -1,1 +1,26 @@
 participant,date,task,completed,seconds,problem,q1,q2,q3,q4,q5,comments
+P1,2026-12-26,1,yes,,,4,5,4,5,5,"no comments; task results revised after first report (first: yes, no, yes, with help, no)"
+P1,2026-12-26,2,with help,,,,,,,,
+P1,2026-12-26,3,with help,,,,,,,,
+P1,2026-12-26,4,yes,,,,,,,,
+P1,2026-12-26,5,yes,,,,,,,,
+P2,2026-12-26,1,yes,,,5,5,5,5,5,
+P2,2026-12-26,2,yes,,,,,,,,
+P2,2026-12-26,3,yes,,,,,,,,
+P2,2026-12-26,4,yes,,,,,,,,
+P2,2026-12-26,5,yes,,,,,,,,
+P3,2026-12-26,1,yes,,,5,5,5,5,5,
+P3,2026-12-26,2,yes,,,,,,,,
+P3,2026-12-26,3,yes,,,,,,,,
+P3,2026-12-26,4,yes,,,,,,,,
+P3,2026-12-26,5,yes,,,,,,,,
+P4,2026-12-26,1,no,,"Asked which days have no courses; got a record summary without any days",,,,,,"reported a rating of 1, statement not specified"
+P4,2026-12-26,2,not tried,,,,,,,,
+P4,2026-12-26,3,not tried,,,,,,,,
+P4,2026-12-26,4,not tried,,,,,,,,
+P4,2026-12-26,5,not tried,,,,,,,,
+P5,2026-12-26,1,yes,,,5,5,4,3,,"asked whether to take required courses first; got a schedule that did not say which courses were required. Tested after the record-answer fix"
+P5,2026-12-26,2,yes,,,,,,,,
+P5,2026-12-26,3,yes,,,,,,,,
+P5,2026-12-26,4,no,,,,,,,,
+P5,2026-12-26,5,,,,,,,,,

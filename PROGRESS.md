@@ -5,7 +5,7 @@ _Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 ## Done
 | Area | Evidence |
 |---|---|
-| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (161 passing) |
+| Data, rules, planner, agent, MCP server, approval gate, audit, memory, guards, API, web UI | `tests/` (164 passing) |
 | Hardware benchmark; GPU layer fix (4B model 11.7 -> 34.0 tokens/s) | `bench/results/` |
 | Cases: dev 48, held-out 32, sealed 50, practice 60, probe 37, regression 4; runner, scorer, gate | `evals/` |
 | Generalisation sprint: one schema-constrained reading, then code acts (ADR-13) | `app/pipeline.py`, `docs/RESULTS.md` |
@@ -18,24 +18,30 @@ _Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 | Traffic run, alerts, drift, shadow, traces to cases, on both designs | `monitoring/evidence/sprint/`, `monitoring/evidence/` |
 | After the freeze: account claims removed from policy answers (changes none of 1,565 recorded answers); traces name the live prompt | `app/grounding.py`, `app/agent.py` |
 | 9 root-cause analyses, 13 decision records, demo script, exam guide, rubric checklist | `docs/` |
+| User test, 2026-12-26: 5 people, remote; 3 reported all five tasks; times not recorded | `docs/user_testing/` |
+| After the user test (uncommitted): record answer shows meeting days, plan answer labels required/elective; 48 development cases x 1 run: 1.00 | `app/compose.py`, `evals/results/usertest-fix` |
 
 The previous design's held-out result (0.54, `submit-heldout`) is kept unchanged. The judge pass, reviewer
 experiment and routing experiment were measured on the previous design.
 
 ## Remaining
 - [ ] **Needs people:** label the two judge sheets and compute kappa
-- [ ] **Needs people:** user tests with 5+ people, then fix the most common problem
+- [x] User tests with 5 people (partial for two of them, see `docs/user_testing/SUMMARY.md`); two answers fixed
+- [ ] **Needs the user:** commit the post-test changes and check CI on them (not run yet)
 - [x] `compose-smoke` passed on GitHub for `8dc90df` (reported from the Actions page)
 - [x] `model-gate` passed on GitHub for `8dc90df` (reported from the Actions page)
-- [ ] **Needs the user:** run `ci` once with `inject_regression` to show the gate fails there; save the artifacts in
-  `docs/evidence/ci/`
+- [x] `model-gate` went red with `inject_regression` on GitHub (reported from the Actions page)
+- [ ] **Needs the user:** save the `compose-smoke` artifact and both `model-gate` artifacts in `docs/evidence/ci/`
 - [ ] **Needs the user:** confirm the model licence and the manual false-alarm review
 
 ## Known limits
 - Target 0.85: met on the sealed set (95% interval 0.78 to 0.96), narrowly missed on old held-out (0.84).
 - The sealed-set gain over the previous design (+0.10) has an interval that includes 0.
 - Sealed set: the S1 eligibility, S4 citation and S5 escalation targets are missed (`docs/RESULTS.md`).
-- Cases were written by AI agents; no real students have used the system.
+- Cases were written by AI agents; the user-test participants were not recorded as students or not.
+- Some rephrasings are misread, e.g. "which days am I free next term?" gets "Which course would you like the times for?".
+- A plan request phrased as advice ("should I take required courses first") gets a plan, not a yes or no.
+- The sealed and held-out numbers were measured before the post-test changes.
 - The default Compose setup (model in a container) starts here but cannot load the model under the 2 GB Docker
   cap. `/health` still says ok then, because it checks that the model is downloaded, not that it can load.
 
