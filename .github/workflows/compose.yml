@@ -1,10 +1,9 @@
 # Proves the default "docker compose up" works on a clean machine, with the model running in a container.
-# Slow (about 3.5 GB of images and a 2.5 GB model, on a CPU), so it runs on request or when packaging changes.
+# Slow (about 3.5 GB of images and a 2.5 GB model, on a CPU). It is a workflow of its own, listed beside "ci".
 name: compose-smoke
 on:
-  workflow_dispatch:
   push:
-    paths: [docker-compose.yml, Dockerfile, "requirements*.txt", .github/workflows/compose.yml]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -43,6 +42,16 @@ jobs:
           print(request["answer"])
           assert len(request["proposals"]) == 1, "no request waiting for approval"
           EOF
-      - name: Show logs
+      - name: Collect the evidence
         if: always()
-        run: docker compose logs --tail 60 app
+        run: |
+          mkdir evidence
+          docker compose ps -a > evidence/ps.txt
+          docker compose images > evidence/images.txt
+          curl -s http://127.0.0.1:8000/health > evidence/health.json || true
+          docker compose logs --no-color --tail 300 > evidence/logs.txt
+          docker compose logs --tail 60 app
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: compose-smoke, path: evidence}

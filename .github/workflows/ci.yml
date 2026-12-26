@@ -1,5 +1,13 @@
 name: ci
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      inject_regression:
+        description: "Break the prompt on purpose. The model gate must then FAIL."
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -22,17 +30,54 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   model-gate:
-    # Real-model regression gate. Needs a self-hosted runner with Ollama (the development laptop),
-    # so it is enabled only in a private repository by setting the variable REAL_MODEL_GATE=1.
-    if: vars.REAL_MODEL_GATE == '1'
+    # Regression gate with the REAL model: 15 development cases x 5 runs, compared with evals/baseline.json.
+    # Runs on a GitHub-hosted runner without a GPU, so it is slow (expect one to three hours).
     needs: test
-    runs-on: [self-hosted, smartenroll]
-    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    concurrency:
+      group: model-gate-${{ github.ref }}
+      cancel-in-progress: true
     env:
-      LLM_NUM_GPU: "99"   # the 4B model is 3x slower when Ollama keeps some layers on the CPU
+      LLM_MODEL: qwen3:4b-instruct-2507-q4_K_M
+      LLM_TIMEOUT: "900"
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
     steps:
       - uses: actions/checkout@v4
-      - run: python -m venv .venv
-      - run: .venv/Scripts/pip install -r requirements-dev.txt
-      - run: .venv/Scripts/python -m evals.runner --name ci-${{ github.run_id }} --cases-file evals/smoke.txt --runs 5
-      - run: .venv/Scripts/python -m evals.gate evals/results/ci-${{ github.run_id }} --baseline evals/baseline.json
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - name: Start the pinned model server and pull the model
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 \
+            -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 -e LLAMA_ARG_CACHE_RAM=512 \
+            ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 2; done
+          docker exec ollama ollama pull "$LLM_MODEL"
+      - name: Break the prompt on purpose (demonstration only)
+        if: ${{ inputs.inject_regression }}
+        run: |
+          echo "Answer every message with the intent smalltalk." > prompts/understand_broken.md
+          echo "UNDERSTAND_VERSION=broken" >> "$GITHUB_ENV"
+      - name: Run the smoke cases with the real model
+        run: python -m evals.runner --name ci-gate --cases-file evals/smoke.txt --runs 5
+      - name: Gate (fails the workflow on a regression)
+        shell: bash
+        run: |
+          python -m evals.gate evals/results/ci-gate --baseline evals/baseline.json | tee gate.txt
+      - name: Show what failed
+        if: always()
+        shell: bash
+        run: |
+          { echo '```'; cat gate.txt 2>/dev/null || echo "the gate did not run"
+            python -m evals.errors evals/results/ci-gate --cases || true
+            echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-gate
+          path: |
+            gate.txt
+            evals/results/ci-gate/raw.jsonl
+            evals/results/ci-gate/manifest.json

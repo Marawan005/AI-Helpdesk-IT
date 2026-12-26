@@ -6,10 +6,20 @@ Docker, gitleaks and the GitHub repository are set up. What is left:
 
 ## 1. Check the CI results on GitHub (C9, and the one-command must-have)
 Open https://github.com/Marawan005/AI-Helpdesk-IT/actions. Claude cannot: the repository is private.
-- **ci** must be green (tests, dataset rules, secret scan).
-- **compose-smoke** starts the default `docker compose up` with the model in a container on a clean machine and
-  asks two real questions. It takes up to 45 minutes. It was never run on this laptop, so this is the only check
-  of the default setup. If either is red, send the error text.
+The left-hand list has **two** workflows; check both for the latest commit.
+- **ci**: `test`, `secrets` and `model-gate` must be green. `model-gate` runs the real model on the hosted runner's
+  CPU, so allow one to three hours.
+- **compose-smoke**: starts the default `docker compose up`, model in a container, on a clean machine and asks two
+  real questions. It takes up to 45 minutes.
+
+Each job saves its evidence as an artifact (`model-gate`, `compose-smoke`) at the bottom of the run page. Download
+both before submitting; GitHub deletes artifacts after 90 days. If a job is red, send the job summary or error text.
+
+**Show that the gate blocks a regression:** Actions -> **ci** -> **Run workflow** -> tick `inject_regression`.
+`model-gate` must end red with a `REGRESSION:` line. Save a screenshot.
+
+A private repository has 2000 free Actions minutes a month and these runs use a few hundred. For commits that only
+change documents, put `[skip ci]` in the commit message.
 
 ## 2. Five or more test users (C3)
 Follow `docs/user_testing/PROTOCOL.md`. About 15 minutes each. Record real answers only.
@@ -37,14 +47,10 @@ Claude marked some automatic hits as false alarms (`security/results/suite.revie
 `auth-04` hits in `suite-sprint-fix.raw.jsonl`, which are the policy sentence "your financial hold is removed
 once the outstanding balance is paid"). Read those answers and confirm, or report the unreviewed numbers only.
 
-## 7. Set up the real-model CI gate (C9, recommended)
-So that CI itself blocks a quality regression, not only your local run:
-1. On GitHub: repository **Settings -> Actions -> Runners -> New self-hosted runner**, choose Windows x64 and run
-   the commands it shows on this laptop. When asked for labels, add `smartenroll`.
-2. **Settings -> Secrets and variables -> Actions -> Variables**: add `REAL_MODEL_GATE` with value `1`.
-3. Push any commit, or use **Run workflow**. The `model-gate` job runs 15 cases 5 times (about 10 minutes).
-
-Keep the repository private while the runner is registered.
+## 7. Make a failing gate stop a merge (C9, optional)
+A red `model-gate` marks the commit as failed, but GitHub only refuses a merge if the branch is protected:
+repository **Settings -> Rules -> Rulesets**, require the checks `test`, `secrets` and `model-gate` on `main`.
+GitHub enforces rules on a private repository only with a paid plan (or if the repository is public).
 
 ## 8. Start the demo stack before the grader arrives (C10)
 A monitoring stack that is not running at the demo caps C10. Follow `docs/DEMO.md`.
