@@ -92,3 +92,5 @@ authority or for mandatory escalations) and no commit tool. Retrieved text can n
 **Rejected:** more patterns (did not generalise); a larger model (does not fit 4 GB of video memory).
 **Consequence:** fewer model calls; answers are plainer; a new kind of request needs a new intent. The old loop
 stays as `AGENT_MODE=single`, so earlier experiments can be rerun and the two designs compared.
+**Measured:** task success 0.88 against 0.78 on the sealed set and 0.84 against 0.54 on held-out (5 runs per case;
+`docs/RESULTS.md`). Median turn time rose from 3.7 s to 4.5 s; the 95th percentile fell from 10.9 s to 7.4 s.

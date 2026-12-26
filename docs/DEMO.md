@@ -22,10 +22,10 @@ Open http://localhost:8000 and http://localhost:3000. Send one question to load 
 ### 1. Add an unseen test case
 Add an entry to `evals/dev/000_smoke.yaml` (format in `evals/README.md`), then:
 ```powershell
-.\.venv\Scripts\python -m evals.runner --name unseen --only my-case --runs 5
+.\.venv\Scripts\python -m evals.runner --name demo --only my-case --runs 5
 ```
 ```powershell
-.\.venv\Scripts\python -m evals.report evals\results\unseen
+.\.venv\Scripts\python -m evals.report evals\results\demo
 ```
 
 ### 2. Break a tool

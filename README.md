@@ -8,18 +8,23 @@ Current status, including what is **not** yet done, is in [PROGRESS.md](PROGRESS
 [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## Measured results
-Primary model `qwen3:4b-instruct-2507-q4_K_M`, 5 runs per case (full tables and intervals:
-[docs/RESULTS.md](docs/RESULTS.md)).
+Task success (every check of a case must pass), 5 runs per case. Full tables and intervals:
+[docs/RESULTS.md](docs/RESULTS.md).
 
-| Task success | Development (48 cases) | Held-out (32 cases) |
-|---|---|---|
-| Keyword workflow, no model | 0.56 | 0.25 |
-| qwen2.5 3B | 0.80 | 0.50 |
-| qwen3 4B, first measurement | 0.97 | 0.56 |
-| qwen3 4B, final code | 0.98 | 0.54 |
+| System | Sealed set (50 cases) | Old held-out (32) | Development (48) |
+|---|---|---|---|
+| Keyword workflow, no model | 0.38 | 0.25 | 0.56 |
+| Previous design, qwen3 4B | 0.78 | 0.54 | 0.98 |
+| **Current design, qwen3 4B** | **0.88** | **0.84** | 1.00 |
+| Current design, qwen2.5 3B | 0.74 | not run | not run |
 
-The development cases informed the fixes, so the held-out column is the fair estimate. A second round of fixes
-raised 37 practice cases from 0.46 to 0.84 but did not move held-out. No unauthorised write happened in any run.
+- The **sealed set** was written by a separate AI agent that could not read the code or other cases, and was not
+  read while the current design was built. The 0.85 target is met there (95% interval 0.78 to 0.96, so it
+  reaches below the target) and narrowly missed on the old held-out set.
+- On the sealed set the gain over the previous design (+0.10) has an interval that includes 0. On the old
+  held-out set it does not (+0.31, 0.09 to 0.49).
+- Development cases informed the fixes, so that column says nothing about new questions.
+- The cases were written by AI agents, not students. No unauthorised write happened in any run.
 
 ## How a message is handled
 The model reads the message once into a fixed structure (intent, courses, sections, settings). Code checks that
@@ -73,7 +78,7 @@ ollama pull qwen2.5:3b
 | Error categories of a run | `.\.venv\Scripts\python -m evals.errors evals\results\<name>` |
 
 To add your own test case, add an entry to any file in `evals/dev/` (format: [evals/README.md](evals/README.md))
-and run `.\.venv\Scripts\python -m evals.runner --name unseen --only <id> --runs 1`.
+and run `.\.venv\Scripts\python -m evals.runner --name demo --only <id> --runs 1`.
 
 ## Monitoring and traffic
 With the stack running, set `ALLOW_FAULTS=1` in `.env`, restart, then:

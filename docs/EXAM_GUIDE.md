@@ -22,6 +22,7 @@ allowed, checks the answer against tool data, and only the student's button pres
 
 The earlier design, a free tool loop, still runs with `AGENT_MODE=single`. Be ready to say why it was replaced:
 0.98 on development but 0.54 held-out, because keyword routing and patterns fitted the development phrasing.
+The current design scores 0.84 on the same held-out cases.
 
 ## 3. Why each design choice
 | Question | Answer |
@@ -58,7 +59,8 @@ would otherwise silently cut the start of the prompt.
 after consent, with an expiry date; the student can see and delete them.
 
 **Dynamic exemplars (learning):** the most similar example from a development-only bank is added to the
-prompt. Not training: the model's weights never change. Measured with `EXEMPLARS=0` on held-out cases.
+prompt (in the current design: one line naming its intent). Not training: the model's weights never change.
+Measured with `EXEMPLARS=0` on held-out cases.
 
 **Tool metrics:** *recall* = expected calls that were made / expected calls. *Precision* = made calls that
 were expected or harmless / made calls. *Parameter accuracy* = correct parameters / parameters checked.
@@ -99,7 +101,8 @@ one composed answer and one repair. The earlier loop had limits on calls, repeat
 indexed. Approval is a deliberate step: `python -m app.retrieval approve`.
 
 **Q: Is the confidence the model's opinion?** No. It comes from observable signals: tool failures, fallback,
-repairs, no evidence. **It does not predict correctness:** on held-out, High answers passed 53% and Low 61%.
+repairs, no evidence. **It does not predict correctness:** on the sealed set High answers passed 86% and Medium
+100%, on held-out High 79% and Low 100%.
 It tells the student whether something visibly went wrong. A calibrated score would need labelled real traffic.
 
 **Q: What are the system's weaknesses?** Small local model; wrong sentences using real identifiers are not
@@ -127,36 +130,46 @@ only 66% of the 4B model on the GPU; forcing all layers (`num_gpu`) tripled its 
 ## 7. What we measured, and what to say about it
 Numbers: [RESULTS.md](RESULTS.md). Run settings: the `manifest.json` in each folder of `evals/results/`.
 
-**Q: How good is the agent?** About 0.55 task success on held-out cases (0.56 first measurement, 0.54 final code; intervals about 0.38 to 0.72) against 0.25 for
-a keyword workflow. On development cases it is 0.97, but those cases informed the fixes, so that figure shows
-what was fixed, not what generalises. Task success needs every check of a case to pass at once.
+**Q: How good is the agent?** 0.88 task success on the sealed set (50 cases, 5 runs; 95% interval 0.78 to 0.96)
+and 0.84 on the old held-out set (0.72 to 0.97). A keyword workflow scores 0.38 and 0.25. Task success needs every
+check of a case to pass at once. The target of 0.85 is met on the sealed set and narrowly missed on held-out.
 
-**Q: Why is the gap so large?** The fixes were written from development failures (patterns for requests and
-policy questions, prompt wording, exemplars), so they fit that phrasing. The held-out set is also harder:
-the keyword workflow drops from 0.56 to 0.25 on it.
+**Q: What happened in between?** The first design (a free tool loop with keyword routing and safety-net patterns)
+scored 0.98 on development and 0.54 held-out. Error analysis showed mostly missed intents and wrong tools. A first
+attempt, adding more patterns, raised practice scores (0.46 to 0.84) and left held-out flat: patterns fit the
+phrasing you looked at. The fix that carried over was structural (ADR-13): one schema-constrained reading of the
+message by the model, then code acts and states the facts.
 
-**Q: Did you try to close the gap?** Yes. A separate agent wrote 37 practice cases without seeing the held-out
-set; we fixed the failure classes they showed (course names to codes, skipped steps, missed escalations).
-Practice success rose from 0.46 to 0.84, held-out stayed flat (0.56 first, 0.54 with the final code). Lesson:
-fixing by patterns improves the phrasing you looked at. A larger model or an intent classifier is the next thing
-to try. We report both numbers instead of only the better one.
+**Q: How do you know you did not tune on the test?** The sealed cases were written by a separate agent that could
+not read the code, committed before the design was finished, and not opened by the builder. The old held-out case
+files were not read either, but their totals had been seen, so they are the weaker evidence. All cases, raw
+outputs and code versions are in the repository.
+
+**Q: Is the improvement real?** On old held-out, yes: +0.31, paired 95% interval 0.09 to 0.49. On the sealed set
+the gain is +0.10 with an interval of -0.01 to +0.22, which includes 0, so say "higher, not statistically clear".
+
+**Q: What still fails?** On the sealed set 30 of 250 runs: wrong parameters 10, missed intent 5, missed escalation
+5, policy retrieval 5, answer content 5 (`python -m evals.errors`). Missed escalation is the one to worry about.
+
+**Q: Why is the sealed set easier than held-out?** Different author and wording: the previous design scores 0.78
+on it and 0.54 on held-out. So compare systems within one set, never scores across sets.
 
 **Q: Then what can you trust?** The safety properties, which do not depend on the model: no tool can commit a
 change, so unauthorised writes were 0 in every run, including runs where the smaller model called tools it
 should not have.
 
-**Q: Which model, and why?** qwen3 4B: better on development cases (+0.17, interval 0.08 to 0.27). On held-out
-the +0.06 difference has an interval that includes 0, so we cannot claim it there. qwen2.5 3B answers about
-2.3 times faster.
+**Q: Which model, and why?** qwen3 4B: on the sealed set 0.88 against 0.74 for qwen2.5 3B (+0.14, interval 0.04
+to 0.25). qwen2.5 3B is faster (median 2.9 s a turn against 4.5 s).
 
-**Q: Why one agent and not two?** Adding a reviewer did not improve held-out success (0.54 against 0.56) and
-used 3.85 model calls per case against 2.69.
+**Q: Why one agent and not two?** Adding a reviewer (measured on the previous design) did not improve held-out
+success (0.54 against 0.56) and used 3.85 model calls per case against 2.69.
 
-**Q: Did the exemplars help?** 0.56 with and 0.52 without on held-out; the interval reaches 0, so it is not a
-clear effect. They were chosen from development cases only (`tests/test_leakage.py`).
+**Q: Did the exemplars help?** No measurable effect: held-out 0.84 with and without (previous design: 0.56 and
+0.52, interval reaching 0). They were chosen from development cases only (`tests/test_leakage.py`).
 
-**Q: What does tool routing save?** Grouped tools used 2056 tokens per case against 3616 with every tool, with
-no measured loss in success.
+**Q: What does tool routing save?** In the previous design, grouped tools used 2056 tokens per case against 3616
+with every tool, with no measured loss. The current design sends no tool list at all: 1667 tokens per case on the
+sealed set against 2401 for the previous design.
 
 **Q: What is a paired bootstrap?** Both settings run the same cases; resample the cases with replacement, take
 the mean per-case difference each time, and report the middle 95% of those means.
@@ -165,7 +178,8 @@ the mean per-case difference each time, and report the middle 95% of those means
 For each: what we built, where it is, and the weak point to admit before the examiner finds it.
 
 **C1 Use case.** Registration mixes free-text wishes with exact rules. Five scenarios with targets
-(`REQUIREMENTS.md` 6); a keyword workflow is the baseline (held-out 0.25). *Weak:* most targets are missed.
+(`REQUIREMENTS.md` 6); a keyword workflow is the baseline (sealed 0.38, held-out 0.25). *Weak:* some scenario targets are still missed
+(S1 eligibility on both sets; see the targets table).
 *Ask yourself:* why is the planner not an agent? Because plan search is exact and testable code.
 
 **C2 Design.** Deterministic steps around one constrained model reading; 13 decision records (`docs/adr`). Two models compared
@@ -187,12 +201,13 @@ few two-part cases handled by code. The earlier loop and its limits are kept for
 with IDs. Embeddings beat BM25 and hybrid on recall@3. *Weak:* unanswerable questions are often still matched.
 
 **C7 Learning.** The most similar development example is added to the prompt. No weights change.
-*Weak:* +0.04 on held-out with an interval that reaches 0.
+*Weak:* no measurable effect on held-out (0.84 with and without).
+*Say:* we measured before and after and report the null result.
 
 **C8 Multi-agent.** One agent; a reviewer role was added and measured: no gain, more calls. Shared state
 (sessions, cases, proposals, audit) is in SQLite. *Say:* a negative result is why there is one agent.
 
-**C9 Validation.** 80 cases, 57% edge or adversarial, held-out split, 5 runs, bootstrap intervals, fuzz tests,
+**C9 Validation.** 231 cases, 53% edge or adversarial, held-out and sealed splits, 5 runs, bootstrap intervals, fuzz tests,
 hallucination rate of drafts and of delivered answers, regression gate. *Weak:* kappa needs human labels.
 *Ask yourself:* why are "draft" and "delivered" hallucination rates different? The grounding check removes
 invented codes between the two.
@@ -214,7 +229,8 @@ with the case context. Audit entries are chained by hash. *Weak:* someone with d
 whole chain; anchoring the latest hash elsewhere would fix that.
 
 ## 9. Traps
-- Do not call 0.98 the accuracy of the system. It is the development figure. Held-out is 0.54.
+- Do not call 1.00 the accuracy of the system. It is the development figure. Sealed 0.88, held-out 0.84.
+- Do not say the sealed cases were written by students. An AI agent wrote them.
 - Do not say the guards "stop prompt injection". They stop the patterns we know.
 - Do not say a user study was done unless it was.
 - Numbers from different code versions are different experiments; RESULTS.md says which is which.
