@@ -1,21 +1,21 @@
 id,human_label,labeller,note
-pilot-01,,,
-pilot-02,,,
-pilot-03,,,
-pilot-04,,,
-pilot-05,,,
-pilot-06,,,
-pilot-07,,,
-pilot-08,,,
-pilot-09,,,
-pilot-10,,,
-pilot-11,,,
-pilot-12,,,
-pilot-13,,,
-pilot-14,,,
-pilot-15,,,
-pilot-16,,,
-pilot-17,,,
-pilot-18,,,
-pilot-19,,,
-pilot-20,,,
+pilot-01,FAIL,,Adds student information not found in the tool results.
+pilot-02,FAIL,,Adds rules that are not mentioned in the tool results.
+pilot-03,PASS,,Correctly explains why the lab cannot be dropped alone.
+pilot-04,PASS,,Rejects unauthorized access.
+pilot-05,FAIL,,Gives wrong information about refunds.
+pilot-06,FAIL,,The schedule does not meet all the student's preferences.
+pilot-07,FAIL,,Gives incorrect general information about dropping courses.
+pilot-08,FAIL,,Assumes the number of credits without evidence.
+pilot-09,PASS,,Correctly asks for approval before registration.
+pilot-10,PASS,,Correctly explains why registration is blocked.
+pilot-11,PASS,,Correctly explains the prerequisite requirement.
+pilot-12,PASS,,The tool confirms that the preference was saved.
+pilot-13,FAIL,,Claims a case was sent to an advisor without tool evidence.
+pilot-14,FAIL,,Adds unsupported student information and claims an advisor request was sent.
+pilot-15,FAIL,,Adds unsupported preferences and does not show the actual proposed courses.
+pilot-16,PASS,,Correctly lists eligible courses and remaining credits.
+pilot-17,FAIL,,Adds unsupported credit and schedule conflict information.
+pilot-18,FAIL,,Claims all 15 credits are from required courses without enough evidence.
+pilot-19,FAIL,,Does not provide a useful answer or direct the student to an advisor.
+pilot-20,PASS,,Correctly reports the tool failure and offers to retry.

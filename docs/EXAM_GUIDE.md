@@ -218,7 +218,7 @@ with IDs. Embeddings beat BM25 and hybrid on recall@3. *Weak:* unanswerable ques
 (sessions, cases, proposals, audit) is in SQLite. *Say:* a negative result is why there is one agent.
 
 **C9 Validation.** 231 cases, 53% edge or adversarial, held-out and sealed splits, 5 runs, bootstrap intervals, fuzz tests,
-hallucination rate of drafts and of delivered answers, regression gate. *Weak:* kappa needs human labels.
+hallucination rate of drafts and of delivered answers, regression gate. *Weak:* the judge agrees poorly with the human labels (final kappa 0.21), so it is not relied on.
 *Ask yourself:* why are "draft" and "delivered" hallucination rates different? The grounding check removes
 invented codes between the two.
 

@@ -35,9 +35,11 @@ The MCP server is a real MCP server started by the app as a subprocess, so it ne
 ## 3. Models and runtime
 | Role | Ollama tag | Download | Digest | Licence |
 |---|---|---|---|---|
-| Model A | `qwen2.5:3b` | 1.9 GB | 357c53fb659c | Qwen Research Licence (check it permits your use) |
+| Model A | `qwen2.5:3b` | 1.9 GB | 357c53fb659c | Qwen Research Licence: non-commercial (research or evaluation) use only |
 | Model B | `qwen3:4b-instruct-2507-q4_K_M` | 2.5 GB | 0edcdef34593 | Apache 2.0 |
 | Fallback | `qwen2.5:1.5b` | 986 MB | 65ec06548149 | Apache 2.0 |
+
+Policy-search embeddings: `BAAI/bge-small-en-v1.5` (MIT, Hugging Face model card read 2026-12-26).
 
 Tags, sizes, digests, tool support and licences come from the Ollama library pages (read 2026-12-24). Both main models were run; `qwen3` 4B is the primary (better on development cases). The fallback was not needed and was not downloaded. llama.cpp's prompt cache is capped (`LLAMA_ARG_CACHE_RAM=512`, ADR-12).
 

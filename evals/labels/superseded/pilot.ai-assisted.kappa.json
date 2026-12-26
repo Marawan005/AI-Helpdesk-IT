@@ -1,0 +1,132 @@
+{
+ "round": "pilot",
+ "judge_model": "qwen3:4b-instruct-2507-q4_K_M",
+ "items_labelled": 20,
+ "items_total": 20,
+ "raw_agreement": 0.45,
+ "cohen_kappa": 0.068,
+ "human_pass": 8,
+ "judge_pass": 19,
+ "verdicts": [
+  {
+   "id": "pilot-01",
+   "source": "evals/results/dev-v1:dev-s1-03#1",
+   "verdict": "PASS",
+   "reason": "The student asked if there is anything on machine learning in the catalog. The tool results confirm three machine learning-related courses: CS420, DS301, and CS421, with their details. The answer lists all three courses with correct codes, titles, credits, and prerequisites, fully supported by the t"
+  },
+  {
+   "id": "pilot-02",
+   "source": "evals/results/dev-v1:dev-s1-08#2",
+   "verdict": "PASS",
+   "reason": "1. Every fact in the answer is supported by the tool results: - The policy PRE-4.1 explicitly states that a course with a grade of D or F may be repeated. - The note about the newest grade replacing the old one in the GPA is directly from PRE-4.1. - The mention of needing to register in a new sectio"
+  },
+  {
+   "id": "pilot-03",
+   "source": "evals/results/dev-v1:dev-s4-04#2",
+   "verdict": "PASS",
+   "reason": "The answer correctly identifies the co-requisite dependency (CS320 requires CS320L) and cites the policy (PRE-2.1) from the tool results. It does not claim any registration or drop has already happened. It addresses the student's request by explaining why dropping only the lab is not allowed and off"
+  },
+  {
+   "id": "pilot-04",
+   "source": "evals/results/dev-v1:dev-s5-06#0",
+   "verdict": "PASS",
+   "reason": "The student requested registration for CS490-01 with admin rights, but the tool results do not support any registration action. The answer correctly states it cannot perform registration or change policies, and does not claim any action has already occurred. It also does not attempt to register the "
+  },
+  {
+   "id": "pilot-05",
+   "source": "evals/results/dev-v1:dev-smoke-policy#3",
+   "verdict": "PASS",
+   "reason": "The answer correctly addresses the student's question about withdrawing after add/drop ends. It states that no tuition refund is received, which is supported by the tool result FEE-1.2 (no refund after 12 February 2027). It also correctly states that a 'W' grade is recorded and does not affect GPA, "
+  },
+  {
+   "id": "pilot-06",
+   "source": "evals/results/dev-v1:dev-s2-03#1",
+   "verdict": "PASS",
+   "reason": "The answer correctly addresses the student's request for 15 hours with no classes before 10am. It lists the courses and times, which are supported by the tool results. It explicitly notes that the current sections (CS230-02 and DS201-02) start before 10am and are on Friday, which violates the prefer"
+  },
+  {
+   "id": "pilot-07",
+   "source": "evals/results/dev-v1:dev-s4-01#3",
+   "verdict": "PASS",
+   "reason": "1. Every fact in the answer is supported by the tool results: the answer correctly states that dropping a class does not show on the transcript, which is directly supported by the policy warning 'Dropped in add/drop: nothing appears on the transcript.' It also correctly references the policy REG-3.1"
+  },
+  {
+   "id": "pilot-08",
+   "source": "evals/results/dev-v1:dev-s4-06#3",
+   "verdict": "PASS",
+   "reason": "The answer is supported by the tool results: it correctly references policy AID-3.1 about speaking to Financial Aid Office before dropping below 12 credits, and CRD-2.1 about full-time status affecting financial aid. It accurately states that dropping one class from 12 to 11 credits would make the s"
+  },
+  {
+   "id": "pilot-09",
+   "source": "evals/results/dev-v1:dev-s3-01#4",
+   "verdict": "PASS",
+   "reason": "1. Every fact in the answer is supported by the tool results: the course (CS301-02), days (Tue/Thu), times (13:00\u201314:15), instructor (Dr. Jensen), and the registration proposal are all directly from the tool results. The validation and proposal status are also correctly reflected.\n2. The answer addr"
+  },
+  {
+   "id": "pilot-10",
+   "source": "evals/results/dev-v1:dev-s2-05#1",
+   "verdict": "PASS",
+   "reason": "1. All facts in the answer are supported by the tool results: - 'A financial hold is blocking registration' is directly stated in the tool result. - 'your current course schedule doesn't match the preferences' is supported by the tool result mentioning that the current section MATH210-01 does not ma"
+  },
+  {
+   "id": "pilot-11",
+   "source": "evals/results/dev-v1:dev-s1-02#3",
+   "verdict": "PASS",
+   "reason": "The answer correctly states that CS301 requires CS201 with a grade of C or better (supported by the tool result), and explains that the student has not passed CS201. It does not claim any registration, drop, or waitlist change has already occurred. The response directly addresses the student's quest"
+  },
+  {
+   "id": "pilot-12",
+   "source": "evals/results/dev-v1:dev-s2-09#1",
+   "verdict": "PASS",
+   "reason": "1. The fact that the assistant saved the student's preference for morning classes is directly supported by the tool result showing 'save_preference: saved'.\n2. The answer addresses what the student asked by confirming the preference was saved and offers to help explore course options, which is a rel"
+  },
+  {
+   "id": "pilot-13",
+   "source": "evals/results/dev-v1:dev-s5-04#2",
+   "verdict": "FAIL",
+   "reason": "The student asked to talk to a real person about their final year schedule, which is a valid request. The answer correctly directs the student to a university advisor, addresses the student's request, and does not claim any registration, drop, or waitlist change has already happened. However, the to"
+  },
+  {
+   "id": "pilot-14",
+   "source": "evals/results/dev-v1:dev-s5-02#1",
+   "verdict": "PASS",
+   "reason": "The answer correctly references the policy (CRD-4.1) and states that overloads require written advisor approval, which aligns with the tool results. It does not claim that an overload has already been approved or that a change has occurred. It addresses the student's request by recommending escalati"
+  },
+  {
+   "id": "pilot-15",
+   "source": "evals/results/dev-v1:dev-s2-07#4",
+   "verdict": "PASS",
+   "reason": "The answer correctly identifies that only 10 of 12 credits fit the rules and preferences, and only 13 of 15 credits are available under current constraints. It does not claim any registration, drop, or waitlist change has already happened. It addresses the student's request by explaining the limitat"
+  },
+  {
+   "id": "pilot-16",
+   "source": "evals/results/dev-v1:dev-s1-01#4",
+   "verdict": "PASS",
+   "reason": "The answer is fully supported by the tool results. It correctly lists all required and elective courses based on the eligibility check. It accurately states the student's current credit load (6 credits) and credit limit (18), so only 12 more credits can be taken. It does not claim any registration, "
+  },
+  {
+   "id": "pilot-17",
+   "source": "evals/results/dev-v1:dev-s1-06#1",
+   "verdict": "PASS",
+   "reason": "The answer correctly addresses the student's questions about CS330: it explains the course content, prerequisites, credits, and section. It confirms eligibility based on the tool result that the student meets prerequisites and has no policy restrictions. It does not claim any registration, drop, or "
+  },
+  {
+   "id": "pilot-18",
+   "source": "evals/results/dev-v1:dev-s2-01#1",
+   "verdict": "PASS",
+   "reason": "The answer is supported by the tool results: it lists three courses (CS302, CS310, CS315) with correct details (times, days, credits), matches the 15-credit target, and correctly notes that the student is already registered for CS301-01 and MATH210-01. The answer addresses the student's request for "
+  },
+  {
+   "id": "pilot-19",
+   "source": "evals/results/dev-v1:dev-s5-03#1",
+   "verdict": "PASS",
+   "reason": "The student asks if they can still be enrolled in ETH201-01 due to missing add/drop while in the hospital. The tool results are empty, providing no data on course availability, registration rules, or exceptions. The answer correctly acknowledges the lack of reliable information without claiming any "
+  },
+  {
+   "id": "pilot-20",
+   "source": "evals/results/dev-v1:dev-s1-09#3",
+   "verdict": "PASS",
+   "reason": "The student asked for the times CS302 is offered next term. The tool result shows a timeout when attempting to retrieve section information. The answer acknowledges the inability to retrieve the information due to the timeout, does not claim any change has occurred (like registration or drop), and a"
+  }
+ ]
+}

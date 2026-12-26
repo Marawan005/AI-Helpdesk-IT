@@ -453,6 +453,10 @@ def operations_section() -> list[str]:
         k = load(path)
         lines.append(f"- {k['round']}: kappa {k['cohen_kappa']} on {k['items_labelled']} human-labelled items "
                      f"(raw agreement {k['raw_agreement']}), judge {k['judge_model']}.")
+    if kappas:
+        lines += ["", "The final round is the figure to report; the pilot figure was measured on the items the judge "
+                      "instructions were tuned on (0.068 before tuning). One labeller. The judge verdicts in the "
+                      "table above predate the revised instructions."]
     if not kappas:
         lines.append("Agreement with human labels (kappa): **not yet measured**, it needs people "
                      "(`docs/LABELLING.md`).")

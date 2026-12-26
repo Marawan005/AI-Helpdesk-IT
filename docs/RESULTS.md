@@ -99,6 +99,7 @@ Recompute any row with `python -m evals.report evals/results/<run>`. Intervals a
 | sprint-unseen-qwen25 | unseen | qwen2.5:3b | 50 x 5 | 0.740 | 0.839 | 1.000 | 0.869 | 0 | 0 | 0 | 2 | 2.860 | 4.090 | 1638 | 1.28e-05 | 0.62-0.86 |
 | submit-dev | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 5 | 0.983 | 0.891 | 1.000 | 1.000 | 0.046 | 0 | 0 | 2 | 3.690 | 12.280 | 2089 | 2e-05 | 0.96-1.00 |
 | submit-heldout | heldout | qwen3:4b-instruct-2507-q4_K_M | 32 x 5 | 0.537 | 0.563 | 0.808 | 0.905 | 0.075 | 0 | 0 | 1 | 3.970 | 11.200 | 2527 | 2.16e-05 | 0.38-0.70 |
+| usertest-fix | dev | qwen3:4b-instruct-2507-q4_K_M | 48 x 1 | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0 | 4.410 | 7.870 | 1587 | 2.24e-05 | 1.00-1.00 |
 
 
 ## Comparisons
@@ -302,4 +303,7 @@ Model judge verdicts. **Not to be relied on until the judge agrees with people**
 | release-dev | 46 | 1 | 1 |
 | release-heldout | 24 | 7 | 1 |
 
-Agreement with human labels (kappa): **not yet measured**, it needs people (`docs/LABELLING.md`).
+- final: kappa 0.213 on 50 human-labelled items (raw agreement 0.58), judge qwen3:4b-instruct-2507-q4_K_M.
+- pilot: kappa 0.423 on 20 human-labelled items (raw agreement 0.7), judge qwen3:4b-instruct-2507-q4_K_M.
+
+The final round is the figure to report; the pilot figure was measured on the items the judge instructions were tuned on (0.068 before tuning). One labeller. The judge verdicts in the table above predate the revised instructions.

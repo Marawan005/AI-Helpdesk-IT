@@ -25,9 +25,10 @@ The previous design's held-out result (0.54, `submit-heldout`) is kept unchanged
 experiment and routing experiment were measured on the previous design.
 
 ## Remaining
-- [ ] **Needs people:** label the two judge sheets and compute kappa
+- [x] Judge sheets labelled (one labeller) and kappa computed: final 0.213 on 50 items, target 0.60 **missed**;
+  pilot 0.068, 0.423 after revising the judge instructions on the pilot items (`evals/labels/`)
 - [x] User tests with 5 people (partial for two of them, see `docs/user_testing/SUMMARY.md`); two answers fixed
-- [ ] **Needs the user:** commit the post-test changes and check CI on them (not run yet)
+- [ ] Post-test changes committed and pushed; **check the CI run on that commit**
 - [x] `compose-smoke` passed on GitHub for `8dc90df` (reported from the Actions page)
 - [x] `model-gate` passed on GitHub for `8dc90df` (reported from the Actions page)
 - [x] `model-gate` went red with `inject_regression` on GitHub (reported from the Actions page)

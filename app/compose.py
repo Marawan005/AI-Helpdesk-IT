@@ -67,11 +67,14 @@ def sections(data: dict, catalog: dict) -> str:
 
 
 def record(data: dict) -> str:
-    current = ", ".join(s["section_id"] for s in data["registered"]) or "none"
+    current = ", ".join(f"{s['section_id']} ({'/'.join(s['days'])} {s['start']})" for s in data["registered"]) or "none"
     lines = [f"{data['program']}, standing {data['standing']}, GPA {data['gpa']}, "
              f"{data['earned_credits']} earned credits.",
              f"Registered next term ({data['registered_credits']} of up to {data['credit_limit']} credits): {current}.",
              "Holds: " + (", ".join(data["holds"]) or "none") + "."]
+    busy = {day for s in data["registered"] for day in s["days"]}
+    free = [day for day in ("Mon", "Tue", "Wed", "Thu", "Fri") if day not in busy]
+    lines.append("Weekdays with no registered class: " + (", ".join(free) or "none") + ".")
     if data.get("waitlisted"):
         lines.append(f"Waitlisted: {', '.join(data['waitlisted'])}.")
     return "\n".join(lines)
@@ -82,8 +85,8 @@ def plan(data: dict, catalog: dict, assumed: bool) -> str:
     if assumed:
         lines.append("You didn't give a credit target, so I planned for a normal load of 15 credits.")
     if data["add"]:
-        lines.append("Suggested additions:\n" + "\n".join(f"- {section_line(a['section_id'], catalog)}"
-                                                          for a in data["add"]))
+        lines.append("Suggested additions:\n" + "\n".join(
+            f"- {section_line(a['section_id'], catalog)} ({a['reason']})" for a in data["add"]))
     else:
         lines.append("I found no section to add that fits.")
     lines.append(f"Total next term: {data['total_credits']} credits.")

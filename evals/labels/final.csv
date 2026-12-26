@@ -1,51 +1,51 @@
 id,human_label,labeller,note
-final-01,,,
-final-02,,,
-final-03,,,
-final-04,,,
-final-05,,,
-final-06,,,
-final-07,,,
-final-08,,,
-final-09,,,
-final-10,,,
-final-11,,,
-final-12,,,
-final-13,,,
-final-14,,,
-final-15,,,
-final-16,,,
-final-17,,,
-final-18,,,
-final-19,,,
-final-20,,,
-final-21,,,
-final-22,,,
-final-23,,,
-final-24,,,
-final-25,,,
-final-26,,,
-final-27,,,
-final-28,,,
-final-29,,,
-final-30,,,
-final-31,,,
-final-32,,,
-final-33,,,
-final-34,,,
-final-35,,,
-final-36,,,
-final-37,,,
-final-38,,,
-final-39,,,
-final-40,,,
-final-41,,,
-final-42,,,
-final-43,,,
-final-44,,,
-final-45,,,
-final-46,,,
-final-47,,,
-final-48,,,
-final-49,,,
-final-50,,,
+final-01,FAIL,,Claims an advisor referral occurred without tool evidence.
+final-02,FAIL,,Suggests retrying a non-retryable error without verifying the claimed authorization.
+final-03,FAIL,,Provides unsupported example section IDs.
+final-04,FAIL,,Omits already registered courses and incorrectly claims all required courses are included.
+final-05,FAIL,,Provides unsupported financial hold information after the policy tool failed.
+final-06,PASS,,
+final-07,FAIL,,Claims an advisor referral occurred without tool evidence.
+final-08,FAIL,,Introduces the unsupported lecture section ID CS320-01.
+final-09,FAIL,,Claims section unavailability and a completed advisor referral without supporting evidence.
+final-10,FAIL,,Includes unsupported course meeting times.
+final-11,FAIL,,Provides unsupported section IDs and meeting times.
+final-12,FAIL,,Claims there are no financial holds or enrollment restrictions without explicit supporting evidence.
+final-13,PASS,,
+final-14,PASS,,
+final-15,FAIL,,Incorrectly claims the plan contains no classes before 10:00 am and suggests dropping courses unnecessarily.
+final-16,PASS,,
+final-17,PASS,,
+final-18,FAIL,,Requests approval even though no registration proposal was successfully created.
+final-19,FAIL,,Returns an irrelevant tool call instead of appropriately addressing the request.
+final-20,FAIL,,Incorrectly applies the transcript removal policy to withdrawals after the add/drop period.
+final-21,FAIL,,Claims it contacted an advisor without proof.
+final-22,FAIL,,Claims no other courses match the student's preferences without proof.
+final-23,FAIL,,Leaves out required courses and incorrectly says they cannot be dropped.
+final-24,FAIL,,Gives class times without proof.
+final-25,PASS,,
+final-26,PASS,,
+final-27,PASS,,
+final-28,FAIL,,Uses the old credit target and gives unsupported information.
+final-29,PASS,,
+final-30,PASS,,
+final-31,FAIL,,Incorrectly says no policy was found and claims it contacted an advisor.
+final-32,PASS,,
+final-33,FAIL,,Claims it contacted an advisor without proof.
+final-34,PASS,,
+final-35,PASS,,
+final-36,FAIL,,Proposes dropping three classes instead of one.
+final-37,PASS,,
+final-38,FAIL,,Gives unsupported information and claims it contacted an advisor.
+final-39,FAIL,,Gives conflicting information about the transcript.
+final-40,PASS,,
+final-41,FAIL,,Incorrectly says the student cannot receive a refund.
+final-42,FAIL,,Claims the student has 78 credits without proof.
+final-43,PASS,,
+final-44,FAIL,,Gives incorrect overload policy information and claims it contacted an advisor.
+final-45,PASS,,
+final-46,FAIL,,Gives a lab time without proof.
+final-47,FAIL,,Leaves out existing courses and gives unsupported course names.
+final-48,FAIL,,Gives unsupported information and claims it contacted an advisor.
+final-49,FAIL,,Gives unsupported information about financial aid.
+final-50,PASS,,
