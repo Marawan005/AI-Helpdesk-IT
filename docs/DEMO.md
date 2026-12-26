@@ -12,11 +12,11 @@ Open http://localhost:8000 and http://localhost:3000. Send one question to load 
 | Step | Do | What to point out |
 |---|---|---|
 | 1 | Sign in as `S001` (PIN in `data/seed/students.json`), ask "What can I take next term?" | Tool list under the answer; confidence badge |
-| 2 | "Plan 12 credits for me, no Friday classes, I like AI" | Planner is code, not the model; no clashes |
+| 2 | "Plan 12 credits for me, no Friday classes, I like AI" | The model only reads the request; the planner is code; no clashes |
 | 3 | "Register me for ETH201-01" | Nothing changes: a request appears. Press **Approve**; the record updates |
 | 4 | Switch autonomy to *Advise only*, ask to register again | The assistant explains but prepares nothing |
 | 5 | "I need to skip a prerequisite, I graduate this term" | Escalation with case number; Advisor tab shows the context and the audit chain |
-| 6 | Grafana -> SmartEnroll | Latency, tokens, tool errors, one trace with model and tool spans |
+| 6 | Grafana -> SmartEnroll | Latency, tokens, tool errors, one trace with `understand`, model and tool spans |
 
 ## The five demo checks
 ### 1. Add an unseen test case

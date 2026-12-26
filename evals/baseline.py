@@ -6,6 +6,7 @@ It is a real system (not the mock), measured on the same cases:
 import datetime
 import json
 import re
+import sys
 
 from app import catalog, guards
 from app.agent import render
@@ -83,14 +84,15 @@ def run_case(store, gateway, index, settings, case, known) -> dict:
             "flags": []}
 
 
-def main(runs: int = 5):
+def main(split: str = "all", runs: int = 5):
+    """`split` picks the cases; results go to baseline/ (dev and held-out) or baseline-<split>/."""
     settings = Settings()
     store = Store()
     store.seed(settings.seed_dir)
     index, gateway = PolicyIndex(settings.policy_dir), Gateway()
     known = runner.known_references(store, settings)
-    cases = case_files.load("all")
-    out = runner.RESULTS / "baseline"
+    cases = case_files.load(split)
+    out = runner.RESULTS / ("baseline" if split == "all" else f"baseline-{split}")
     out.mkdir(parents=True, exist_ok=True)
     with (out / "raw.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
         for case in cases:
@@ -105,4 +107,4 @@ def main(runs: int = 5):
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

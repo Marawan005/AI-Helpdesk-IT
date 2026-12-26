@@ -4,9 +4,12 @@ Claude cannot do these: they need your administrator rights, your accounts or ot
 
 Docker, gitleaks and the GitHub repository are set up. What is left:
 
-## 1. Check the CI result on GitHub (C9)
-Open https://github.com/Marawan005/AI-Helpdesk-IT/actions and confirm the latest run is green. Claude cannot:
-the repository is private. If it is red, send the error text.
+## 1. Check the CI results on GitHub (C9, and the one-command must-have)
+Open https://github.com/Marawan005/AI-Helpdesk-IT/actions. Claude cannot: the repository is private.
+- **ci** must be green (tests, dataset rules, secret scan).
+- **compose-smoke** starts the default `docker compose up` with the model in a container on a clean machine and
+  asks two real questions. It takes up to 45 minutes. It was never run on this laptop, so this is the only check
+  of the default setup. If either is red, send the error text.
 
 ## 2. Five or more test users (C3)
 Follow `docs/user_testing/PROTOCOL.md`. About 15 minutes each. Record real answers only.
@@ -24,8 +27,10 @@ ones). About 1 hour. Then run these two commands (the model must be available):
 ## 4. Check the Qwen 2.5 3B licence
 `qwen2.5:3b` is under the Qwen Research License (non-commercial). Confirm your course allows it.
 
-## 5. Review the held-out cases (recommended)
-Read `evals/heldout/` yourselves and fix anything wrong. Do not use them to tune prompts.
+## 5. Review the held-out and sealed cases (recommended)
+Read `evals/heldout/` and `evals/unseen/` yourselves and fix anything wrong. Do not use them to tune anything.
+Both were written by AI agents. **Stronger evidence:** ask a classmate who has not seen the project to write
+20 messages with the expected outcome, and run them once (`docs/DEMO.md`, check 1).
 
 ## 6. Confirm the manual review of the attack results (C12)
 Claude marked some automatic hits as false alarms (`security/results/suite.review.json`). Read those answers and

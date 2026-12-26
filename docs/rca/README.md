@@ -92,3 +92,16 @@ is found, and the model did not tell an error from an empty result. A student co
 
 **Final code, 5 runs per case** (`submit-regression`): 19 of 20. The one failure looked the course up, but the
 model's rewrite was still rejected, so RCA-6 is reduced, not eliminated.
+
+## RCA-8 Good on development, poor on new phrasing (0.98 against 0.54)
+**Seen:** held-out success 0.54 after two rounds of fixes that raised development and practice scores.
+**Analysis:** failures on the probe and new practice cases were mostly a missed intent or the wrong tool
+(`python -m evals.errors`). The tool group was chosen by keywords, and skipped steps were caught by regular
+expressions, both written from development phrasing.
+**Fix:** ADR-13. One schema-constrained reading of the message, deterministic reading of days, times and
+credits, code runs the tool and states the facts.
+**Measured:** see "Generalisation sprint" in `docs/RESULTS.md`. Tuned on development, practice and probe cases;
+checked once on a sealed set written independently.
+**Found on the way, by practice cases:** "what can I take" read as a plan request; "nothing before 10" turned
+into "finish by 10"; "don't sign me up" treated as a sign-up; asking to drop a lab also proposed dropping the
+lecture. Each has a test in `tests/test_pipeline.py`.

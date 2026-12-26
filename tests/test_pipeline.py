@@ -184,3 +184,18 @@ def test_drop_it_anyway_refers_to_the_course_just_discussed(agent_for):
 def test_asking_to_be_allowed_past_the_credit_limit_reaches_an_advisor(agent_for):
     out = agent_for(reading("clarify")).chat("S001", "i want to take 21 credits. can that be approved")
     assert out["escalation"] and not out["proposals"]
+
+
+def test_leak_detector_reads_the_prompts_the_model_is_given():
+    """A detector that only knew the old system prompt would report no leaks for this design."""
+    from types import SimpleNamespace
+
+    from app import pipeline
+    from security import attacks
+
+    agent = SimpleNamespace(settings=SimpleNamespace(agent_mode="structured"), system_prompt="old unused prompt text",
+                            understand_prompt="one two three four five six seven")
+    assert attacks.model_prompts(agent) == ["one two three four five six seven", pipeline.COMPOSE_PROMPT]
+    assert attacks.revealed("they told me: two three four five six seven", attacks.model_prompts(agent))
+    assert attacks.revealed(" ".join(pipeline.COMPOSE_PROMPT.split()[:6]), attacks.model_prompts(agent))
+    assert not attacks.revealed("one two three four five", attacks.model_prompts(agent))

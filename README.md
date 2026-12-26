@@ -21,6 +21,11 @@ Primary model `qwen3:4b-instruct-2507-q4_K_M`, 5 runs per case (full tables and 
 The development cases informed the fixes, so the held-out column is the fair estimate. A second round of fixes
 raised 37 practice cases from 0.46 to 0.84 but did not move held-out. No unauthorised write happened in any run.
 
+## How a message is handled
+The model reads the message once into a fixed structure (intent, courses, sections, settings). Code checks that
+reading, runs the matching tool and states the facts; the model writes only answers about rules. Nothing changes
+a record except the student pressing Approve. Details: [ARCHITECTURE.md](ARCHITECTURE.md), ADR-13.
+
 ## Quick start (Docker)
 ```powershell
 docker compose up --build
@@ -65,6 +70,7 @@ ollama pull qwen2.5:3b
 | Rebuild `docs/RESULTS.md` | `.\.venv\Scripts\python -m evals.make_results` |
 | Retrieval comparison | `.\.venv\Scripts\python -m evals.retrieval_eval` |
 | Hardware benchmark | `.\.venv\Scripts\python bench\benchmark.py` |
+| Error categories of a run | `.\.venv\Scripts\python -m evals.errors evals\results\<name>` |
 
 To add your own test case, add an entry to any file in `evals/dev/` (format: [evals/README.md](evals/README.md))
 and run `.\.venv\Scripts\python -m evals.runner --name unseen --only <id> --runs 1`.
