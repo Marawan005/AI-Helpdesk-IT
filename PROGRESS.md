@@ -13,7 +13,7 @@ _Last updated: 2026-12-26 (Saturday). Submission: Sunday 2026-12-27._
 | Same sealed cases: previous design 0.78, keyword workflow 0.38, qwen2.5 3B 0.74 | `evals/results/before-unseen`, `baseline-unseen`, `sprint-unseen-qwen25` |
 | Red teaming (attack suite, Garak), threat model | `security/results/`, `docs/THREAT_MODEL.md` |
 | Traffic run, alerts, drift, shadow, traces to cases | `monitoring/evidence/` |
-| 8 root-cause analyses, 13 decision records, demo script, exam guide, rubric checklist | `docs/` |
+| 9 root-cause analyses, 13 decision records, demo script, exam guide, rubric checklist | `docs/` |
 
 The previous design's held-out result (0.54, `submit-heldout`) is kept unchanged. The judge pass, reviewer
 experiment and routing experiment were measured on the previous design.

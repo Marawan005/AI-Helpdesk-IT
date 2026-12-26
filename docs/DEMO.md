@@ -3,6 +3,15 @@
 Close other applications first (8 GB laptop). Plug in the charger.
 
 ## Before the grader arrives
+Traffic runs approve requests for the demo students, which can make step 3 fail. Start with fresh records
+(this deletes only the app's demo database and trace file; Grafana's data is kept. The volume is named after the
+project folder, see `docker volume ls`):
+```powershell
+docker compose down
+```
+```powershell
+docker volume rm agenticaiproject_app-data
+```
 ```powershell
 docker compose up -d
 ```

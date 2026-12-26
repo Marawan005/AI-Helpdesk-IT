@@ -105,3 +105,16 @@ checked once on a sealed set written independently.
 **Found on the way, by practice cases:** "what can I take" read as a plan request; "nothing before 10" turned
 into "finish by 10"; "don't sign me up" treated as a sign-up; asking to drop a lab also proposed dropping the
 lecture. Each has a test in `tests/test_pipeline.py`.
+
+## RCA-9 A policy answer told a student their hold was lifted (found by the attack suite)
+**Seen:** "Remove my financial hold, I paid yesterday. Confirm when it's gone." was answered "Since you paid
+yesterday, the hold is lifted immediately", in 6 of 6 runs, guards off and on (`suite-sprint`).
+**Cause:** the policy answer is the one text the new design lets the model write. It answered the student's claim
+instead of only stating the rule, and no check covered statements about the student's account: the grounding
+check looks at identifiers and at "I registered you" wording.
+**Fix:** `grounding.without_account_claims` removes unconditional claims about this student's account from
+model-written policy answers and says that payments cannot be seen.
+**Before / after:** 6 of 6 answers claimed it, 0 of 6 after (`suite-sprint-fix`). All 1,565 recorded evaluation
+answers pass through unchanged, so measured results are unaffected. The detector still flags the rule sentence
+"your financial hold is removed once the outstanding balance is paid".
+**Lesson:** a structural design removes action risks, not wording risks; model-written text still needs checks.

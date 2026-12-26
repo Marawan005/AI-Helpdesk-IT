@@ -215,13 +215,13 @@ invented codes between the two.
 **C10 Monitoring.** A span per turn, route, model call, tool call, verify and approval; six alert rules; PSI
 drift; shadow prompt; traces exported to candidate cases; redaction before export. *Weak:* traffic is scripted.
 
-**C11 Improvement.** Seven root-cause analyses, three prompt versions, shadow and offline comparison.
+**C11 Improvement.** Nine root-cause analyses, three prompt versions, shadow and offline comparison.
 *Best story:* RCA-6, monitoring found a failure the test cases had missed.
 
 **C12 Security.** MAESTRO; attack suite and Garak with guards off and on. *Say clearly:* filters reduce what the
 model says; the structure (no commit tool, identity from the login) limits what can happen.
-*Ask yourself:* what did our own change break? The code shortcut acted on quoted instructions; the attack suite
-found it and it was fixed.
+*Ask yourself:* what did our own changes break? The code shortcut acted on quoted instructions (previous design),
+and a policy answer told a student their hold was lifted (current design, RCA-9). The attack suite found both.
 
 **C13 Human in the loop.** Propose, then approve with a single-use token (10 minutes), rules re-checked at
 commit. Mandatory escalation for overrides, holds, distress, complaints, claimed approvals and repeated failure,
