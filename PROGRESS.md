@@ -26,8 +26,9 @@ experiment and routing experiment were measured on the previous design.
 - [ ] **Needs people:** label the two judge sheets and compute kappa
 - [ ] **Needs people:** user tests with 5+ people, then fix the most common problem
 - [x] `compose-smoke` passed on GitHub for `8dc90df` (reported from the Actions page)
-- [ ] **Needs the user:** `model-gate` result for `8dc90df`; then run it once with `inject_regression` to show it
-  fails; save both artifacts in `docs/evidence/ci/`
+- [x] `model-gate` passed on GitHub for `8dc90df` (reported from the Actions page)
+- [ ] **Needs the user:** run `ci` once with `inject_regression` to show the gate fails there; save the artifacts in
+  `docs/evidence/ci/`
 - [ ] **Needs the user:** confirm the model licence and the manual false-alarm review
 
 ## Known limits

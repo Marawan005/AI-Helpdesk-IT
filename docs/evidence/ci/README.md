@@ -9,7 +9,8 @@ written down here. The run pages are the source: https://github.com/Marawan005/A
 | `34062fd` | ci #20: `model-gate` | **skipped** (it waited for a self-hosted runner that was never set up; fixed in `8dc90df`) |
 | `34062fd` | compose-smoke | **did not run** (it only ran when packaging files changed; fixed in `8dc90df`) |
 | `8dc90df` | compose-smoke | **passed** |
-| `8dc90df` | ci: `model-gate` | **running** when this was written (40 of 75 runs done); no result yet |
+| `8dc90df` | ci: `model-gate` | **passed** (real model on the hosted runner) |
+| not yet run | ci with `inject_regression` | the gate should fail; **not yet shown on GitHub** |
 
 To make this evidence independent of the website, download the `compose-smoke` and `model-gate` artifacts from
 their run pages into this folder.

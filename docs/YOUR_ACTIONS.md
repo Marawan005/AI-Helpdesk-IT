@@ -12,7 +12,7 @@ The left-hand list has **two** workflows; check both for the latest commit.
 - **compose-smoke**: starts the default `docker compose up`, model in a container, on a clean machine and asks two
   real questions. It takes up to 45 minutes.
 
-`compose-smoke` has passed once, for `8dc90df`; the `model-gate` result was still open when this was written.
+`compose-smoke` and `model-gate` have both passed for `8dc90df`. Still to show: a run that the gate fails.
 
 Each job saves its evidence as an artifact (`model-gate`, `compose-smoke`) at the bottom of the run page. Download
 both into `docs/evidence/ci/` before submitting; GitHub deletes artifacts after 90 days. If a job is red, send the job summary or error text.
