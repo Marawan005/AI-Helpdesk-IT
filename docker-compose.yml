@@ -7,6 +7,7 @@ services:
       LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct-2507-q4_K_M}
       LLM_NUM_CTX: ${LLM_NUM_CTX:-4096}
       LLM_NUM_GPU: ${LLM_NUM_GPU:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-180}
       OLLAMA_BASE_URL: http://ollama:11434
       OTLP_ENDPOINT: http://lgtm:4318
       SIM_DATE: ${SIM_DATE:-2027-01-20}
@@ -15,6 +16,8 @@ services:
       FAULTS: ${FAULTS:-}
       RETRIEVAL: ${RETRIEVAL:-embed}
       PROMPT_VERSION: ${PROMPT_VERSION:-v2}
+      AGENT_MODE: ${AGENT_MODE:-structured}
+      UNDERSTAND_VERSION: ${UNDERSTAND_VERSION:-v1}
       SHADOW_PROMPT: ${SHADOW_PROMPT:-}
     volumes:
       - app-data:/srv/var

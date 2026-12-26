@@ -106,7 +106,7 @@ def run(name: str, cases: list[dict], runs: int, settings: Settings, limit_minut
     settings.trace_file = str(out / "traces.jsonl")
     config = {k: getattr(settings, k) for k in (
         "llm_provider", "llm_model", "num_ctx", "num_gpu", "max_output", "temperature", "prompt_version", "tool_mode",
-        "agent_mode", "safety_net", "exemplars", "retrieval", "guards", "mcp")}
+        "agent_mode", "understand_version", "safety_net", "exemplars", "retrieval", "guards", "mcp")}
     identity = {"config": config, "code_hash": code_hash(), "dataset_hash": case_files.dataset_hash(cases),
                 "runs": runs, **model_digest(settings)}
     manifest_path, raw_path = out / "manifest.json", out / "raw.jsonl"

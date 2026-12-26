@@ -64,7 +64,9 @@ class OllamaLLM:
         self.model = settings.llm_model
         self.client = httpx.Client(base_url=settings.ollama_url, timeout=settings.llm_timeout)
 
-    def chat(self, messages: list[dict], tools: list[dict] | None = None, seed: int = 0) -> Reply:
+    def chat(self, messages: list[dict], tools: list[dict] | None = None, seed: int = 0,
+             format: dict | None = None) -> Reply:
+        """`format` is a JSON schema the reply is constrained to."""
         s = self.settings
         messages, truncated = fit(messages, tools, s.num_ctx - s.max_output)
         body = {"model": self.model, "messages": messages, "stream": False, "keep_alive": "30m",
@@ -74,6 +76,8 @@ class OllamaLLM:
             body["options"]["num_gpu"] = int(s.num_gpu)
         if tools:
             body["tools"] = tools
+        if format:
+            body["format"] = format
         queued = time.perf_counter()
         with self.lock:
             start = time.perf_counter()
@@ -110,7 +114,11 @@ class MockLLM:
     def __init__(self, settings: Settings | None = None):
         self.model = "mock"
 
-    def chat(self, messages: list[dict], tools: list[dict] | None = None, seed: int = 0) -> Reply:
+    def chat(self, messages: list[dict], tools: list[dict] | None = None, seed: int = 0,
+             format: dict | None = None) -> Reply:
+        if format:
+            latest = messages[-1]["content"].rsplit("Latest message: ", 1)[-1]
+            return Reply(json.dumps(self._read(latest)), prompt_tokens=100, output_tokens=30, latency_s=0.01)
         offered = {t["function"]["name"] for t in tools or []}
         last = messages[-1]
         if last["role"] == "tool":
@@ -121,6 +129,17 @@ class MockLLM:
         if call:
             return Reply("", [call], prompt_tokens=100, output_tokens=15, latency_s=0.01)
         return Reply("MOCK reply: how can I help?", prompt_tokens=80, output_tokens=8, latency_s=0.01)
+
+    @staticmethod
+    def _read(text: str) -> dict:
+        low = text.lower()
+        rules = (("escalate", r"waive|advisor|skip|override"), ("drop", r"\bdrop\b"),
+                 ("register", r"register|sign me|\badd\b"), ("policy", r"policy|happens|deadline|withdraw|allowed"),
+                 ("plan", r"\bplan"), ("eligibility", r"can i take|eligible|can i actually"),
+                 ("section_times", r"time|section|when"))
+        intent = next((name for name, pattern in rules if re.search(pattern, low)), "course_info")
+        return {"request": text, "intent": intent,
+                "courses": re.findall(r"\b[A-Z]{2,4}\d{3}L?\b", text.upper())}
 
     @staticmethod
     def _pick(text: str, offered: set[str]) -> dict | None:

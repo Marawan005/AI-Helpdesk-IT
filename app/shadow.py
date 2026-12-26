@@ -7,21 +7,43 @@ import concurrent.futures
 import json
 import pathlib
 
+from app import understand
 from app.config import ROOT, Settings
 from app.llm import LLMError
 
 
 class Shadow:
     def __init__(self, settings: Settings, llm, telemetry):
-        path = ROOT / "prompts" / f"system_{settings.shadow_prompt}.md"
+        structured = settings.agent_mode == "structured"
+        kind = "understand" if structured else "system"
+        path = ROOT / "prompts" / f"{kind}_{settings.shadow_prompt}.md"
         self.prompt = path.read_text(encoding="utf-8").strip()
-        self.version, self.live_version = settings.shadow_prompt, settings.prompt_version
+        self.version = settings.shadow_prompt
+        self.live_version = settings.understand_version if structured else settings.prompt_version
         self.file, self.llm, self.telemetry = pathlib.Path(settings.shadow_file), llm, telemetry
         # One worker: the model lock already serialises requests, so shadow work queues behind users.
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
 
     def compare(self, trace_id: str, messages: list, tools: list, seed: int, live_call: dict | None) -> None:
         self.pool.submit(self._compare, trace_id, messages, tools, seed, live_call)
+
+    def compare_reading(self, trace_id: str, messages: list, live_prompt: str, schema: dict, seed: int,
+                        live: dict) -> None:
+        """Structured mode: compare the candidate prompt's reading of the message with the live one."""
+        system = messages[0]["content"].replace(live_prompt, self.prompt, 1)
+        self.pool.submit(self._compare_reading, trace_id, [{**messages[0], "content": system}, *messages[1:]],
+                         schema, seed, live)
+
+    def _compare_reading(self, trace_id, messages, schema, seed, live):
+        try:
+            reply = self.llm.chat(messages, None, seed=seed, format=schema)
+        except LLMError:
+            return
+        candidate = understand.parse(reply.content)
+        same = candidate["intent"] == live["intent"]
+        self._write(trace_id, live["intent"], candidate["intent"], same,
+                    same and all(sorted(candidate[k]) == sorted(live[k]) for k in ("courses", "sections")),
+                    reply.latency_s)
 
     def _compare(self, trace_id, messages, tools, seed, live_call):
         try:
@@ -30,12 +52,14 @@ class Shadow:
             return
         candidate = reply.tool_calls[0] if reply.tool_calls else None
         same_tool = (candidate or {}).get("name") == (live_call or {}).get("name")
+        self._write(trace_id, (live_call or {}).get("name"), (candidate or {}).get("name"), same_tool,
+                    same_tool and (candidate or {}).get("arguments") == (live_call or {}).get("arguments"),
+                    reply.latency_s)
+
+    def _write(self, trace_id, live, candidate, same, same_arguments, latency):
         row = {"trace_id": trace_id, "live_prompt": self.live_version, "shadow_prompt": self.version,
-               "model": self.llm.model, "provider": self.llm.provider,
-               "live_tool": (live_call or {}).get("name"), "shadow_tool": (candidate or {}).get("name"),
-               "same_tool": same_tool,
-               "same_arguments": same_tool and (candidate or {}).get("arguments") == (live_call or {}).get("arguments"),
-               "shadow_latency_s": round(reply.latency_s, 3)}
+               "model": self.llm.model, "provider": self.llm.provider, "live_tool": live, "shadow_tool": candidate,
+               "same_tool": same, "same_arguments": same_arguments, "shadow_latency_s": round(latency, 3)}
         self.file.parent.mkdir(parents=True, exist_ok=True)
         with self.file.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(row) + "\n")

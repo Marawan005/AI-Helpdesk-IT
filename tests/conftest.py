@@ -50,7 +50,7 @@ class ScriptedLLM:
     def __init__(self, *replies):
         self.replies, self.seen = list(replies), []
 
-    def chat(self, messages, tools=None, seed=0):
+    def chat(self, messages, tools=None, seed=0, format=None):
         from app.llm import Reply
 
         self.seen.append((list(messages), tools))

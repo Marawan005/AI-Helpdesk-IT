@@ -29,7 +29,9 @@ class Settings:
     shadow_prompt: str = field(default_factory=lambda: env("SHADOW_PROMPT", ""))  # candidate prompt version
     shadow_file: str = field(default_factory=lambda: env("SHADOW_FILE", str(ROOT / "var" / "shadow.jsonl")))
     tool_mode: str = field(default_factory=lambda: env("TOOL_MODE", "grouped"))  # grouped | all
-    agent_mode: str = field(default_factory=lambda: env("AGENT_MODE", "single"))  # single | reviewer
+    # structured: app/pipeline.py. single and reviewer: the earlier free tool loop, kept for comparison.
+    agent_mode: str = field(default_factory=lambda: env("AGENT_MODE", "structured"))
+    understand_version: str = field(default_factory=lambda: env("UNDERSTAND_VERSION", "v1"))
     safety_net: bool = field(default_factory=lambda: flag("SAFETY_NET", True))  # see app/steps.py
     exemplars: bool = field(default_factory=lambda: flag("EXEMPLARS", True))
     retrieval: str = field(default_factory=lambda: env("RETRIEVAL", "embed"))  # bm25 | embed | hybrid

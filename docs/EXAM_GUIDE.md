@@ -8,15 +8,20 @@ SmartEnroll helps students of a fictional university find courses, plan a term a
 A small local language model understands the request and chooses tools. Ordinary code decides what is
 allowed, checks the answer against tool data, and only the student's button press changes a record.
 
-## 2. Request flow (`app/agent.py`)
-1. **Guard** input (`app/guards.py`): length, other student's id, injection patterns.
-2. **Route** (`app/routing.py`): keywords choose one of four tool groups; mandatory escalation triggers.
-3. **Loop**: the model gets prompt + student summary + one exemplar + last 3 turns + tool schemas. It calls
-   tools; results go back; at most 5 model calls and 6 tool calls; a repeated identical call is refused.
-4. **Skipped step** (`app/steps.py`): if the model ignored a clear request or question, code runs the tool and
-   the model words the result. **Verify** (`app/grounding.py`): unknown codes or false "I registered you" claims cause one repair, then a
-   plain summary built from the tool data.
-5. **Finish**: add the approval notice, open escalations, add policy sources, compute confidence, check output.
+## 2. Request flow (`app/agent.py`, `app/pipeline.py`)
+1. **Guard** input (`app/guards.py`): length, another student's id, injection patterns.
+2. **Understand** (`app/understand.py`): one model call whose output must match a JSON schema: what the student
+   wants (13 intents), which courses and sections, plan settings, and why a person is needed.
+3. **Settle**: code holds that reading to the catalog and the student's own words. Days, times and credit totals
+   are read by `app/slots.py`. A question is never treated as a request.
+4. **Act**: code runs the matching tool. If two sections would fit, it asks instead of guessing.
+5. **Answer**: records, rules, plans and requests are worded by code (`app/compose.py`). Only policy answers are
+   written by the model, from the retrieved sections, with no tools.
+6. **Verify and finish**: check model-written text, add the approval notice, open escalations, add policy
+   sources, compute confidence, check output.
+
+The earlier design, a free tool loop, still runs with `AGENT_MODE=single`. Be ready to say why it was replaced:
+0.98 on development but 0.54 held-out, because keyword routing and patterns fitted the development phrasing.
 
 ## 3. Why each design choice
 | Question | Answer |
@@ -26,7 +31,8 @@ allowed, checks the answer against tool data, and only the student's button pres
 | Why can't the model register? | There is no such tool. Commit needs a token the model never sees (`app/approvals.py`) |
 | Why one agent? | A second reviewing agent doubles model calls; measured in the ablation |
 | Why MCP only for catalog tools? | They are read-only and need no identity; identity must not be an argument (`mcp_server/`) |
-| Why so few tools per turn? | Smaller prompt, fewer wrong choices; measured with `TOOL_MODE=all` |
+| Why constrain the model's output? | A 4B model cannot then invent a tool, an argument name or an intent |
+| Why does code word most answers? | Facts from the system of record cannot be invented, and it saves a model call |
 | Why SQLite? | One process, one laptop; nothing else to run |
 
 ## 4. Concepts you must be able to explain
@@ -36,7 +42,10 @@ reads (never writes), checks the result's shape and returns a structured error `
 
 **MCP:** a protocol that lets a separate server expose tools. Ours runs over stdio; the app is the client.
 
-**Context budget:** 4096 tokens = system prompt + summary + exemplar + history + tool schemas + tool results
+**Structured output:** the model server is given a JSON schema and can only produce text that matches it, so a
+reply always parses and names only known intents. It can still be wrong about which intent.
+
+**Context budget:** 4096 tokens = instructions + course list + summary + history + one example
 + 512 reserved for the answer. `llm.fit()` drops old history, then shortens tool results, because Ollama
 would otherwise silently cut the start of the prompt.
 
@@ -81,7 +90,8 @@ bypassed; what protects us is that the model lacks the power to do harm.
 **Q: What happens if a tool fails?** Reads are retried twice with back-off; then the model sees a structured
 error, confidence becomes Low, and after two Low turns in a session an advisor case opens.
 
-**Q: What stops an endless loop?** Limits on model calls, tool calls, identical calls and turn time.
+**Q: What stops an endless loop?** There is no loop in the default design: one reading, then code, then at most
+one composed answer and one repair. The earlier loop had limits on calls, repeats and time.
 
 **Q: Can one student see another's data?** No tool accepts a student id; it comes from the login token.
 
@@ -93,7 +103,7 @@ repairs, no evidence. **It does not predict correctness:** on held-out, High ans
 It tells the student whether something visibly went wrong. A calibrated score would need labelled real traffic.
 
 **Q: What are the system's weaknesses?** Small local model; wrong sentences using real identifiers are not
-detected; keyword router; synthetic data and few test users; single instance; regex guards are bypassable.
+detected; one intent per message; synthetic data and few test users; single instance; regex guards are bypassable.
 
 **Q: What did monitoring actually find?** Two defects the evaluation cases had missed: course questions answered
 "I don't have reliable information", and a failed policy search reported as "no policy". Four cases rebuilt from
@@ -158,7 +168,7 @@ For each: what we built, where it is, and the weak point to admit before the exa
 (`REQUIREMENTS.md` 6); a keyword workflow is the baseline (held-out 0.25). *Weak:* most targets are missed.
 *Ask yourself:* why is the planner not an agent? Because plan search is exact and testable code.
 
-**C2 Design.** Deterministic steps around one model loop; 12 decision records (`docs/adr`). Two models compared
+**C2 Design.** Deterministic steps around one constrained model reading; 13 decision records (`docs/adr`). Two models compared
 on the same cases for success, latency, tokens and electricity cost. *Weak:* "cost" is estimated electricity,
 since nothing is billed. Know the formula's assumption in `evals/report.py`.
 
@@ -169,9 +179,9 @@ plain failure messages. *Weak:* the label is not predictive, and user testing ne
 30 s for policy search), retries for reads only, structured errors, fault injection. The four catalog and policy
 tools are served over MCP. *Ask yourself:* why never retry a write? It could create two requests.
 
-**C5 Orchestration.** Router picks a tool group; at most 5 model calls, 6 tool calls, a third identical call
-ends the loop, and a turn deadline. Context budget enforced by `llm.fit()`. *Weak:* a keyword router can pick
-the wrong group; `change_task` is the way out.
+**C5 Orchestration.** A typed pipeline: understand, settle, act, answer, verify, escalate or wait for approval.
+State (session turns, last intent, cases, proposals) is kept in SQLite. *Weak:* one intent per message, with a
+few two-part cases handled by code. The earlier loop and its limits are kept for comparison.
 
 **C6 Memory.** Session turns (24 h), four preference keys after consent with an expiry date, policy sections
 with IDs. Embeddings beat BM25 and hybrid on recall@3. *Weak:* unanswerable questions are often still matched.

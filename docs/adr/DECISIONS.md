@@ -78,3 +78,17 @@ only words the result. A request made this way is still only a proposal that the
 held 12 GB on an 8 GB laptop.
 **Decision:** `LLAMA_ARG_CACHE_RAM=512` for the bundled Ollama in Compose, and the same variable is
 recommended for a native Ollama. **Consequence:** less prompt reuse; no memory exhaustion from the cache.
+
+## ADR-13 Read the message once, then let code act (replaces the free tool loop)
+**Context:** development success was 0.98 and held-out 0.54. Keyword routing picked the tool group and keyword
+patterns caught skipped steps (ADR-11); both were written against development phrasing. On the practice and
+probe sets most failures were a missed intent or the wrong tool.
+**Decision:** one model call constrained to a JSON schema reads the message (intent, courses, sections, plan
+settings, escalation reason), resolving "that one" from the conversation. Code checks the reading against the
+catalog and the student's words, runs the matching tool and states the facts. The model writes only policy
+answers, and has no tools while doing so.
+**Security:** unchanged rules on what may be prepared (nothing in advise mode, from quoted text, from claimed
+authority or for mandatory escalations) and no commit tool. Retrieved text can no longer lead to a tool call.
+**Rejected:** more patterns (did not generalise); a larger model (does not fit 4 GB of video memory).
+**Consequence:** fewer model calls; answers are plainer; a new kind of request needs a new intent. The old loop
+stays as `AGENT_MODE=single`, so earlier experiments can be rerun and the two designs compared.

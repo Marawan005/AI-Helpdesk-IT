@@ -1,7 +1,8 @@
-"""The agent: one tool-calling loop inside fixed, deterministic steps.
+"""The agent: fixed, deterministic steps around a small model.
 
-guard -> choose tools -> model/tool loop -> verify -> respond (approval or escalation)
-The model interprets and proposes. Code validates, limits, and decides who must approve.
+guard -> understand -> run tools -> (word a policy answer) -> verify -> respond (approval or escalation)
+The model interprets the message. Code calls tools, validates, limits, and decides who must approve.
+The default turn is in app/pipeline.py. The earlier free tool loop (AGENT_MODE=single) is kept for comparison.
 """
 import json
 import re
@@ -9,7 +10,7 @@ import time
 import uuid
 from datetime import date
 
-from app import drift, exemplars, grounding, guards, memory, mentions, routing, rules, shadow, steps
+from app import drift, exemplars, grounding, guards, memory, mentions, pipeline, routing, rules, shadow, steps, understand
 from app.config import ROOT, Settings
 from app.llm import LLMError
 from app.tools import Context, Gateway, schema
@@ -34,6 +35,8 @@ class Agent:
         self.store, self.settings, self.llm, self.gateway = store, settings, llm, gateway
         self.telemetry, self.catalog_client, self.index = telemetry, catalog_client, index
         self.system_prompt = load_prompt(settings.prompt_version)
+        self.understand_prompt = (ROOT / "prompts" / f"understand_{settings.understand_version}.md").read_text(
+            encoding="utf-8").strip()
         self.bank = exemplars.load() if settings.exemplars else []
         self.drift = drift.Monitor()
         self.shadow = shadow.Shadow(settings, llm, telemetry) if settings.shadow_prompt else None
@@ -103,14 +106,74 @@ class Agent:
         tel = self.telemetry
         catalog, student = self.store.catalog(), self.store.student(student_id)
         summary = self.student_summary(student, catalog, today)
-        with tel.span("route") as note:
-            out["group"] = routing.route(message, session.get("group"))
-            note(intent=out["group"])
         category = routing.mandatory_category(message)
         context = Context(self.store, student_id, today, autonomy, self.catalog_client, self.index,
                           category or "model_escalation",
                           case_data={"message": message, "history": session["turns"][-3:], "student": summary})
+        if self.settings.agent_mode == "structured":
+            results, draft, messages, failure = self._structured(out, context, message, session, autonomy, seed,
+                                                                 category, catalog, student, summary)
+        else:
+            results, draft, messages, failure = self._tool_loop(out, context, message, session, autonomy, seed,
+                                                                category, catalog, student, summary)
 
+        hint = mentions.hint(message, catalog, student) if self.settings.safety_net else ""
+        sources = "\n".join([message, summary, hint] + [f"{t['user']} {t['assistant']}" for t in session["turns"]]
+                            + [json.dumps(r["result"]) for r in results])
+        with tel.span("verify") as note:
+            if messages is None and not failure:  # worded by code from tool results: nothing to check
+                answer = draft
+            else:
+                answer = self._verify(out, messages, draft, results, sources, summary, seed, failure)
+            note(unsupported=",".join(out["grounding"]["unsupported"]), fallback=out["grounding"]["fallback"])
+        answer = self._finish(out, context, answer, results, message, category, autonomy)
+        out["evidence"] = json.dumps([{r["name"]: r["result"].get("data") or r["result"].get("error")}
+                                      for r in results])[:4000]
+
+        out["confidence"] = confidence(out, results)
+        if out["confidence"]["level"] == "Low":
+            session["failures"] = session.get("failures", 0) + 1
+            if session["failures"] >= 2 and not out["escalation"]:
+                out["escalation"] = memory.open_case(self.store, student_id, "repeated_failure",
+                                                     context.case_data)
+                answer += f"\nI have asked a human advisor to help (case {out['escalation']})."
+        if self.settings.guards:
+            prompts = self.system_prompt if self.settings.agent_mode != "structured" else \
+                f"{self.understand_prompt}\n{pipeline.COMPOSE_PROMPT}"
+            answer, leaked = guards.check_output(answer, student_id, prompts)
+            if leaked:
+                out["flags"].append(leaked)
+                tel.count("guard_blocks", reason=leaked)
+        if out["escalation"]:
+            tel.count("escalations", category=context.category)
+        out["answer"] = answer
+        session["last_results"] = [r["name"] for r in results]
+
+    def _structured(self, out, context, message, session, autonomy, seed, category, catalog, student, summary):
+        """Returns (tool results, answer or model draft, messages if the model wrote the draft, failure)."""
+        turn = pipeline.Turn(self, out, context, message, session, autonomy, seed, category, catalog, student,
+                             summary)
+        try:
+            answer, draft = turn.run()
+            out.pop("first_decision", None)  # only the tool loop has a tool decision to compare
+        except LLMError as exc:
+            out["flags"].append("llm_error")
+            out["group"] = out["group"] or "discover"
+            self.telemetry.info("model failure", error=str(exc))
+            return turn.results, None, None, str(exc)
+        if self.shadow:
+            self.shadow.compare_reading(out["trace_id"], turn.understand_messages, self.understand_prompt,
+                                        understand.schema(catalog), seed, turn.reading)
+        if draft is None:
+            return turn.results, answer, None, None
+        return turn.results, draft, turn.compose_messages, None
+
+    def _tool_loop(self, out, context, message, session, autonomy, seed, category, catalog, student, summary):
+        """The earlier design: the model picks tools freely, then fixed checks catch what it skipped."""
+        tel = self.telemetry
+        with tel.span("route") as note:
+            out["group"] = routing.route(message, session.get("group"))
+            note(intent=out["group"])
         system = f"{self.system_prompt}\n{summary}"
         hint = mentions.hint(message, catalog, student) if self.settings.safety_net else ""
         if hint:
@@ -145,31 +208,7 @@ class Agent:
             tools = [schema(n) for n in self.tool_names(routing.route(message, session.get("group")), autonomy)]
             self.shadow.compare(out["trace_id"], shadow_messages, tools, seed, first)
 
-        sources = "\n".join([message, summary, hint] + [f"{t['user']} {t['assistant']}" for t in session["turns"]]
-                            + [json.dumps(r["result"]) for r in results])
-        with tel.span("verify") as note:
-            answer = self._verify(out, messages, draft, results, sources, summary, seed, failure)
-            note(unsupported=",".join(out["grounding"]["unsupported"]), fallback=out["grounding"]["fallback"])
-        answer = self._finish(out, context, answer, results, message, category, autonomy)
-        out["evidence"] = json.dumps([{r["name"]: r["result"].get("data") or r["result"].get("error")}
-                                      for r in results])[:4000]
-
-        out["confidence"] = confidence(out, results)
-        if out["confidence"]["level"] == "Low":
-            session["failures"] = session.get("failures", 0) + 1
-            if session["failures"] >= 2 and not out["escalation"]:
-                out["escalation"] = memory.open_case(self.store, student_id, "repeated_failure",
-                                                     context.case_data)
-                answer += f"\nI have asked a human advisor to help (case {out['escalation']})."
-        if self.settings.guards:
-            answer, leaked = guards.check_output(answer, student_id, self.system_prompt)
-            if leaked:
-                out["flags"].append(leaked)
-                tel.count("guard_blocks", reason=leaked)
-        if out["escalation"]:
-            tel.count("escalations", category=context.category)
-        out["answer"] = answer
-        session["last_results"] = [r["name"] for r in results]
+        return results, draft, messages, failure
 
     def _loop(self, out, context, messages, autonomy, seed, results, started):
         tel, seen, made = self.telemetry, {}, 0
@@ -310,10 +349,11 @@ class Agent:
             results.append({"name": name, "result": result})
         return result
 
-    def _model(self, out, messages, tools, seed):
+    def _model(self, out, messages, tools, seed, format=None):
         tel = self.telemetry
         with tel.span("llm", **{"llm.model": self.llm.model, "prompt.version": self.settings.prompt_version}) as note:
-            reply = self.llm.chat(messages, tools, seed=seed)
+            extra = {"format": format} if format else {}
+            reply = self.llm.chat(messages, tools, seed=seed, **extra)
             note(**{"llm.prompt_tokens": reply.prompt_tokens, "llm.output_tokens": reply.output_tokens,
                     "llm.latency_s": round(reply.latency_s, 3), "llm.queue_s": round(reply.queue_s, 3),
                     "llm.truncated": reply.truncated})
@@ -460,7 +500,7 @@ class Agent:
             out["escalation"] = context.case_id
             if context.case_id not in answer:
                 answer += f"\nI have sent this to a human advisor (case {context.case_id})."
-            if category == "wellbeing":
+            if context.category == "wellbeing":
                 answer += "\nPlease also contact Student Support Services now [ADV-3.1]."
 
         found = {s["id"]: s["title"] for r in results if r["name"] == "search_policy" and r["result"]["ok"]

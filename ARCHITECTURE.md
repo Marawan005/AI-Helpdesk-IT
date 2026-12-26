@@ -7,7 +7,7 @@ Designed for one Windows laptop: 8 GB RAM, RTX 2050 (4 GB VRAM). Measured sizes 
 Browser (chat, approvals, advisor queue)
    |
 app container: FastAPI
-   |- input guard -> agent loop -> output guard
+   |- input guard -> agent pipeline -> output guard
    |      |- LLM adapter --> Ollama (default) | cloud (optional, later) | mock (tests)
    |      |- request queue (concurrency 1)
    |      |- tool gateway (schemas, allowlist, timeout, retry, audit)
@@ -24,7 +24,7 @@ The MCP server is a real MCP server started by the app as a subprocess, so it ne
 | Choice | Rationale | Rejected |
 |---|---|---|
 | Python 3.12, FastAPI, Pydantic, slim image | One language; schemas shared by tools and API | Node + Python split |
-| Hand-written agent loop (about 200 lines) | Explainable, no framework memory | LangGraph, CrewAI |
+| Hand-written agent pipeline | Explainable, no framework memory | LangGraph, CrewAI |
 | Ollama REST API (called with `httpx`) behind a small `LLM` interface | Local, free, CPU or GPU | LiteLLM, vLLM |
 | SQLite (WAL) with FTS5, on a Docker volume | No database server | Postgres, vector databases |
 | Small ONNX embedding model (CPU), used only if it wins the retrieval test | No second LLM; document vectors precomputed | PyTorch-based embedding stacks |
@@ -73,26 +73,28 @@ Container memory limits are set in compose. The WSL2 cap goes in `.wslconfig`, a
 **Mock model:** for plumbing, fault, CI and load tests only. Labelled **MOCK**; the scorer refuses to produce quality metrics from it.
 
 ## 4. Agent orchestration
-`intake -> guard -> agent loop <-> tools -> verify -> respond | await approval | escalate`
+`intake -> guard -> understand -> tool(s) -> (word a policy answer) -> verify -> respond | await approval | escalate`
 
-- **Model decides:** interpretation, next tool, when to clarify, wording.
-- **Code decides:** rule validity, permissions, commits, mandatory escalation.
-- **Skipped steps:** when the model ignores a clear request, a plan or eligibility question, or a course question, code runs that tool itself and the model words the result (`app/steps.py`, `app/mentions.py`, ADR-11).
-- **Verify node:** course IDs, sections and citations must appear in this turn's tool results; plans must pass the rules engine. One repair, then a safe fallback.
-- **Limits:** 6 tool calls and 5 model calls per turn; deadline set from M0; a repeated identical call returns an error, a third ends the loop.
+| Step | Who | What (file) |
+|---|---|---|
+| Understand | model | One call, output constrained to a JSON schema: rewritten request, intent (13 values), courses, sections, plan settings, escalation reason (`app/understand.py`, `prompts/understand_v1.md`) |
+| Settle | code | Holds the reading to the catalog and the student's own words; days, times and credit totals are read from the words (`app/slots.py`); questions are never treated as requests |
+| Act | code | Runs the tool for that intent; asks which section when the choice would be a guess (`app/pipeline.py`) |
+| State the facts | code | Records, rules, plans and requests are worded from the tool result (`app/compose.py`) |
+| Policy answer | model | Writes from the retrieved sections only, with no tools available |
+| Verify | code | A model-written answer may name only what was retrieved; one repair, then a plain summary |
+| Finish | code | Approval notice, mandatory escalation, citations, confidence, output guard |
 
-**Context budget at 4096:**
-| Part | Tokens |
-|---|---|
-| System prompt | 500 |
-| Tools allowed in this state (at most 4) | 700 |
-| Student summary and structured state | 300 |
-| Exemplar (1) | 300 |
-| Recent turns | 600 |
-| Tool results and policy | 1100 |
-| Output | 512 |
+- **Model decides:** what the student means, and how to explain a policy.
+- **Code decides:** rule validity, permissions, commits, mandatory escalation, and which tool a reading leads to.
+- **Limits:** one reading and at most one composed answer (plus one repair) per turn, so there is no loop to run away.
 
-A deterministic router picks the tool group (discover, plan, act, policy) and lets the model switch groups with one `change_task` tool. History is compressed into structured fields in code, with no extra model call. Prompts are counted and trimmed before sending, and truncation is logged. At 2048, the exemplar is dropped and results shrink; M0 shows whether that is usable.
+**Earlier design, kept for comparison (`AGENT_MODE=single`):** the model chose tools freely inside a loop (at most
+5 model calls and 6 tool calls) from a tool group picked by a keyword router, with fixed checks for skipped steps.
+It scored 0.54 on the held-out set; ADR-13 records why it was replaced.
+
+**Context budget at 4096:** instructions 550, course list 600, student summary 200, recent turns 400, one example
+50, message 100, output 512.
 
 ## 5. Tools and MCP
 Pydantic input and output, timeouts, and `{ok, data}` or `{ok:false, error:{code, message, retryable}}`. Reads retry twice with backoff; writes are never retried and each approval token works once. `student_id` comes from the server session, never from the model. Results are compact and paged to fit the context.
@@ -121,7 +123,7 @@ All queries filter by the session's student.
 
 **Retrieval:** policy sections with stable IDs and version dates. M4 measures BM25, embeddings and hybrid (reciprocal rank fusion): recall@3, recall@5, MRR, plus added memory and latency, on 56 labelled queries (38 dev, 18 held-out). Chosen on dev. Weak results mean "no policy found"; answers cite section IDs.
 
-**Learning (C7):** one dynamically selected exemplar from a reviewed, dev-only bank. Compare with and without on held-out.
+**Learning (C7):** the most similar example from a reviewed, development-only bank is shown to the reading step. Its effect was measured on the earlier loop design.
 
 ## 7. Security and human approval
 **Approval gate:** `propose_action` stores exact parameters. The UI shows them with rule results. A button calls `/approve` with a single-use token bound to student, parameters and a 10-minute expiry; rules are re-run in one transaction. Chat text never approves.
@@ -156,7 +158,9 @@ Spans for request, node, tool and model call with model tag and digest, prompt a
 | 7 | MCP over stdio for read-only catalog and policy | Server not shared over the network |
 | 8 | Mock for infrastructure only | Says nothing about quality |
 | 9 | Small local models, one at a time | Lower accuracy, one user served at a time |
-| 10 | State-based tool subsets for a small context | A router that can be wrong |
+| 10 | State-based tool subsets for a small context (earlier loop) | A router that can be wrong |
+| 11-12 | Code takes skipped steps; cap the prompt cache | More patterns; less reuse |
+| 13 | Read the message once, then code acts | A new kind of request needs a new intent |
 
 Each becomes a file in `docs/adr/` with measured evidence.
 

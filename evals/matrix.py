@@ -14,13 +14,15 @@ from evals.runner import RESULTS
 PRIMARY = "qwen3:4b-instruct-2507-q4_K_M"
 SECOND = "qwen2.5:3b"
 
+# These experiments study the earlier free tool loop (see ADR-13), so they keep that mode.
+LOOP = {"AGENT_MODE": "single"}
 # name -> (model, split, runs, environment changes)
 EXPERIMENTS = {
-    "model-qwen3": (PRIMARY, "all", 5, {}),
-    "model-qwen25": (SECOND, "all", 5, {}),
+    "model-qwen3": (PRIMARY, "all", 5, LOOP),
+    "model-qwen25": (SECOND, "all", 5, LOOP),
     "ablation-reviewer": (PRIMARY, "heldout", 5, {"AGENT_MODE": "reviewer"}),
-    "exemplars-off": (PRIMARY, "heldout", 5, {"EXEMPLARS": "0"}),
-    "router-all-tools": (PRIMARY, "dev", 5, {"TOOL_MODE": "all"}),
+    "exemplars-off": (PRIMARY, "heldout", 5, {**LOOP, "EXEMPLARS": "0"}),
+    "router-all-tools": (PRIMARY, "dev", 5, {**LOOP, "TOOL_MODE": "all"}),
 }
 
 
