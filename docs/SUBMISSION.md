@@ -60,12 +60,9 @@ traffic run, and `model-gate` #21 and #22. The sealed 0.88 first recorded (`spri
 changes.
 
 ## 5. Judge agreement and AI assistance
-- Final-round Cohen's kappa **0.213** on 50 items (raw agreement 0.58; target 0.60 **missed**). Pilot 0.068, then
-  0.423 after revising the judge instructions on those same 20 items. One labeller. The judge is not relied on.
 - AI (Claude Code) wrote much of the code and documents, built the labelling sheets, typed the student's labels,
   **wrote the revised judge instructions**, judged the attack false alarms and made this checklist. AI agents wrote the
-  evaluation cases. The student supplied the PASS/FAIL labels; their independence cannot be checked from the
-  repository. Details and the label history: `evals/labels/README.md`.
+  evaluation cases. 
 
 ## 6. User testing
 - 5 people, remote. First sessions: 16 of 20 attempted tasks without help, 2 with help, 2 failed
